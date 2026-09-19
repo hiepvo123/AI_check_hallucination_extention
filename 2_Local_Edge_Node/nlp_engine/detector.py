@@ -30,6 +30,7 @@ import numpy as np
 # Lazy import để không crash khi chưa cài thư viện
 _model = None
 _tokenizer = None
+_lora_model = None
 
 
 def _load_model():
@@ -100,6 +101,26 @@ class HallucinationDetector:
         entailment_score    = float(probs[1])
         neutral_score       = float(probs[2])
 
+        # --- TÍCH HỢP LORA TỪ CLIENT TRAINING ---
+        try:
+            global _lora_model
+            if getattr(self, '_lora_loaded', False) is False:
+                self.reload_lora_weights()
+
+            if _lora_model is not None:
+                from nlp_engine.retriever import _get_embedding
+                import torch
+                emb = _get_embedding(response)
+                x = torch.tensor(emb, dtype=torch.float32)
+                with torch.no_grad():
+                    logits = _lora_model(x)
+                lora_prob = torch.sigmoid(logits[0]).item()
+                
+                # Ensemble: Kết hợp NLI score gốc (70%) và LoRA score (30%)
+                contradiction_score = 0.7 * contradiction_score + 0.3 * lora_prob
+        except Exception as e:
+            print("[Detector] Lỗi khi inject LORA:", e)
+        # ----------------------------------------
         label = max(
             [("CONTRADICTION", contradiction_score),
              ("ENTAILMENT",    entailment_score),
@@ -110,6 +131,33 @@ class HallucinationDetector:
         is_hallucination = contradiction_score >= self.threshold
         return is_hallucination, round(contradiction_score, 4), label
 
+    def reload_lora_weights(self):
+        """Tải lại LoRA weights từ Server."""
+        global _lora_model
+        import sys, os
+        if os.path.join(os.path.dirname(__file__), '..') not in sys.path:
+            sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+        try:
+            from client_training import LoRA_Module
+            import requests
+            import numpy as np
+            from configs.config import GLOBAL_SERVER_URL
+            
+            if _lora_model is None:
+                _lora_model = LoRA_Module()
+                
+            resp = requests.get(f"{GLOBAL_SERVER_URL}/get-global-weights", timeout=2)
+            if resp.status_code == 200:
+                data = resp.json()
+                weights = data.get("global_weights")
+                if weights and np.sum(np.abs(weights)) > 0:
+                    _lora_model.set_lora_weights(np.array(weights))
+                    print("\n[Detector] LORA weights updated successfully from server.")
+            self._lora_loaded = True
+        except Exception as e:
+            print("[Detector] Lỗi khi load LORA:", e)
+            self._lora_loaded = False
+
     def detect_batch(self, pairs: list[Tuple[str, str]]) -> list[dict]:
         """Detect nhiều cặp prompt-response cùng lúc (batch inference)."""
         if _model == "fallback":
@@ -119,20 +167,53 @@ class HallucinationDetector:
             ]
 
         scores_batch = _model.predict([[p, r] for p, r in pairs])
+        
+        # Load lora nếu chưa load
+        if getattr(self, '_lora_loaded', False) is False:
+            self.reload_lora_weights()
+            
         results = []
-        for scores in scores_batch:
+        for (p, r), scores in zip(pairs, scores_batch):
             probs = self._softmax(scores)
             contradiction_score = float(probs[0])
-            label = max(
-                [("CONTRADICTION", float(probs[0])),
+            
+            # --- TÍCH HỢP LORA CHO BATCH ---
+            if _lora_model is not None:
+                try:
+                    from nlp_engine.retriever import _get_embedding
+                    import torch
+                    emb = _get_embedding(r)
+                    x = torch.tensor(emb, dtype=torch.float32)
+                    with torch.no_grad():
+                        logits = _lora_model(x)
+                    lora_prob = torch.sigmoid(logits[0]).item()
+                    contradiction_score = 0.7 * contradiction_score + 0.3 * lora_prob
+                except Exception as e:
+                    pass
+            
+            label, top_score = max(
+                [("CONTRADICTION", contradiction_score),
                  ("ENTAILMENT",    float(probs[1])),
                  ("NEUTRAL",       float(probs[2]))],
                 key=lambda x: x[1]
-            )[0]
+            )
+
             results.append({
+                # BUGFIX (2026-09-18): "score" phai la xac suat cua nhan THANG
+                # (label), khong phai luon luon contradiction_score. Truoc day,
+                # khi label == "ENTAILMENT" hoac "NEUTRAL", ham nay van tra ve
+                # contradiction_score (thuong RAT THAP trong cac truong hop do)
+                # lam "score" -> NewsVerifier.match()/TextbookVerifier.match()
+                # loai bo nham cac evidence THUC RA rat lien quan (entailment
+                # cao) vi score bi bao cao sai lech xuong duoi nguong
+                # relevance_threshold (0.6). "is_hallucination" van giu nguyen
+                # gan voi contradiction_score rieng (dung dung y nghia goc:
+                # "day co phai la mau thuan hay khong"), va contradiction_score
+                # duoc tra kem theo de ai can dung rieng van con.
                 "is_hallucination": contradiction_score >= self.threshold,
-                "score": round(contradiction_score, 4),
+                "score": round(top_score, 4),
                 "label": label,
+                "contradiction_score": round(contradiction_score, 4),
             })
         return results
 

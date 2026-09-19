@@ -1,0 +1,42 @@
+# ============================================================
+# C-FedRAG — Cấu hình Client
+# ============================================================
+# Sửa các dòng dưới đây rồi lưu lại. Không cần đụng file .py nào.
+# Dòng bắt đầu bằng # là chú thích, không ảnh hưởng gì.
+# ============================================================
+
+# --- KẾT NỐI SERVER ---
+# URL server tổng (bạn chủ sẽ gửi link này qua email/chat)
+# Ví dụ LAN:   SERVER_URL=http://192.168.1.100:8001
+# Ví dụ ngrok: SERVER_URL=https://abc123.ngrok-free.app
+SERVER_URL=http://localhost:8001
+
+# Tên của bạn (để phân biệt trong FL, chữ thường không dấu)
+# Ví dụ: CLIENT_ID=client_minh_anh
+CLIENT_ID=client_local_01
+
+
+# --- EMAIL NOTIFICATIONS (chỉ coordinator điền phần này) ---
+# Hướng dẫn lấy App Password: xem HUONG_DAN_EMAIL.md
+#
+# Gmail của bạn (coordinator)
+EMAIL_SENDER=
+
+# App Password 16 ký tự từ Google (không phải mật khẩu Gmail thường)
+# https://myaccount.google.com/apppasswords
+EMAIL_APP_PASSWORD=
+
+# Danh sách email nhận thông báo khi có model mới (cách nhau bằng dấu phẩy)
+# Bao gồm cả email của bạn để bạn cũng nhận được
+EMAIL_RECIPIENTS=
+
+# --- TÌM KIẾM SỐNG (TSCV tin tức + CGV textbook dự phòng) ---
+# Google Programmable Search Engine — https://programmablesearchengine.google.com/
+# Lấy API_KEY tại https://developers.google.com/custom-search/v1/introduction
+# Để trống / để "mock" = an toàn, không gọi mạng, TSCV luôn "chưa đủ căn cứ",
+# CGV luôn dựa vào kho tĩnh đã seed (seed_from_textbook.py).
+NEWS_SEARCH_BACKEND=tavily
+TEXTBOOK_SEARCH_BACKEND=tavily
+TAVILY_API_KEY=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
+GOOGLE_CSE_API_KEY=AIzaSyAz9Va0DGGXVXLhrAbJHHmWlMuf6PAPaQA
+GOOGLE_CSE_CX=e1580c398184147fb

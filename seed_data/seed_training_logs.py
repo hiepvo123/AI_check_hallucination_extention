@@ -182,21 +182,21 @@ def seed_logs():
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', (str(uuid.uuid4()), prompt, response, False,
               round(random.uniform(0.01, 0.25), 4),
-              "NEUTRAL", "", "false_positive", ts))
+              "NEUTRAL", "", "true_negative", ts))
         inserted += 1
 
     conn.commit()
 
     tp = conn.execute("SELECT COUNT(*) FROM chat_logs WHERE user_feedback='true_positive'").fetchone()[0]
-    fp = conn.execute("SELECT COUNT(*) FROM chat_logs WHERE user_feedback='false_positive'").fetchone()[0]
+    tn = conn.execute("SELECT COUNT(*) FROM chat_logs WHERE user_feedback='true_negative'").fetchone()[0]
     total = conn.execute("SELECT COUNT(*) FROM chat_logs").fetchone()[0]
     conn.close()
 
     print(f"\nInserted: {inserted} labeled samples")
     print(f"  true_positive  : {tp}  (hallucination confirmed)")
-    print(f"  false_positive : {fp}  (correct response)")
+    print(f"  true_negative  : {tn}  (correct response)")
     print(f"  total in DB    : {total}")
-    print(f"\nClass balance: {tp/(tp+fp)*100:.1f}% hallucination, {fp/(tp+fp)*100:.1f}% correct")
+    print(f"\nClass balance: {tp/(tp+tn)*100:.1f}% hallucination, {tn/(tp+tn)*100:.1f}% correct")
     print("\nNow you can run client_training.py to start FL training!")
     print("=" * 60)
 

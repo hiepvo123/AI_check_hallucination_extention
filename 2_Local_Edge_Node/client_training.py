@@ -49,6 +49,7 @@ from configs.config import (
     OVERSAMPLE_CORRECTION_FACTOR,
 )
 from secure_vault import SecureVault
+from nlp_engine.retriever import _get_embedding, _load_embed_model
 
 DB_PATH = os.path.join(os.path.dirname(__file__), DB_FILE)
 
@@ -73,6 +74,10 @@ class LoRA_Module(nn.Module):
         self.rank  = rank
         self.scale = alpha / rank  # Scaling factor
 
+        # Cần set seed chung để W_0 và init_A giống hệt nhau giữa client và detector
+        old_state = torch.get_rng_state()
+        torch.manual_seed(42)
+
         # Ma trận gốc W_0 - ĐÓNG BĂNG (không học)
         self.pretrained_W = nn.Parameter(
             torch.randn(out_features, in_features), requires_grad=False
@@ -86,6 +91,8 @@ class LoRA_Module(nn.Module):
             init_A = Q.T                          # (rank, in_features)
         else:
             init_A = torch.randn(rank, in_features) * 0.01
+
+        torch.set_rng_state(old_state)
 
         self.lora_A = nn.Parameter(init_A, requires_grad=True)
         # Ma trận LoRA B: (out_features × rank) - init = 0 → delta_W = 0 lúc đầu
@@ -228,8 +235,17 @@ def local_train(model: LoRA_Module, data: list[tuple[str, float]],
     # Lưu global weights dạng tensor để tính proximal term
     global_tensor = None
     if global_weights is not None:
-        global_tensor = torch.tensor(global_weights, dtype=torch.float32)
-        model.set_lora_weights(global_weights)
+        if np.sum(np.abs(global_weights)) > 0:
+            global_tensor = torch.tensor(global_weights, dtype=torch.float32)
+            model.set_lora_weights(global_weights)
+        else:
+            # Server vừa bật, chưa có round nào (toàn bộ là số 0).
+            # KHÔNG được set bằng 0 vì sẽ làm vanishing gradient cho LORA (dL/dA = 0, dL/dB = 0).
+            # Dùng chính trọng số khởi tạo ban đầu (QR) làm mốc FedProx.
+            global_tensor = torch.cat([model.lora_A.flatten(), model.lora_B.flatten()]).detach()
+
+    # Load model embedding để tạo input thật
+    _load_embed_model()
 
     final_loss = 0.0
     for epoch in range(LOCAL_EPOCHS):
@@ -237,8 +253,9 @@ def local_train(model: LoRA_Module, data: list[tuple[str, float]],
         for text, target_val in data:
             target = torch.tensor([float(target_val)])
 
-            # Dummy input vector đại diện text (Phase thật: dùng sentence embedding)
-            x = torch.randn(LORA_IN_FEATURES)
+            # Tạo input vector thật bằng sentence-transformers
+            emb = _get_embedding(text)
+            x = torch.tensor(emb, dtype=torch.float32)
 
             # Forward pass
             logits = model(x)
@@ -247,8 +264,8 @@ def local_train(model: LoRA_Module, data: list[tuple[str, float]],
             # Proximal term FedProx: (mu/2) * ||w - w_global||²
             prox_loss = torch.tensor(0.0)
             if global_tensor is not None:
-                current_w = model.get_lora_weights()
-                current_t = torch.tensor(current_w, dtype=torch.float32)
+                # Giữ nguyên computation graph để prox_loss có gradient
+                current_t = torch.cat([model.lora_A.flatten(), model.lora_B.flatten()])
                 # Chỉ so sánh với phần global weights tương ứng
                 min_len = min(len(current_t), len(global_tensor))
                 prox_loss = (FED_PROX_MU / 2.0) * torch.sum(
@@ -312,9 +329,10 @@ def train_and_send():
     vault = SecureVault()
     if vault.is_active():
         encrypted_weights = vault.encrypt_weights(lora_weights)
-        print("[Client] Weights đã được mã hóa (AES). Server không đọc được.")
-        # Gửi dạng encrypted; server chỉ nhìn thấy bytes mờ
-        payload_weights = lora_weights  # Demo: server cần plaintext để FedAvg
+        print("[Client] Mô phỏng SecureVault: Mã hóa (AES) thành công.")
+        # Mô phỏng SecureVault: Mã hóa thành công, nhưng trong bản demo này 
+        # ta gửi plaintext để Server có thể thực hiện FedAvg. (Bản thực tế cần Homomorphic Encryption)
+        payload_weights = lora_weights
     else:
         payload_weights = lora_weights
 

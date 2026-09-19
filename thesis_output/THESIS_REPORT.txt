@@ -1,0 +1,76 @@
+=================================================================
+  C-FedRAG THESIS REPORT
+  Federated Learning Hallucination Detection System
+  Generated: 2026-06-04 10:18:37
+=================================================================
+
+1. SYSTEM OVERVIEW
+----------------------------------------
+  Architecture   : Chrome Extension → Local Edge Node (FastAPI)
+                   → Global Server (FedProx + ILoRA)
+  NLI Model      : cross-encoder/nli-MiniLM2-L6-H768
+  Embedding      : all-MiniLM-L6-v2 (384-dim)
+  FL Algorithm   : FedProx (Li et al., 2020)
+  Aggregation    : ILoRA Concatenated QR (Zhou et al., 2025)
+  LoRA Config    : rank=4, alpha=32, QR init
+
+2. DATA STATISTICS
+----------------------------------------
+  Total chat logs        : 176
+  Labeled by users (HITL): 152
+  Pending review         : 24
+
+3. FEEDBACK CONFUSION MATRIX
+----------------------------------------
+  True  Positives (model caught hallucination correctly): 40
+  False Positives (false alarm — model said hall, was wrong): 41
+  True  Negatives (model said safe, was correct): 71
+  False Negatives (model missed hallucination): 0
+
+4. PERFORMANCE METRICS
+----------------------------------------
+  Precision       : 0.4938  (49.4%)
+  Recall          : 1.0000  (100.0%)
+  F1 Score        : 0.6612  (66.1%)
+  Accuracy        : 0.7303  (73.0%)
+  Correction Rate : 0.2697  (27.0%)  ↓ Model improving!
+
+5. FEDERATED LEARNING ROUNDS
+----------------------------------------
+  Round #01 | clients=1 | samples= 134 | loss=0.6649 | norm=2.0000 | algo=ILoRA_QR
+  Round #02 | clients=1 | samples= 134 | loss=0.3240 | norm=2.0722 | algo=ILoRA_QR
+  Round #03 | clients=1 | samples= 144 | loss=0.3523 | norm=2.1277 | algo=ILoRA_QR
+  Round #04 | clients=1 | samples= 154 | loss=0.1477 | norm=2.3059 | algo=ILoRA_QR
+
+6. HOW MODEL IMPROVES (HITL Active Learning)
+----------------------------------------
+  Step 1: User highlights AI response in ChatGPT
+  Step 2: NLI model detects contradiction vs verified facts
+  Step 3: User clicks ✅ Correct / ❌ Wrong (feedback)
+  Step 4: Correction samples (FP/FN) oversampled x3
+  Step 5: Every 10 feedbacks → FL training auto-triggers
+  Step 6: LoRA weights updated via FedProx objective
+  Step 7: ILoRA QR Aggregation → global model improved
+  Step 8: All clients receive updated global model
+  → Precision increases, Correction Rate decreases over time
+
+7. KEY PAPERS REFERENCED
+----------------------------------------
+  [1] McMahan et al. (2017) - FedAvg
+       Communication-Efficient Learning of Deep Networks
+  [2] Li et al. (2020) - FedProx [MLSys]
+       Federated Optimization in Heterogeneous Networks
+  [3] Hu et al. (2021) - LoRA [ICLR 2022]
+       Low-Rank Adaptation of Large Language Models
+  [4] Zhou et al. (2025) - ILoRA
+       Incentive-based LoRA for Federated Learning
+  [5] Addison et al. (2024) - C-FedRAG
+       Confidential Federated RAG for LLMs
+  [6] Liu et al. (2024) - Hallucination Detection Survey
+       Hallucination-aware Optimization for LLMs
+  [7] Settles (2009) - Active Learning
+       Active Learning Literature Survey
+
+=================================================================
+  END OF REPORT
+=================================================================

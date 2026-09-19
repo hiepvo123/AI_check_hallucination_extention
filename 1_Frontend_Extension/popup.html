@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>C-FedRAG Status</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; width: 300px; padding: 15px; background: #1e1e1e; color: #fff; }
+    h3 { margin-top: 0; color: #4caf50; border-bottom: 1px solid #333; padding-bottom: 8px; }
+    .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .stat-label { color: #aaa; }
+    .stat-val { font-weight: bold; }
+    #status-indicator { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ff4a4a; margin-right: 5px; }
+    .online { background: #4caf50 !important; }
+    button { width: 100%; padding: 8px; background: #333; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #444; }
+  </style>
+</head>
+<body>
+  <h3>C-FedRAG Node</h3>
+  <div class="stat-row">
+    <span class="stat-label"><span id="status-indicator"></span> Trạm kiểm soát:</span>
+    <span class="stat-val" id="server-status">Đang kiểm tra...</span>
+  </div>
+  <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
+  <div class="stat-row">
+    <span class="stat-label">Tổng số Logs:</span>
+    <span class="stat-val" id="stat-logs">-</span>
+  </div>
+  <div class="stat-row">
+    <span class="stat-label">Feedback (Đã gán nhãn):</span>
+    <span class="stat-val" id="stat-labeled">-</span>
+  </div>
+  <div class="stat-row">
+    <span class="stat-label">Sự thật (Facts) RAG:</span>
+    <span class="stat-val" id="stat-facts">-</span>
+  </div>
+  <div class="stat-row" style="margin-top:10px;">
+    <span class="stat-label" style="font-size:12px; color:#ff9800;">Chờ tới lượt FL Training:</span>
+    <span class="stat-val" id="stat-fl-buffer" style="font-size:12px; color:#ff9800;">-</span>
+  </div>
+
+  <button id="btn-refresh">Làm mới</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

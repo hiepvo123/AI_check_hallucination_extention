@@ -52,6 +52,7 @@ from configs.config import (
 )
 from nlp_engine.detector import HallucinationDetector
 from nlp_engine.retriever import AtomicFactRetriever
+from verify_v2_router import router as verify_v2_router  # /check-text-v2, /check-more, /add-textbook-passage
 
 # ============================================================
 # 1. KHỞI TẠO CÁC MODULE
@@ -91,6 +92,8 @@ def _trigger_training_background():
         print("\n🔥 [HITL] Auto-training FL bắt đầu (background thread)...")
         train_and_send()
         print("✅ [HITL] Auto-training hoàn tất.\n")
+        # Load lại weights mới cho Detector đang chạy
+        detector.reload_lora_weights()
     except Exception as exc:
         print(f"⚠️  [HITL] Auto-training lỗi: {exc}")
 
@@ -136,6 +139,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(verify_v2_router)  # them /check-text-v2, /check-more, /add-textbook-passage
 
 # ============================================================
 # 4. SCHEMAS
@@ -215,8 +220,11 @@ def check_hallucination(data: ChatLog):
         is_fake, score, label = detector.detect(data.prompt, data.response)
         print(f"📝 Input-check (no facts): score={score:.3f} label={label}")
 
+    confidence_level = _compute_confidence_level(score)
     augmented_prompt = ""
-    if is_fake and retrieved_facts:
+    # Build augmented prompt khi: hallucination confirmed HOẶC model không chắc (uncertain)
+    # → Cả hai trường hợp đều hữu ích để user paste vào ChatGPT xác nhận lại
+    if retrieved_facts and (is_fake or confidence_level == "uncertain"):
         augmented_prompt = retriever.build_augmented_prompt(
             original_prompt=data.prompt,
             query=data.response,
@@ -238,7 +246,6 @@ def check_hallucination(data: ChatLog):
     conn.commit()
     conn.close()
 
-    confidence_level = _compute_confidence_level(score)
     print(f"💾 Logged (ID={log_id}) | Hall={is_fake} | Score={score} | Label={label} | Confidence={confidence_level}")
 
     return {

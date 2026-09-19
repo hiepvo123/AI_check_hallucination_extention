@@ -46,6 +46,9 @@ from configs.config import (
     LORA_IN_FEATURES, LORA_OUT_FEATURES,
     USE_QR_AGGREGATION
 )
+from email_notifier import (
+    notify_weights_received, notify_aggregation_done, notify_server_start
+)
 
 # ============================================================
 # 1. TRẠNG THÁI TOÀN CỤC
@@ -218,6 +221,14 @@ def receive_weights(data: WeightUpdate):
     print(f"📥 [{data.client_id}] Received weights | samples={data.num_samples} | "
           f"loss={data.final_loss:.4f} | rank={data.lora_rank}")
 
+    notify_weights_received(
+        client_id=data.client_id,
+        num_samples=data.num_samples,
+        loss=data.final_loss,
+        current=len(client_updates),
+        needed=MIN_CLIENTS_TO_AGGREGATE,
+    )
+
     if len(client_updates) < MIN_CLIENTS_TO_AGGREGATE:
         waiting = MIN_CLIENTS_TO_AGGREGATE - len(client_updates)
         return {
@@ -242,14 +253,24 @@ def receive_weights(data: WeightUpdate):
     print(f"{'='*55}\n")
 
     # Lưu round summary
+    completed_clients = list(client_updates)  # snapshot trước khi clear
     meta = {
-        "num_clients": len(client_updates),
-        "total_samples": sum(c.num_samples for c in client_updates),
-        "avg_client_loss": round(sum(c.final_loss for c in client_updates) / len(client_updates), 6),
+        "num_clients": len(completed_clients),
+        "total_samples": sum(c.num_samples for c in completed_clients),
+        "avg_client_loss": round(sum(c.final_loss for c in completed_clients) / len(completed_clients), 6),
         "aggregation": "ILoRA_QR" if USE_QR_AGGREGATION else "FedAvg",
     }
     round_history.append({"round": fl_round, **meta})
     save_round(fl_round, global_weights, meta)
+
+    notify_aggregation_done(
+        fl_round=fl_round,
+        num_clients=meta["num_clients"],
+        total_samples=meta["total_samples"],
+        avg_loss=meta["avg_client_loss"],
+        global_norm=float(np.linalg.norm(global_weights)),
+        client_ids=[c.client_id for c in completed_clients],
+    )
 
     client_updates.clear()
 
@@ -283,4 +304,5 @@ def health():
 
 if __name__ == "__main__":
     print("🧠 Global Server (FedProx + ILoRA) đang chạy tại: http://localhost:8001")
+    notify_server_start(GLOBAL_SERVER_PORT)
     uvicorn.run(app, host=GLOBAL_SERVER_HOST, port=GLOBAL_SERVER_PORT)

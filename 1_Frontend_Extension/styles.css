@@ -226,3 +226,224 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+/* --- v2.1: Domain badge + Workflow section --- */
+.domain-badge {
+    display: inline-block;
+    background: #313244;
+    color: #f9e2af;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+}
+
+#workflow-section {
+    background: #181825;
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+}
+
+#workflow-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+    counter-reset: step;
+}
+.workflow-step {
+    counter-increment: step;
+    font-size: 12px;
+    color: #cdd6f4;
+    padding: 4px 0 4px 20px;
+    position: relative;
+    line-height: 1.4;
+}
+.workflow-step::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 700;
+    background: #45475a;
+    color: #cdd6f4;
+    border-radius: 50%;
+}
+
+#sources-list {
+    list-style: none;
+    padding: 8px 0 0;
+    margin: 8px 0 0;
+    border-top: 1px solid #313244;
+}
+.source-item {
+    font-size: 11px;
+    color: #bac2de;
+    padding: 6px 0;
+    border-bottom: 1px solid #313244;
+    line-height: 1.45;
+}
+.source-item:last-child { border-bottom: none; }
+.source-item a { color: #89b4fa; text-decoration: none; }
+.source-item a:hover { text-decoration: underline; }
+.source-snippet { color: #a6adc8; font-size: 11px; }
+
+.tier-badge {
+    display: inline-block;
+    background: #f9e2af;
+    color: #1e1e2e;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 4px;
+}
+.nli-badge {
+    display: inline-block;
+    background: #313244;
+    color: #89dceb;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 4px;
+}
+
+/* ============================================================
+   v2.2: MULTI-CLAIM CHECK (/check-claims) — HOÀN TOÀN MỚI,
+   không sửa bất kỳ rule nào ở trên (additive integration).
+   Nút + panel riêng biệt hoàn toàn so với #cfedrag-btn/#cfedrag-panel.
+   ============================================================ */
+
+/* --- Nút "Check nhiều claim" — đặt phía trên nút Check đơn để không đè lên nhau --- */
+#cfedrag-btn-multi {
+    position: fixed;
+    bottom: 74px;
+    right: 24px;
+    z-index: 999999;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, #1e66f5, #7287fd);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    transition: transform .15s, box-shadow .15s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+#cfedrag-btn-multi:hover  { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+#cfedrag-btn-multi:active { transform: translateY(0); }
+#cfedrag-btn-multi:disabled { opacity: .65; cursor: not-allowed; }
+
+/* --- Panel nhiều claim — rộng hơn panel đơn vì chứa N thẻ kết quả --- */
+#cfedrag-panel-multi {
+    position: fixed;
+    bottom: 130px;
+    right: 24px;
+    z-index: 999998;
+    width: 400px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+#panel-multi-title {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+#btn-close-panel-multi {
+    background: none;
+    border: none;
+    color: #585b70;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+#btn-close-panel-multi:hover { color: #cdd6f4; }
+
+.multi-summary {
+    font-size: 12px;
+    color: #bac2de;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+/* --- Thẻ kết quả cho 1 claim đã tách --- */
+.claim-card {
+    background: #181825;
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+}
+.claim-card:last-child { margin-bottom: 0; }
+
+.claim-card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.claim-card-idx {
+    font-size: 11px;
+    font-weight: 800;
+    color: #6c7086;
+    background: #313244;
+    border-radius: 5px;
+    padding: 2px 6px;
+}
+.claim-card-header .domain-badge { margin-bottom: 0; }
+.claim-card-verdict {
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.claim-card-text {
+    font-size: 12.5px;
+    color: #eff1f5;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    background: #11111b;
+    border-left: 3px solid #45475a;
+    border-radius: 4px;
+}
+
+.claim-card-warning {
+    font-size: 11px;
+    color: #f9e2af;
+    margin: 0 0 8px;
+    line-height: 1.4;
+}
+
+.claim-card-sources {
+    list-style: none;
+    padding: 8px 0 0;
+    margin: 8px 0 0;
+    border-top: 1px solid #313244;
+}
+
+.claim-card-thanks {
+    display: none;
+    color: #4caf50;
+    margin-top: 10px;
+    font-size: 12px;
+}
