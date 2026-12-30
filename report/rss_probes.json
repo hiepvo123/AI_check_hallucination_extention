@@ -1,0 +1,45 @@
+[
+  {
+    "query": "Giá USD tại ngân hàng tăng sau khi Fed nâng lãi suất",
+    "ms": 136.31380000151694,
+    "hits": [
+      {
+        "url": "https://tuoitre.vn/gia-usd-ngan-hang-tang-tro-lai-sau-khi-fed-nang-lai-suat-100261211214805519.htm",
+        "published_at": "2026-12-11T22:11:00",
+        "bm25": 42.282547412968704,
+        "cosine": 0.8876543045043945,
+        "fetched": "2026-12-12T12:32:59.383760"
+      }
+    ]
+  },
+  {
+    "query": "Cổ phiếu chuyển sàn HoSE có biên độ giá ra sao",
+    "ms": 153.77529998659156,
+    "hits": [
+      {
+        "url": "https://tuoitre.vn/gan-300-co-phieu-chuyen-san-hose-bien-do-gia-cach-dat-lenh-thay-doi-ra-sao-100261211205555803.htm",
+        "published_at": "2026-12-11T21:13:00",
+        "bm25": 34.46735667782427,
+        "cosine": 0.7898197174072266,
+        "fetched": "2026-12-12T12:32:59.383760"
+      },
+      {
+        "url": "https://tuoitre.vn/don-song-chuyen-san-hose-chuyen-gia-chi-ra-ba-tieu-chi-chon-co-phieu-100261211162921088.htm",
+        "published_at": "2026-12-11T17:21:00",
+        "bm25": 27.594825066506004,
+        "cosine": 0.7311094999313354,
+        "fetched": "2026-12-12T12:32:59.383760"
+      }
+    ]
+  },
+  {
+    "query": "Giá vàng SJC hôm nay ở mức 135 triệu đồng",
+    "ms": 152.07859998918138,
+    "hits": []
+  },
+  {
+    "query": "Giá USD ngân hàng tăng trở lại sau khi Fed nâng lãi suất lúc 10h ngày 11/12/2026",
+    "ms": 9.66300000436604,
+    "hits": []
+  }
+]

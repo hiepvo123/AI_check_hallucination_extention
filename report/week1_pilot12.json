@@ -1,0 +1,216 @@
+{
+  "mode": "local",
+  "router": "embedding",
+  "news": "mock",
+  "textbook": "mock",
+  "planned": 12,
+  "evaluated": 12,
+  "errors": 0,
+  "correct": 1,
+  "routed_correct": 8,
+  "first_request_ms": 112698.87369999196,
+  "latency": {
+    "total_ms": {
+      "mean": 18853.529658333475,
+      "p50": 162.9116500116652,
+      "p95": 112698.87369999196
+    },
+    "route_ms": {
+      "mean": 9476.193991664331,
+      "p50": 100.23459998774342,
+      "p95": 112543.62439998658
+    },
+    "verify_including_retrieval_ms": {
+      "mean": 9377.335666669145,
+      "p50": 30.731849998119287,
+      "p95": 105894.63250001427
+    }
+  },
+  "by_route": {
+    "law": {
+      "total_ms": {
+        "mean": 28246.017649995338,
+        "p50": 107.5663999945391,
+        "p95": 112698.87369999196
+      },
+      "route_ms": {
+        "mean": 28196.991074990365,
+        "p50": 94.43509999255184,
+        "p95": 112543.62439998658
+      },
+      "verify_including_retrieval_ms": {
+        "mean": 49.02657500497298,
+        "p50": 13.911450005252846,
+        "p95": 155.24930000538006
+      }
+    },
+    "news": {
+      "total_ms": {
+        "mean": 155.40334000252187,
+        "p50": 128.60440000076778,
+        "p95": 228.28640000079758
+      },
+      "route_ms": {
+        "mean": 124.52006000094116,
+        "p50": 100.75899999355897,
+        "p95": 195.71690002339892
+      },
+      "verify_including_retrieval_ms": {
+        "mean": 30.883280001580715,
+        "p50": 28.89420001883991,
+        "p95": 43.31780000939034
+      }
+    },
+    "textbook": {
+      "total_ms": {
+        "mean": 37493.75620000259,
+        "p50": 6123.998299997766,
+        "p95": 105966.76370000932
+      },
+      "route_ms": {
+        "mean": 101.25443333527073,
+        "p50": 72.1311999950558,
+        "p95": 172.9992000036873
+      },
+      "verify_including_retrieval_ms": {
+        "mean": 37392.501766667316,
+        "p50": 5950.999099994078,
+        "p95": 105894.63250001427
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "L01",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 112543.62439998658,
+      "verify_including_retrieval_ms": 155.24930000538006,
+      "total_ms": 112698.87369999196
+    },
+    {
+      "id": "N01",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 53.684999991673976,
+      "verify_including_retrieval_ms": 43.31780000939034,
+      "total_ms": 97.00280000106432
+    },
+    {
+      "id": "M01",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 55.46969998977147,
+      "verify_including_retrieval_ms": 14.594400010537356,
+      "total_ms": 70.06410000030883
+    },
+    {
+      "id": "MC01",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 82.75979998870753,
+      "verify_including_retrieval_ms": 13.228499999968335,
+      "total_ms": 95.98829998867586
+    },
+    {
+      "id": "MC07",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "route_ms": 58.63290000706911,
+      "verify_including_retrieval_ms": 331.8736999935936,
+      "total_ms": 390.50660000066273
+    },
+    {
+      "id": "MC21",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "route_ms": 72.1311999950558,
+      "verify_including_retrieval_ms": 105894.63250001427,
+      "total_ms": 105966.76370000932
+    },
+    {
+      "id": "L02",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 195.71690002339892,
+      "verify_including_retrieval_ms": 32.569499977398664,
+      "total_ms": 228.28640000079758
+    },
+    {
+      "id": "N02",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 172.72920001414604,
+      "verify_including_retrieval_ms": 24.48970000841655,
+      "total_ms": 197.2189000225626
+    },
+    {
+      "id": "M02",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 99.71019998192787,
+      "verify_including_retrieval_ms": 28.89420001883991,
+      "total_ms": 128.60440000076778
+    },
+    {
+      "id": "MC02",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 106.11039999639615,
+      "verify_including_retrieval_ms": 13.034100004006177,
+      "total_ms": 119.14450000040233
+    },
+    {
+      "id": "MC08",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "route_ms": 100.75899999355897,
+      "verify_including_retrieval_ms": 25.145199993858114,
+      "total_ms": 125.90419998741709
+    },
+    {
+      "id": "MC22",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "route_ms": 172.9992000036873,
+      "verify_including_retrieval_ms": 5950.999099994078,
+      "total_ms": 6123.998299997766
+    }
+  ]
+}

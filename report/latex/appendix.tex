@@ -1,0 +1,208 @@
+% !TEX root = ./main.tex
+\chapter{ALGORITHMIC PSEUDOCODE, SOURCE CODE LISTINGS, AND REPRODUCIBILITY COMMANDS}
+\label{app:code}
+\label{app:uml}
+
+This appendix consolidates the formal algorithmic pseudocode, local HTTP API route specifications, core Python source code excerpts, and command-line reproduction instructions referenced across Chapters~3--5, keeping the main text focused on methodology and empirical reasoning.
+
+% =========================================================
+\section{Formal Algorithmic Pseudocode}
+\label{app:algorithms}
+
+Algorithm~\ref{alg:ddmsv_master} specifies the end-to-end orchestration across Vietnamese proposition decomposition, domain routing, specialized verification, split conformal calibration, and minimum-edit span repair (Section~\ref{sec:framework_overview}). Algorithm~\ref{alg:tscv_verify} specifies the syndication-filtered tiered consensus and normative slot verification procedure for the News and Statutory Law branches (Section~\ref{sec:tscv_law}).
+
+\begin{algorithm}[H]
+\caption{End-to-End Domain-Decomposed Claim Verification (DD-MSV)}
+\label{alg:ddmsv_master}
+\footnotesize
+\textbf{Input:} Highlighted Vietnamese claim $Y$; source registry $\mathcal{R}$ \& user profile $\mathcal{U}$; textbook corpus $\mathcal{K}_{\text{GDPT}}$; calibrated quantile $\hat{q}_{1-\alpha}$ ($\alpha = 0.05$).\\
+\textbf{Output:} Composite verdict $\hat{V}(Y)$, $\text{SW-FActScore}(Y)$, repaired text $\hat{Y}^{*}$, provenance set $\mathcal{P}_{\text{prov}}$.
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt]
+    \item $\mathcal{A}(Y) = \{p_1, \dots, p_m\} \leftarrow \Phi_{\text{decomp}}(Y)$ (functional clause split, coreference, unit \& double-negation normalization; Section~\ref{sec:vn_decomposition}).
+    \item Initialize $\hat{Y}^{*} \leftarrow Y$, $\mathcal{P}_{\text{prov}} \leftarrow \emptyset$, $\mathcal{V} \leftarrow [\;]$.
+    \item \textbf{for each} atomic proposition $p_j \in \mathcal{A}(Y)$ \textbf{do}
+    \item \hspace{1.2em} Route domain $d_j \leftarrow R(p_j) \in \{\text{NEWS}, \text{LAW}, \text{MATH}, \text{OTHER}\}$.
+    \item \hspace{1.2em} \textbf{if} $d_j \in \{\text{NEWS}, \text{LAW}\}$ \textbf{then}
+    \item \hspace{2.4em} Retrieve snippets $\mathcal{E}_j$ prioritized by $(\mathcal{R}, \mathcal{U})$ (activating 30-day recency gate if volatile).
+    \item \hspace{2.4em} $(\widetilde{\text{CS}}_j, \widetilde{\text{IS}}_j, \mathcal{S}_{\text{hall}, j}) \leftarrow \text{VerifyNewsLaw}(p_j, \mathcal{E}_j, \mathcal{R}, \mathcal{U})$ via Algorithm~\ref{alg:tscv_verify}.
+    \item \hspace{1.2em} \textbf{else if} $d_j = \text{MATH}$ \textbf{then}
+    \item \hspace{2.4em} $(\widetilde{\text{CS}}_j, \widetilde{\text{IS}}_j, \mathcal{S}_{\text{hall}, j}) \leftarrow \text{VerifyMathCGV}(p_j, \mathcal{K}_{\text{GDPT}})$ via Layers 0--3 (Section~\ref{sec:cgv_math}).
+    \item \hspace{1.2em} \textbf{else} $(\widetilde{\text{CS}}_j, \widetilde{\text{IS}}_j, \mathcal{S}_{\text{hall}, j}) \leftarrow (0, 0, \emptyset)$.
+    \item \hspace{1.2em} Compute $s(p_j, y)$ for $y \in \{\text{TRUE}, \text{FALSE}\}$ and form $\Gamma_\alpha(p_j) = \{y : s(p_j, y) \le \hat{q}_{1-\alpha}\}$ (Section~\ref{sec:conformal_repair}).
+    \item \hspace{1.2em} Assign $v_j \leftarrow \text{INSUFFICIENT\_EVIDENCE}$ if $|\Gamma_\alpha(p_j)| = 0$; $\text{CONTESTED}$ if $|\Gamma_\alpha(p_j)| = 2$; else unique $y \in \Gamma_\alpha(p_j)$.
+    \item \hspace{1.2em} \textbf{if} $v_j = \text{CONFIRMED\_FALSE}$ and $\mathcal{S}_{\text{hall}, j} \neq \emptyset$ \textbf{then} $\hat{Y}^{*} \leftarrow \Psi_{\text{repair}}(\hat{Y}^{*}, \mathcal{S}_{\text{hall}, j}, \mathcal{E}_j)$ (Section~\ref{sec:span_repair}).
+    \item \hspace{1.2em} Append $v_j$ to $\mathcal{V}$ and top authoritative citations from $\mathcal{E}_j$ to $\mathcal{P}_{\text{prov}}$.
+    \item \textbf{end for}
+    \item Compute $\text{SW-FActScore}(Y)$ via Eq.~\eqref{eq:sw_factscore}, aggregate $\hat{V}(Y) = A(\mathcal{V})$, and \textbf{return} $(\hat{V}(Y), \text{SW-FActScore}(Y), \hat{Y}^{*}, \mathcal{P}_{\text{prov}})$.
+\end{enumerate}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Syndication-Filtered Tiered Consensus and Normative Slot Verification}
+\label{alg:tscv_verify}
+\footnotesize
+\textbf{Input:} Atomic proposition $p_j$; raw snippets $\mathcal{D} = \{D_1, \dots, D_M\}$; registry $(\mathcal{R}, \mathcal{U})$.\\
+\textbf{Output:} Calibrated scores $(\widetilde{\text{CS}}_j, \widetilde{\text{IS}}_j)$ and erroneous spans $\mathcal{S}_{\text{hall}, j}$.
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt]
+    \item Strip navbar clocks, extract timestamps $\Delta t_i$, prune stale snippets ($\Delta t_i > T_{\text{stale}}$), and drop Tier-0 user-blocked domains.
+    \item Collapse near-duplicates where $\text{Sim}(D_u, D_v) \ge 0.65$ (Eq.~\eqref{eq:broder_sim}) and merge canonical editorial aliases into $\mathcal{D}'$ ($|\mathcal{D}'| = k \le M$).
+    \item Initialize $\mathcal{G}^{+} \leftarrow \emptyset$, $\mathcal{G}^{-} \leftarrow \emptyset$, $\mathcal{S}_{\text{hall}, j} \leftarrow \emptyset$.
+    \item \textbf{for each} $E_i \in \mathcal{D}'$ \textbf{do}
+    \item \hspace{1.2em} $w_i^{(0)} \leftarrow W_{\text{final}}(\text{domain}(E_i)) \cdot w_{\text{temporal}}(\Delta t_i)$ via Eq.~\eqref{eq:bayes_shrinkage}.
+    \item \hspace{1.2em} Evaluate $\mathcal{I}_{\text{slot}}(E_i, p_j)$ (Eq.~\eqref{eq:slot_conflict}), $\text{CDSI}(E_i, p_j)$ (Eq.~\eqref{eq:cdsi}), and statutory lifecycle/interval $[L_E, U_E]$.
+    \item \hspace{1.2em} \textbf{if} any deterministic guard triggers \textbf{then} add $(E_i, w_i^{(0)})$ to $\mathcal{G}^{-}$ and append spans to $\mathcal{S}_{\text{hall}, j}$.
+    \item \hspace{1.2em} \textbf{else if} entity--quantity (within $\varepsilon_{\text{round}} = 0.15\%$) and predicate alignment holds \textbf{then} add $(E_i, w_i^{(0)})$ to $\mathcal{G}^{+}$.
+    \item \textbf{end for}
+    \item Propagate bounded weights $\tilde{w}_i$ via Eq.~\eqref{eq:graph_prop}, compute $\widetilde{\text{CS}}_j = S(\mathcal{G}^{+})$ and $\widetilde{\text{IS}}_j = S(\mathcal{G}^{-})$ via Eq.~\eqref{eq:log_consensus}, and \textbf{return} $(\widetilde{\text{CS}}_j, \widetilde{\text{IS}}_j, \mathcal{S}_{\text{hall}, j})$.
+\end{enumerate}
+\end{algorithm}
+
+% =========================================================
+\section{Local Edge Service HTTP API Specification}
+\label{app:api_routes}
+
+Table~\ref{tab:project_routes} summarizes the FastAPI endpoints exposed on \texttt{localhost:8000} by \texttt{2\_Local\_\allowbreak Edge\_Node/\allowbreak local\_\allowbreak agent.py} for the Manifest~V3 Chrome Extension and local dashboard (referenced in Section~\ref{subsec:project_paths}).
+
+\begin{table}[H]
+\centering
+\caption{Browser actions and local FastAPI HTTP routes for verification and trust settings.}
+\label{tab:project_routes}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.0cm} Y}
+\toprule
+\textbf{Action} & \textbf{HTTP Endpoint} & \textbf{Observable Payload / State Change} \\
+\midrule
+Select a preset & \texttt{POST /trust-sources/preset} & Applies active news and law tier overrides for the chosen community preset. \\
+Edit a tier & \texttt{POST /trust-sources} & Updates domain, scope, and tier ($0$ blocks the domain). \\
+Check single claim & \texttt{POST /check-text-v2} & Returns routed domain, supporting passages, calibrated verdict, and repair diff. \\
+Check compound text & \texttt{POST /check-claims} & Extracts atomic claims and returns per-claim route, verdict, and SW-FActScore. \\
+Expand retrieval & \texttt{POST /check-more} & Fetches additional candidate snippets surviving syndication and staleness filters. \\
+Restore defaults & \texttt{POST /trust-sources/reset} & Clears custom overrides and restores institutional source tiers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================
+\section{Core Python Source Code Listings}
+\label{app:source_listings}
+
+\subsection{Generic Quantity and Formula Consistency Guard}
+\label{app:listing_guard}
+
+Listing~\ref{lst:consistency_guard} presents the core verification functions of \texttt{2\_Local\_\allowbreak Edge\_Node/\allowbreak nlp\_engine/\allowbreak consistency\_\allowbreak guard.py} implementing the \textit{QuanTemp}-inspired unit-anchored quantity check and SymPy equation-equivalence veto evaluated in Section~\ref{sec:blind_validation}.
+
+\begin{lstlisting}[language=Python, caption={Unit-anchored quantity and SymPy equation consistency guard (\texttt{consistency\_guard.py}).}, label={lst:consistency_guard}]
+import re
+from typing import Dict, List, Optional
+
+UNIT_PATTERN = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*(%|phan tram|ngay|gio|thang|tuoi|tuan|phut)",
+    re.IGNORECASE,
+)
+
+def extract_quantities(text: str) -> Dict[str, set]:
+    out: Dict[str, set] = {}
+    for num, unit in UNIT_PATTERN.findall(text):
+        v = float(num.replace(",", "."))
+        u = "%" if unit.lower() in ("%", "phan tram") else unit.lower()
+        out.setdefault(u, set()).add(v)
+    return out
+
+def quantity_conflicts(claim: str, evidence: str) -> List[str]:
+    cq, eq = extract_quantities(claim), extract_quantities(evidence)
+    reasons = []
+    for unit, vals in cq.items():
+        if unit in eq:
+            missing = sorted(v for v in vals if v not in eq[unit])
+            if missing:
+                reasons.append(f"quantity {missing} {unit} not in {sorted(eq[unit])}")
+    return reasons
+
+def _sym_equal(a: str, b: str) -> Optional[bool]:
+    try:
+        import sympy as sp
+        from sympy.parsing.sympy_parser import (
+            parse_expr, standard_transformations,
+            implicit_multiplication_application, factorial_notation,
+        )
+        tr = standard_transformations + (
+            implicit_multiplication_application, factorial_notation,
+        )
+        ea = parse_expr(a.replace("^", "**"), transformations=tr)
+        eb = parse_expr(b.replace("^", "**"), transformations=tr)
+        return bool(sp.simplify(ea - eb) == 0)
+    except Exception:
+        return None
+
+def check_consistency(claim: str, evidence_texts: List[str]) -> Dict[str, object]:
+    """One-way veto: flag conflict only when explicit clashes occur and zero passages agree."""
+    cq, ceq = extract_quantities(claim), extract_equations(claim)
+    conflicts, agree = [], False
+    for ev in evidence_texts:
+        r = (quantity_conflicts(claim, ev)
+             + equation_conflicts(claim, ev)
+             + comparator_conflicts(claim, ev))
+        comparable = bool((set(cq) & set(extract_quantities(ev)))
+                          or (set(ceq) & set(extract_equations(ev))))
+        if r:
+            conflicts.extend(r)
+        elif comparable:
+            agree = True
+    return {"conflict": bool(conflicts) and not agree, "reasons": conflicts}
+\end{lstlisting}
+
+\subsection{Split Conformal Nonconformity Scoring and Prediction Set}
+\label{app:listing_conformal}
+
+Listing~\ref{lst:conformal} summarizes the $\tau$-regularized split conformal prediction-set rule in \texttt{2\_Local\_\allowbreak Edge\_Node/\allowbreak nlp\_engine/\allowbreak conformal\_\allowbreak calibrator.py} corresponding to Equations~\eqref{eq:nonconformity}--\eqref{eq:conformal_guarantee}.
+
+\begin{lstlisting}[language=Python, caption={Split conformal prediction set construction (\texttt{conformal\_calibrator.py}).}, label={lst:conformal}]
+import math
+
+def nonconformity_scores(cs: float, is_score: float, tau: float) -> dict:
+    denom = cs + is_score + tau
+    return {
+        "TRUE": 1.0 - (cs / denom),
+        "FALSE": 1.0 - (is_score / denom),
+    }
+
+def conformal_set_decision(cs: float, is_score: float, tau: float, q_hat: float) -> str:
+    scores = nonconformity_scores(cs, is_score, tau)
+    pred_set = [y for y, s in scores.items() if s <= q_hat]
+    if len(pred_set) == 1:
+        return "CONFIRMED_TRUE" if pred_set[0] == "TRUE" else "CONFIRMED_FALSE"
+    if len(pred_set) == 2:
+        return "CONTESTED"
+    return "INSUFFICIENT_EVIDENCE"
+\end{lstlisting}
+
+% =========================================================
+\section{Repository Layout and Reproducibility Commands}
+\label{app:repro_cli}
+
+Listing~\ref{lst:repro_commands} provides the exact offline commands and artifact paths needed to verify all unit tests, SHA-256 frozen manifests, benchmark tables, confidence intervals, and 300-DPI figures reported in Chapters~4 and~5. Search-API credentials are stored exclusively in an untracked \texttt{client\_config.local.txt} file outside version control.
+
+\begin{lstlisting}[language=bash, caption={Offline command-line protocol for reproducing all thesis tables, tests, and figures.}, label={lst:repro_commands}]
+# 1. Run full unit and regression test suite (98 tests, offline)
+python -X utf8 -m pytest --ignore=thesis_output -q
+
+# 2. Reproduce oracle benchmark accuracy (171/180) and exact span count (3/16)
+#    Reads: report/week1_oracle_raw.jsonl -> Writes: report/week1_oracle.json
+python -X utf8 scripts/evaluate_oracle.py --score-only
+
+# 3. Reproduce 95% Wilson confidence intervals (Table 5.5)
+#    Writes: report/confidence_intervals.json
+python -X utf8 scripts/compute_confidence_intervals.py
+
+# 4. Verify SHA-256 freeze manifest and score out-of-template blind sets (Table 5.14)
+#    Manifests: benchmarks/blind_v0/frozen_manifest.json, benchmarks/blind_v1/frozen_manifest.json
+python -X utf8 scripts/run_blind_eval.py --set v0 --score-only
+python -X utf8 scripts/run_blind_eval.py --set v1 --score-only
+
+# 5. Compute inter-annotator Cohen's kappa once second-annotator CSV is supplied
+python -X utf8 scripts/blind_kappa.py
+
+# 6. Regenerate all 300-DPI publication figures into report/latex/figures/
+python -X utf8 scripts/generate_chapter4_figures.py
+\end{lstlisting}

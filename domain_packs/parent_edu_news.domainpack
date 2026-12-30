@@ -1,0 +1,52 @@
+{
+  "id": "parent_edu_news",
+  "name": "Tin Tức & Chính Sách Phụ Huynh (CLIFF / CDSI)",
+  "domain_type": "news",
+  "version": "1.8.0",
+  "owner_group": "hoi_phu_huynh_va_nha_truong",
+  "description": "Tập hợp ràng buộc ngữ cảnh (Contextual Constraints), case study VTV24 thạc sĩ, thang đo méo mó CDSI và khử lặp TTXVN.",
+  "created_at": "2026-10-30T09:10:04.780102",
+  "updated_at": "2026-10-30T09:10:04.780102",
+  "content": {
+    "rules": [
+      {
+        "id": "vtv24_thac_si_hoc_bong",
+        "type": "contextual_constraint",
+        "case_name": "VTV24 Case Study: Quy chế thạc sĩ đi làm toàn thời gian",
+        "source_doc": "Nghị định 179 / Quy chế đào tạo thạc sĩ",
+        "required_conditions": [
+          "thuộc diện hưởng học bổng ngân sách",
+          "Nghị định 179"
+        ],
+        "prohibited_claim_patterns": [
+          "cấm tất cả học viên thạc sĩ đi làm",
+          "không được đi làm toàn thời gian"
+        ],
+        "severity": "CRITICAL_DISTORTION",
+        "cdsi_weight": 96.0
+      },
+      {
+        "id": "chinh_sach_hoc_phi",
+        "type": "contextual_constraint",
+        "case_name": "Chính sách miễn giảm học phí",
+        "required_conditions": [
+          "thuộc diện hộ nghèo ở vùng sâu vùng xa",
+          "học sinh khuyết tật"
+        ],
+        "prohibited_claim_patterns": [
+          "miễn học phí tất cả các cấp trên toàn quốc"
+        ],
+        "severity": "CRITICAL_DISTORTION"
+      }
+    ],
+    "syndication_threshold": 0.65,
+    "continuous_decay_half_life_hours": 12.0,
+    "active_verifiers": [
+      "ContextualConstraintSet",
+      "CDSIEngine",
+      "EditorialSyndicationFilter"
+    ]
+  },
+  "permission": "organization",
+  "integrity_hash": "9406ce8dcb51d0aad2f473978670ba2fb6202a317c1482e5386e703d42753c24"
+}

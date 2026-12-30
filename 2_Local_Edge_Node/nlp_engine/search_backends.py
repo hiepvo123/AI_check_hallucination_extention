@@ -12,6 +12,16 @@ Cấu hình trong client_config.txt (tương tự SERVER_URL/CLIENT_ID đã có)
     NEWS_SEARCH_BACKEND=google
     GOOGLE_CSE_API_KEY=xxx
     GOOGLE_CSE_CX=xxx                    # Search engine ID (Custom Search JSON API)
+
+CẬP NHẬT (2026-09-26, trục Temporal Validity): SearchCandidate có thêm
+published_at (Optional[str], ISO-8601) — ngày đăng bài do CHÍNH search API
+trả về, nếu API đó có cung cấp. Đây chỉ là 1 trong 2 nguồn ngày mà
+news_verifier.py dùng (nguồn còn lại là heuristic trích từ URL/title, xem
+news_verifier.py::_extract_published_at()) — để module này KHÔNG phải biết
+gì về cách news_verifier.py dùng ngày đó, giữ đúng nguyên tắc tách lớp cũ
+("nơi lấy dữ liệu" tách khỏi "cách dùng dữ liệu"). None khi API không cung
+cấp field ngày (KHÔNG suy đoán) — MockSearchBackend/DuckDuckGoSearchBackend
+luôn trả None vì không có field ngày trong response tương ứng.
 """
 
 from __future__ import annotations
@@ -31,13 +41,24 @@ class SearchCandidate:
     domain: str
     title: str
     snippet: str
+    # CẬP NHẬT 2026-09-26 (Temporal Validity): ISO-8601 string nếu search API
+    # có trả ngày đăng, ngược lại None — xem docstring đầu file.
+    published_at: Optional[str] = None
 
 
 class SearchBackend(ABC):
     @abstractmethod
-    def search(self, query: str, site_filter: Optional[List[str]] = None, top_n: int = 8) -> List[SearchCandidate]:
+    def search(
+        self,
+        query: str,
+        site_filter: Optional[List[str]] = None,
+        top_n: int = 8,
+        recency_days: Optional[int] = None,
+    ) -> List[SearchCandidate]:
         """Trả về danh sách candidate. site_filter là danh sách domain (vd ['vnexpress.net'])
-        để giới hạn tìm kiếm — dùng cho từng Tier riêng theo Algorithm 1 trong framework doc."""
+        để giới hạn tìm kiếm — dùng cho từng Tier riêng theo Algorithm 1 trong framework doc.
+        recency_days: nếu khác None (khi claim VOLATILE), giới hạn kết quả tìm kiếm trong
+        số ngày gần nhất (df=m / dateRestrict=d30 / days=30) để chặn bài báo cũ từ gốc."""
         raise NotImplementedError
 
 
@@ -50,7 +71,13 @@ class MockSearchBackend(SearchBackend):
     backend này — đúng hành vi mong muốn (thà nói "chưa đủ căn cứ" còn hơn báo sai).
     """
 
-    def search(self, query: str, site_filter: Optional[List[str]] = None, top_n: int = 8) -> List[SearchCandidate]:
+    def search(
+        self,
+        query: str,
+        site_filter: Optional[List[str]] = None,
+        top_n: int = 8,
+        recency_days: Optional[int] = None,
+    ) -> List[SearchCandidate]:
         print(f"[MockSearchBackend] (offline) query='{query[:60]}' site_filter={site_filter} "
               f"-> trả về rỗng. Cắm NEWS_SEARCH_BACKEND=google trong client_config.txt để dùng thật.")
         return []
@@ -68,6 +95,10 @@ class DuckDuckGoSearchBackend(SearchBackend):
     Nếu sau này cần ổn định hơn, đổi NEWS_SEARCH_BACKEND=google trong
     client_config.txt (cần GOOGLE_CSE_API_KEY/CX + billing account) mà
     KHÔNG cần sửa gì ở news_verifier.py / textbook_verifier.py.
+
+    published_at LUÔN None ở backend này — trang HTML không-JS của DuckDuckGo
+    không lộ ngày đăng bài trong kết quả tìm kiếm (khác info box của trang
+    JS đầy đủ) — news_verifier.py sẽ tự lùi về heuristic URL/title.
     """
 
     ENDPOINT = "https://html.duckduckgo.com/html/"
@@ -83,7 +114,13 @@ class DuckDuckGoSearchBackend(SearchBackend):
         "Content-Type": "application/x-www-form-urlencoded",
     }
 
-    def search(self, query: str, site_filter: Optional[List[str]] = None, top_n: int = 8) -> List[SearchCandidate]:
+    def search(
+        self,
+        query: str,
+        site_filter: Optional[List[str]] = None,
+        top_n: int = 8,
+        recency_days: Optional[int] = None,
+    ) -> List[SearchCandidate]:
         import re
         import requests
         from urllib.parse import parse_qs, unquote
@@ -119,9 +156,17 @@ class DuckDuckGoSearchBackend(SearchBackend):
 
         for domain in domains_to_try:
             q = f"site:{domain} {query}" if domain else query
+            post_data = {"q": q}
+            if recency_days is not None:
+                if recency_days <= 7:
+                    post_data["df"] = "w"
+                elif recency_days <= 31:
+                    post_data["df"] = "m"
+                else:
+                    post_data["df"] = "y"
             try:
                 resp = requests.post(
-                    self.ENDPOINT, data={"q": q}, headers=self._HEADERS, timeout=10
+                    self.ENDPOINT, data=post_data, headers=self._HEADERS, timeout=10
                 )
                 resp.raise_for_status()
                 html_text = resp.text
@@ -142,6 +187,7 @@ class DuckDuckGoSearchBackend(SearchBackend):
                     domain=urlparse(url).netloc.replace("www.", ""),
                     title=_clean(title_html),
                     snippet=snippet,
+                    published_at=None,
                 ))
 
             if len(results) >= top_n:
@@ -171,7 +217,34 @@ class TavilySearchBackend(SearchBackend):
             )
         self.api_key = TAVILY_API_KEY
 
-    def search(self, query: str, site_filter: Optional[List[str]] = None, top_n: int = 8) -> List[SearchCandidate]:
+    @staticmethod
+    def _sanitize_snippet(text: str) -> str:
+        """Làm sạch header menu/đồng hồ trang báo và tiền tố 'Title: ... #' do Tavily cào thô."""
+        import re
+        if not text:
+            return ""
+        s = text.strip()
+        # Loại bỏ dòng đồng hồ + thanh menu đầu trang của CafeF/VCCorp (vd: "08:01 , 30/10/2026 XÃ HỘI CHỨNG KHOÁN...")
+        s = re.sub(
+            r"^\d{1,2}:\d{2}\s*,\s*\d{1,2}/\d{1,2}/20\d{2}\s+XÃ\s+HỘI\s+CHỨNG\s+KHOÁN.*?(?:Top|\n|$)",
+            "",
+            s,
+            flags=re.IGNORECASE,
+        ).strip()
+        # Nếu snippet bắt đầu bằng "Title: ... # ..." (lặp lại tiêu đề), giữ phần nội dung sau dấu #
+        if s.lower().startswith("title:") and "#" in s[:220]:
+            parts = s.split("#", 1)
+            if len(parts[1].strip()) > 30:
+                s = parts[1].strip()
+        return s
+
+    def search(
+        self,
+        query: str,
+        site_filter: Optional[List[str]] = None,
+        top_n: int = 8,
+        recency_days: Optional[int] = None,
+    ) -> List[SearchCandidate]:
         import requests
 
         headers = {
@@ -188,6 +261,9 @@ class TavilySearchBackend(SearchBackend):
         # nguồn tier 1+2 của mình.
         if site_filter:
             payload["include_domains"] = site_filter[:300]
+        if recency_days is not None:
+            payload["days"] = max(1, int(recency_days))
+            payload["time_range"] = "month" if recency_days <= 31 else "year"
 
         results: List[SearchCandidate] = []
         try:
@@ -200,11 +276,19 @@ class TavilySearchBackend(SearchBackend):
 
         for item in data.get("results", [])[:top_n]:
             url = item.get("url", "")
+            raw_snippet = item.get("content", "")
+            clean_snippet = self._sanitize_snippet(raw_snippet)
+            if not clean_snippet:
+                continue
             results.append(SearchCandidate(
                 url=url,
                 domain=urlparse(url).netloc.replace("www.", ""),
                 title=item.get("title", ""),
-                snippet=item.get("content", ""),
+                snippet=clean_snippet,
+                # CẬP NHẬT 2026-09-26: Tavily API CÓ THỂ trả "published_date" cho
+                # 1 số kết quả (tuỳ nguồn) — lấy best-effort qua .get(), None nếu
+                # thiếu (KHÔNG suy đoán).
+                published_at=item.get("published_date"),
             ))
 
         return results[:top_n]
@@ -232,7 +316,34 @@ class GoogleCustomSearchBackend(SearchBackend):
         self.api_key = GOOGLE_CSE_API_KEY
         self.cx = GOOGLE_CSE_CX
 
-    def search(self, query: str, site_filter: Optional[List[str]] = None, top_n: int = 8) -> List[SearchCandidate]:
+    @staticmethod
+    def _extract_published_at(item: dict) -> Optional[str]:
+        """CẬP NHẬT 2026-09-26: Google CSE không có field ngày riêng, nhưng
+        THƯỜNG trả kèm metatags của trang (Open Graph / article) trong
+        item['pagemap']['metatags'][0] khi trang nguồn có khai báo — thử vài
+        tên field phổ biến, best-effort, None nếu không có tag nào khớp
+        (KHÔNG suy đoán ngày từ nơi khác ở đây, để _extract_published_at
+        trong news_verifier.py tự lo phần heuristic URL/title riêng)."""
+        try:
+            metatags = item.get("pagemap", {}).get("metatags", [{}])[0]
+        except (KeyError, IndexError, AttributeError):
+            return None
+        for key in (
+            "article:published_time", "og:article:published_time",
+            "datepublished", "date", "pubdate",
+        ):
+            val = metatags.get(key)
+            if val:
+                return val
+        return None
+
+    def search(
+        self,
+        query: str,
+        site_filter: Optional[List[str]] = None,
+        top_n: int = 8,
+        recency_days: Optional[int] = None,
+    ) -> List[SearchCandidate]:
         import requests
 
         results: List[SearchCandidate] = []
@@ -252,6 +363,8 @@ class GoogleCustomSearchBackend(SearchBackend):
             if domain:
                 params["siteSearch"] = domain
                 params["siteSearchFilter"] = "i"
+            if recency_days is not None:
+                params["dateRestrict"] = f"d{max(1, int(recency_days))}"
             try:
                 resp = requests.get(self.ENDPOINT, params=params, timeout=8)
                 resp.raise_for_status()
@@ -267,6 +380,7 @@ class GoogleCustomSearchBackend(SearchBackend):
                     domain=urlparse(url).netloc.replace("www.", ""),
                     title=item.get("title", ""),
                     snippet=item.get("snippet", ""),
+                    published_at=self._extract_published_at(item),
                 ))
 
             if len(results) >= top_n:

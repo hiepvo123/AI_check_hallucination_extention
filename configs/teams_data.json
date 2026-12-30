@@ -1,0 +1,88 @@
+{
+  "TEAM-TOAN-12": {
+    "team_id": "TEAM-TOAN-12",
+    "team_name": "📐 Nhóm Ôn thi Toán THPT 12A1",
+    "subject": "Toán học 12",
+    "author": "Thầy Tuấn & Lớp 12A1",
+    "description": "Nhóm cùng kiểm chứng các bài toán khảo sát đồ thị, tiệm cận, đạo hàm và tích phân.",
+    "members": [
+      "Thầy Tuấn (Trưởng nhóm)",
+      "Bạn Nam (12A1)",
+      "Bạn Linh",
+      "Bạn Minh"
+    ],
+    "created_at": "2026-10-21 08:00",
+    "trust_pack_id": "pack_toan_thpt",
+    "trust_profile": {
+      "news": {
+        "toanmath.com": 1,
+        "moet.gov.vn": 1,
+        "vietjack.com": 2
+      },
+      "law": {}
+    },
+    "shared_claims": [
+      {
+        "id": "claim-toan-01",
+        "author": "Bạn Nam (12A1)",
+        "date": "2026-10-22 14:15",
+        "claim_text": "Đồ thị hàm số y = (2x + 1)/(x - 1) có tiệm cận đứng x = 1 và tiệm cận ngang y = 2.",
+        "verdict": "CONFIRMED_TRUE",
+        "confidence_percent": 98.0,
+        "domain": "textbook",
+        "notes": "Đã check bằng SymPy CAS và đối chiếu SGK KNTT, chuẩn xác 100%!",
+        "comments": [
+          {
+            "author": "Thầy Tuấn",
+            "comment": "Rất chuẩn, các bạn lưu lại vào vở ôn thi nhé.",
+            "date": "2026-10-22 14:30"
+          }
+        ]
+      }
+    ]
+  },
+  "TEAM-GDCD-LUAT": {
+    "team_id": "TEAM-GDCD-LUAT",
+    "team_name": "⚖️ Nhóm Nghiên cứu Pháp luật Đại cương",
+    "subject": "Giáo dục Công dân & Luật",
+    "author": "Nhóm SV K47 Luật",
+    "description": "Cùng chia sẻ và xác minh các quy định xử phạt vi phạm giao thông theo Nghị định 168/2024.",
+    "members": [
+      "Bạn Hoàng (Trưởng nhóm)",
+      "Bạn Thảo",
+      "Bạn Cường"
+    ],
+    "created_at": "2026-10-21 09:30",
+    "trust_pack_id": "pack_gdcd_phapluat",
+    "trust_profile": {
+      "news": {
+        "chinhphu.vn": 1,
+        "baochinhphu.vn": 1
+      },
+      "law": {
+        "vbpl.vn": 1,
+        "thuvienphapluat.vn": 1,
+        "moj.gov.vn": 1
+      }
+    },
+    "shared_claims": [
+      {
+        "id": "claim-luat-01",
+        "author": "Bạn Hoàng",
+        "date": "2026-10-22 16:40",
+        "claim_text": "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy vượt đèn đỏ bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng.",
+        "verdict": "CONFIRMED_FALSE",
+        "confidence_percent": 94.5,
+        "domain": "law",
+        "notes": "Mức phạt cũ là 800k - 1tr, Nghị định 168 mới đã tăng lên 4 - 6 triệu đồng! AI bịa luật cũ.",
+        "comments": [
+          {
+            "author": "Bạn Thảo",
+            "comment": "May quá mình vừa kiểm tra lại, suýt thì nhầm luật cũ.",
+            "date": "2026-10-22 17:00"
+          }
+        ]
+      }
+    ]
+  }
+}

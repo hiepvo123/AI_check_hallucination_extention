@@ -1,0 +1,40 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{000000}
+\definecolor{sea}{HTML}{000000}
+\definecolor{gold}{HTML}{000000}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,text=ink,
+ box/.style={draw=ink!85,fill=white,rounded corners=3pt,align=center,minimum height=1.22cm,inner sep=2pt},
+ flow/.style={draw=ink,line width=.85pt,-{Stealth[length=2mm]}},
+ data/.style={flow,draw=gold,dashed},
+ title/.style={font=\sffamily\bfseries\small,anchor=west}]
+\draw[black,fill=white,rounded corners=5pt] (0,0) rectangle (15.4,-2.16);
+\node[title] at (.15,-.33) {01 \quad USER INTERFACES};
+\node[box,minimum width=7cm] (ext) at (3.9,-1.29) {\textbf{Chrome extension}\\Select text and inspect highlighted spans};
+\node[box,minimum width=7cm] (dash) at (11.5,-1.29) {\textbf{Web dashboard}\\Assign news source tiers and review evidence};
+\draw[black,fill=white,rounded corners=5pt] (0,-2.9) rectangle (15.4,-12.18);
+\node[title,text=sea] at (.15,-3.23) {02 \quad LOCAL EDGE NODE};
+\node[box,fill=white,line width=1pt,minimum width=14.6cm,minimum height=.82cm] (api) at (7.7,-4.06) {\textbf{FastAPI gateway} \quad localhost:8000};
+\foreach \x/\t in {4.85/Claims and results,11.5/Trust profile and reports}{
+\draw[flow,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (\x,-1.9) -- node[right,font=\sffamily\footnotesize]{\t} (\x,-3.65);}
+\node[box,minimum width=11.6cm] (route) at (6.2,-5.6) {\textbf{Vietnamese claim processing}\\Split clauses, resolve references and route each atomic claim};
+\draw[flow] (6.2,-4.47)--(route);
+\foreach \x/\id/\t/\a/\b in {1.8/n/NEWS/User trust tiers/and recency,4.73/l/LAW/Statutory scope/and effective dates,7.67/m/MATH/Textbook retrieval/and SymPy,10.6/o/OTHER/No specialized/verifier}{
+\node[box,minimum width=2.8cm,minimum height=1.58cm,draw=sea!85,font=\sffamily\footnotesize] (\id) at (\x,-7.7) {\textcolor{sea}{\textbf{\t}}\\[2pt]\a\\\b};
+\draw[flow] (\x,-6.56)--(\id.north);
+\draw[ink,line width=.85pt] (\id.south)--(\x,-8.86);}
+\draw[ink,line width=.85pt] (1.8,-6.56)--(10.6,-6.56) (6.2,-6.21)--(6.2,-6.56) (1.8,-8.86)--(10.6,-8.86);
+\node[box,minimum width=11.6cm] (cal) at (6.2,-9.88) {\textbf{Calibration and aggregation}\\Assign claim verdicts, allow abstention and compute SW-FActScore};
+\draw[flow] (6.2,-8.86)--(cal);
+\node[box,minimum width=11.6cm,minimum height=.95cm,fill=white,line width=1pt] (out) at (6.2,-11.43) {\textbf{Verification report}\\Verdict, evidence and suggested edits for refuted spans};
+\draw[flow] (cal)--(out);
+\draw[flow] (out.east) -- (14.55,-11.43) -- node[above,rotate=90,pos=.68]{Return report} (14.55,-4.47);
+\draw[black,fill=white,rounded corners=5pt] (0,-12.7) rectangle (15.4,-15.1);
+\node[title,text=gold] at (.15,-13.08) {03 \quad EVIDENCE AND CONFIGURATION};
+\foreach \x/\a/\b/\c in {2.73/External web sources/News reports and/official legal documents,7.7/Local SQLite storage/Textbook passages and/verification records,12.67/Domain Hub/Shared domain packs/and trust settings}{
+\node[box,draw=gold!85,minimum width=4.65cm,minimum height=1.44cm] at (\x,-14.13) {\textbf{\a}\\\b\\\c};}
+\draw[data] (13,-12.7) -- (13,-6.56)--(10.6,-6.56);
+\node[rotate=90,fill=white,text=gold,font=\sffamily\footnotesize] at (13,-9.2) {Evidence and rules};
+\end{tikzpicture}
+\end{document}

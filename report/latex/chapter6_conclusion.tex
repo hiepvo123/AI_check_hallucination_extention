@@ -1,0 +1,156 @@
+% !TEX root = ./main.tex
+% =========================================================
+% CHAPTER 6: CONCLUSION
+% =========================================================
+
+\chapter{CONCLUSIONS, LIMITATIONS AND FUTURE WORK}
+\label{chap:conclusion}
+
+The examples in Chapter 5 show that readers can obtain different assessments from the same reports. They also show why the distinction between a source's weight and the scope of its authority matters. A profile can change a news score. It cannot turn a local announcement into a universal rule. This chapter summarizes the findings and identifies the evidence still needed before deployment.
+
+% ---------------------------------------------------------
+\section{Summary of Findings}
+\label{sec:summary_findings}
+
+With supplied domains and evidence, DD-MSV classified 171/180 claims correctly in Suites A and C. The combined success rate of 220/230 (95.65\%) also includes Suite B with 39 correct textbook decisions and 10 safe abstentions. The corresponding baseline total was 101/230 (43.91\%). Section~\ref{subsec:latency_eval} separately evaluates the backend starting from a claim alone.
+
+Addressing each research question defined in Section~\ref{sec:objectives_rqs} yields five specific findings:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.35em]
+    \item \textbf{Findings for RQ1 (Vietnamese Syntactic Decomposition and Domain Routing):}
+    On Suite~C, DD-MSV detected 10 of 13 half-truths, compared with 1 of 13 for B1. It located the exact erroneous substring in 3 of 16 annotated claims (18.75\%). Five of seven wholly false claims received the maximum predicted SW-FActScore, indicating a need to distinguish positive support from failure to detect a contradiction.
+
+    \item \textbf{Findings for RQ2 (Multi-Source Journalistic and Statutory Legal Verification):}
+    Neural NLI baselines exhibit $0.00\%$ recall on Vietnamese deontic polarity reversals and $13.79\text{--}17.24\%$ accuracy on statutory numeric distortions due to surface token overlap \cite{glockner2018breaking,mccoy2019right}. Combining institutional source stratification ($C_1$--$C_3$), Broder trigram shingle deduplication ($\theta_{\text{sim}} = 0.65$), volatility-aware temporal pruning ($T_{\text{stale}} = 24\text{ h}$), retail rounding tolerance ($\varepsilon_{\text{round}} = 0.15\%$), gated CDSI scope checking, and subject-aligned statutory interval verification achieves $100.0\%$ accuracy on Statutory Law ($50/50$), $100.0\%$ on deontic polarity reversals ($14/14$), $100.0\%$ on \textit{Lex Posterior} supersession ($7/7$), $100.0\%$ rejection of syndicated single-origin rumors ($6/6$), and $100.0\%$ on volatile temporal supersession ($8/8$). Component-wise ablations (Section~\ref{subsec:ablation_study}) establish that every guard is structurally necessary: removing statutory guards lowers combined accuracy by $15.56\text{ pp}$ (raising selective risk from $1.79\%$ to $18.45\%$), disabling temporal and scope guards drops \textit{Temporal\_Supersession} from $100.0\%$ to $37.5\%$, and removing tiered consensus and shingle deduplication collapses syndication safety from $100.0\%$ to $0.0\%$.
+
+
+    \item \textbf{Findings for RQ3 (Curriculum-Grounded Symbolic and Contrastive Verification):}
+    Dense embeddings and cross-encoders miss single-character algebraic inversions ($12.5\text{--}20.0\%$ accuracy on Suite~A) and suffer from Vietnamese diacritic embedding anisotropy on out-of-scope STEM queries ($\mu_{\text{oos}} = 0.662$), causing standalone NLI to falsely flag $90.00\%$ ($9/10$) of true Physics, Chemistry, and Biology statements as hallucinations. Integrating $2,829$ official \textit{GDPT 2018} Mathematics passages with SymPy symbolic proofs, knowledge-graph constant rules, H\'{a}n-Vi\^{e}t mathematical minimal-pair guards, and an asymmetric fallback safety gate ($\theta_{\text{fact}} = 0.85$) achieves $100.0\%$ accuracy on Suite~A Mathematics ($50/50$), $97.50\%$ ($39/40$) on live SQLite paraphrased retrieval (Suite~B), and $0.00\%$ out-of-scope STEM false-alarm rate ($10/10$ safe abstentions). Ablating SymPy CAS reduces Mathematics accuracy by $36.0\text{ pp}$ ($100.0\% \to 64.0\%$) and analytic graph accuracy to $12.5\%$.
+
+    \item \textbf{Findings for RQ4 (Calibrated Edge Reliability and Training-Free Extensibility):}
+    The calibration study asks three practical questions. Does the set of possible answers include the correct label? How often does the verifier give a definite answer? How often is that answer wrong? Section~\ref{subsec:conformal_eval} reports all three measurements. The local system also ran on a consumer CPU and accepted knowledge updates through \texttt{.domainpack} files without retraining the model.
+    \item \textbf{Findings for RQ5 (Personalized source trust).} On the food distribution example, both source pairs changed from insufficient evidence to confirmation under the matching preset. Blocking one outlet returned the verdict to insufficient evidence. On the library example with conflicting reports, all three profiles returned contested despite changes in the scores.
+
+\end{enumerate}
+
+Table~\ref{tab:rq_synthesis} summarizes the mapping between the five research questions, the evaluated DD-MSV mechanisms, and the principal quantitative results established in Chapter~\ref{chap:results}.
+
+\begin{table}[htbp]
+\centering
+\caption{Synthesis of research questions, architectural mechanisms, and key empirical findings of DD-MSV.}
+\label{tab:rq_synthesis}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{l Y Y c}
+\toprule
+\textbf{RQ} & \textbf{Evaluated DD-MSV Mechanism} & \textbf{Key Empirical Finding (Chapter~\ref{chap:results})} & \textbf{Ref.} \\
+\midrule
+\textbf{RQ1} & 4-level VN clause/anaphora decomposer, 10 isolating micro-slots, $\text{SW-FActScore}$, minimum-edit span repair & $76.92\%$ half-truth detection (vs.\ $7.69\%$ B1); $18.75\%$ span exact match on Suite~C & Sec.~\ref{sec:vn_decomposition}, \ref{subsec:stratified_results} \\
+\addlinespace[2pt]
+\textbf{RQ2} & Institutional $C_1$--$C_3$ consensus, Broder shingle dedup, temporal decay, gated CDSI, statutory interval/\textit{Lex Posterior} guards & $100\%$ Law ($50/50$), $100\%$ polarity ($14/14$), $100\%$ syndication safety ($6/6$), $100\%$ temporal supersession ($8/8$) & Sec.~\ref{sec:tscv_law}, \ref{subsec:ablation_study} \\
+\addlinespace[2pt]
+\textbf{RQ3} & 5-layer CGV over $2,829$ \textit{GDPT 2018} passages, SymPy CAS ratio/pole/extrema proofs, asymmetric fallback gate ($\theta_{\text{fact}} = 0.85$) & $100\%$ Suite~A Math ($50/50$); $97.50\%$ live SQLite Math; $0.00\%$ OOS STEM false-alarm rate (vs.\ $90.00\%$ B1) & Sec.~\ref{sec:cgv_math}, \ref{subsec:stratified_results} \\
+\addlinespace[2pt]
+\textbf{RQ4} & Split conformal risk control ($\alpha = 0.05$), online Empirical Bayes $C_3$, CPU-only edge node, declarative \texttt{.domainpack} hub & $95.65\%$ grand total ($220/230$); 100.00\% label coverage on the topic split; $4.75\%$ ECE; separate offline backend evaluation & Sec.~\ref{sec:conformal_repair}, \ref{subsec:latency_eval}, \ref{subsec:conformal_eval} \\
+\addlinespace[2pt]
+\textbf{RQ5} & Three tier profiles, fixed news reports & Two one-sided sets changed verdict across profiles. The mixed set remained contested. & Table~\ref{tab:trust_paired} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------
+\section{Contributions}
+\label{sec:contributions}
+
+Beyond the empirical findings above, this thesis makes five concrete methodological, algorithmic, systems, and resource contributions to automated fact verification in low-resource and isolating-language settings. Each is tied to a measured result: $95.00\%$ against $45.56\%$ for plain NLI on $180$ development-aligned claims (selective risk $1.79\%$ vs.\ $18.45\%$ without the statutory matrix), $88.46\%$ against $63.46\%$ ($p = 9.77 \times 10^{-4}$) on a strictly frozen $52$-claim out-of-template validation set once augmented with a generic \textit{QuanTemp}-style quantity/equation consistency guard (\texttt{DD-MSV-CG}, recovering from $69.23\%$ unguarded), $6/6$ syndicated rumors and $14/14$ out-of-scope/paraphrase items abstained on in Suites~A--C (95\% Wilson lower bounds $61\%$ and $78\%$), and a $10.00$-point accuracy loss without symbolic checking.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.35em]
+    \item \textbf{Domain Verification and Vietnamese Linguistic Guardrails:}
+    We formalize a modular verification paradigm that replaces monolithic entailment scoring with domain-routed, epistemically specialized verifiers. To address the isolating typology of Vietnamese \cite{nguyentaican1975,caoxuanhao1991,simpson2008vietnamese}, we design a four-level hierarchical decomposer supporting functional clause segmentation, demonstrative anaphora resolution \cite{grosz1995centering}, canonical quantity and double-negation normalization \cite{horn1989natural,vlachos2015identification}, a ten-slot isolating contrastive matrix, salience-weighted atomic scoring ($\text{SW-FActScore}$), and minimum-edit inline span repair \cite{gao2023rarr,mishra2024fine}.
+
+    \item \textbf{Source-Stratified Consensus, Temporal Filtering, and Normative Legal Verification:}
+    We formulate an interpretable multi-source aggregation framework that pairs axiomatic institutional source-tier priors ($C_1$--$C_3$ aligned with Vietnamese press regulations and international credibility standards \cite{jti2019cwa,iso24392}) with Empirical Bayes shrinkage, Broder trigram containment deduplication \cite{broder1997resemblance}, canonical newsroom grouping, volatility-aware exponential temporal decay \cite{kasai2023realtime,allein2023implicit}, retail rounding tolerance, gated Contextual Distortion Severity Index (CDSI) scope checking, and subject-aligned statutory interval verification encoding \textit{Lex Superior} and \textit{Lex Posterior}.
+
+    \item \textbf{Curriculum-Grounded Neuro-Symbolic Mathematical Verifier (CGV):}
+    We construct a five-layer mathematical verification engine that couples an offline SQLite knowledge base of $2,829$ curated passages from official Grade~10--12 \textit{GDPT 2018} Mathematics textbooks with live SymPy Computer Algebra System verification (algebraic ratio equivalence, rational-function poles and limits, and derivative extrema counts), knowledge-graph constant validation, H\'{a}n-Vi\^{e}t mathematical minimal-pair rules, and an asymmetric fallback safety gate designed to neutralize cross-domain embedding anisotropy.
+
+    \item \textbf{Privacy-Preserving Edge Implementation, Conformal Calibration, and Curated Vietnamese Benchmarks:}
+    We engineer an end-to-end client--edge prototype (Manifest~V3 Chrome Extension + local FastAPI/SQLite verification server) integrating distribution-free split conformal risk control \cite{quach2024conformal,mohri2024language}, selective abstention \cite{geifman2017selective}, and a declarative, SHA-256-verified \texttt{.domainpack} knowledge hub that enables training-free domain synchronization without parameter-level Federated Learning overhead \cite{mcmahan2017communication}. Alongside the system, we contribute a curated reference store ($3,513$ local reference units and $70$ domain-tier registry entries across $55$ unique core web domains, expandable to $72$ domains with sectoral and community profiles) and a three-suite held-out evaluation benchmark ($N = 230$ claims across $11$ counterfactual perturbation regimes).
+    \item \textbf{Personalized news verification.} The framework makes the choice of outlet tiers explicit. A reproducible paired test separates changes in the evidence scores from changes in the verdict. This allows a reader to audit how a preference affects an assessment without treating that preference as proof of the event.
+\end{enumerate}
+
+% ---------------------------------------------------------
+
+\section{Limitations}
+\label{sec:conclusion_limitations}
+
+\textbf{Representativeness of profiles.} The 23 runs use two synthetic claims. Fifteen used supplied stance labels and eight ran the news matcher on fixed snippets. All bypassed live search. A preset is a configurable list of outlets. It does not describe the beliefs or preferences of every member of a community. We did not measure user satisfaction or an improvement in real-world accuracy.
+
+\textbf{Availability of evidence.} In the initial offline claim-only run, 132 of 180 requests returned no sources. The result with supplied evidence therefore cannot be used as an estimate of browser performance.
+
+The follow-up in Section~\ref{subsec:followup} improved localization to 5/16 exact spans and offline verdict agreement to 47/180 after inspecting the evaluation examples. Adding a curated archive raised agreement to 79/180 (Section~\ref{subsec:offline_archive}). The 87 requests without matched sources and the concentration of gains in law limit generalization. A balanced independent sample with live retrieval remains necessary before making deployment claims.
+
+Consistent with the complete root-cause audit of all $10$ non-exact predictions in Section~\ref{subsec:error_analysis} and broader prototype evaluation in Section~\ref{subsec:limitations}, four technical and operational limitations bound the current system:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Rule-Coverage Boundaries and Out-of-Template Generalization:}
+    Because DD-MSV prioritizes explicit verification rules over unconstrained generative judgment, its recall on unseen provisions is bounded by rule coverage. While conformal and asymmetric safety gates safely abstained on all $14/14$ out-of-scope STEM and colloquial items in Suites~B and~C, our freeze-then-score out-of-template probe (Section~\ref{sec:blind_validation}) revealed that high-overlap single-passage statutory distortions outside curated micro-slots still induce NLI false confirmations in unguarded DD-MSV ($66.67\%$ on \texttt{blind\_v0}, $69.23\%$ on \texttt{blind\_v1}). Adding the domain-agnostic quantity and SymPy equation consistency guard (\texttt{DD-MSV-CG}) raises frozen \texttt{blind\_v1} accuracy to $88.46\%$ ($46/52$), yet $6/26$ non-numeric deontic or prose-formula false confirmations remain and blind labels are currently provisional single-annotator labels without live News retrieval.
+
+    \item \textbf{Symbolic Parsing Edge Cases and Compact English-Pretrained Encoder Scope:}
+    In the mathematical pillar, regex equation slicing remains sensitive to interleaved prose and inline notation (\texttt{MC29}), while early-return layer precedence skipped secondary lexical checks in \texttt{MC26}. Moreover, to stay within a $\approx 390\text{ MB}$ CPU-only edge footprint, both our dense retriever (\texttt{all-MiniLM-L6-v2}) and NLI baselines (\texttt{nli-MiniLM2-L6-H768}) use compact English-pretrained models; this introduces Vietnamese diacritic anisotropy ($\mu_{\text{oos}} = 0.662$ in Suite~B; OCR exercise noise in \texttt{tb\_037}) and means Baseline B1's $43.91\%$ score should not be extrapolated to heavier multilingual cross-encoders (e.g., \texttt{mDeBERTa-v3-XNLI}).
+
+    \item \textbf{External Search-API Dependencies and Source Digitization Lag:}
+    The local backend test excludes external search. Uncached queries depend on provider response times, rate limits, and access to dated primary sources. The offline results cannot establish performance with live web retrieval.
+
+    \item \textbf{Modality Scope, Pooled Conformal Exchangeability, and Benchmark Scale:}
+    The current prototype verifies textual claims and OCR-extracted screenshots but does not natively audit visual geometry diagrams, photographs, audio-visual media, or multi-header financial tables. The coverage result comes from the chosen benchmark split. Changes in news topics, publication patterns, or source profiles call for their own coverage measurements.
+\end{enumerate}
+
+\section{Ethical Considerations and Responsible Use}
+\label{sec:ethics}
+
+DD-MSV is an assistive tool for checking claims. It is not an authority. Three risks need explicit handling.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.28em]
+    \item \textbf{Wrong verdicts have consequences.} A false \texttt{CONFIRMED\_TRUE} on a legal or financial claim can mislead a reader. The system therefore reports abstention and confidence, shows the source behind each verdict, and should not be used for legal advice or for decisions with legal effect without human review. The measured binary error rate is $1.30\%$ with an interval up to $3.76\%$ (Table~\ref{tab:confidence_intervals}), which is not zero.
+    \item \textbf{Source weights encode value judgments.} Tier priors and reader-chosen profiles decide which outlets count. A profile can reflect a reader's preference but does not prove an event. The interface exposes the effective tier of each source so that a reader can audit its effect, and the default priors follow institutional criteria rather than political stance.
+    \item \textbf{Privacy and misuse.} Claims are processed locally and are not sent to a commercial LLM service, although retrieval queries may reach search providers. Keys are kept out of the repository. The tool could also be used to give false authority to a chosen narrative by selecting favorable tiers, which is why the paired test reports both scores and verdicts. No user data or participants were involved in the experiments.
+\end{itemize}
+
+% ---------------------------------------------------------
+\section{Directions for Future Research}
+\label{sec:future_work}
+
+\textbf{First priority.} Build an independently labelled collection of news claims from several topics. For each claim, replay a fixed evidence set under multiple profiles, then repeat with live retrieval. Record verdict changes, incorrect confirmations, abstentions and calibration by profile. This separates the effects of source selection from the effects of weighting. A separate user study should ask whether readers understand why two reports received different weights.
+
+Building on the architectural strengths and concrete limitations identified above, future work can advance DD-MSV along both institutional deployment pathways and four targeted technical research directions.
+
+\subsection{Institutional and Enterprise Deployment Pathways}
+\label{subsec:enterprise_apps}
+
+Because DD-MSV executes locally without transmitting user text to external commercial LLM APIs and decouples immutable verification engines from declarative \texttt{.domainpack} bundles, it aligns naturally with three high-stakes Vietnamese operational workflows:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.28em]
+    \item \textbf{Legal Compliance and Public-Administration Copilots:} Law firms, corporate compliance teams, and municipal e-government portals can deploy DD-MSV as a local post-generation guardrail over internal RAG assistants. Publishing newly enacted laws, decrees, and circulars as versioned, SHA-256-verified \texttt{.domainpack} releases anchored to \texttt{vbpl.vn} and \texttt{chinhphu.vn} enables immediate \textit{Lex Posterior} enforcement without model retraining or cloud data exposure.
+    \item \textbf{Financial Research and Digital Newsroom Verification Desks:} Brokerage analysts, consumer-finance platforms, and licensed editorial rooms can adopt DD-MSV's configurable $C_1$--$C_3$ trust profiles, Broder syndication collapsing, and volatility-aware temporal decay to audit AI-drafted market summaries (gold, fuel, interest rates, and macroeconomic bulletins) against primary ministerial releases while filtering reprinted aggregator noise.
+    \item \textbf{Secondary Education and EdTech Tutoring Safeguards:} Under Vietnam's \textit{GDPT 2018} curriculum, schools and tutoring platforms can integrate the CGV module and browser extension into student study workflows to verify LLM-generated algebra, calculus, and $Oxyz$ geometry explanations in real time---flagging sign inversions, missing scalar coefficients, and non-commutative bound errors with explicit SymPy derivations.
+\end{itemize}
+
+\subsection{Technical Research Extensions}
+\label{subsec:future_research}
+
+Four technical research directions directly address the limitations in Section~\ref{sec:conclusion_limitations}:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Vietnamese-Native / Multilingual Encoders and Gated Neuro-Symbolic Fallback:}
+    Migrating retrieval and baseline comparisons from compact English-pretrained \texttt{MiniLM} models to Vietnamese-native bi-encoders (e.g., \texttt{vietnamese-bi-encoder}, PhoBERT) and quantized multilingual cross-encoders (e.g., \texttt{mDeBERTa-v3-XNLI}) will both reduce diacritic embedding anisotropy and disentangle cross-lingual encoding limits from structural NLI limits under CPU constraints. To close the remaining recall gap on open-ended vernacular paraphrases (\texttt{MC10}) without reintroducing unconstrained LLM hallucinations, future iterations can introduce a strictly gated local small-language-model fallback that activates \textit{only} when deterministic micro-slots and symbolic layers abstain, while remaining bounded by conformal risk control.
+
+    \item \textbf{AST-Based Mathematical Parsing and Multi-Subject STEM Expansion:}
+    Replacing regex equation extraction with an Abstract Syntax Tree (AST) parser capable of cleanly separating Vietnamese mathematical prose from inline LaTeX and algebraic expressions will eliminate boundary-truncation errors (\texttt{MC29}) and enforce complete multi-clause evaluation across all CGV layers (\texttt{MC26}). Concurrently, authoring declarative \texttt{.domainpack} corpora and dimensional-analysis solvers for Grade~10--12 Physics, Chemistry, and Biology will broaden CGV beyond Mathematics while preserving its zero-false-alarm out-of-scope discipline.
+
+    \item \textbf{Native Multimodal and Structured-Table Verification:}
+    Extending the local edge pipeline beyond screenshot OCR to verify Euclidean geometry diagrams, statistical charts, and multi-column regulatory or financial tables (such as statutory penalty schedules and tax brackets) will enable comprehensive verification of modern multimodal LLM outputs.
+
+    \item \textbf{Mondrian / Adaptive Conformal Prediction and Longitudinal Field Evaluation:}
+    Expanding the calibration set beyond $N_{\text{cal}} \ge 100$ anchors per branch will enable domain-conditional (\textit{Mondrian}) split conformal calibration and exact order-statistic guarantees at $\alpha = 0.01$, while online adaptive methods could be tested as topics or legal rules change. Finally, conducting a longitudinal human-in-the-loop field study with Vietnamese legal practitioners, journalists, and high school students will allow empirical evaluation of user trust calibration, Empirical Bayes $C_3$ convergence on live traffic, and long-term governance of community-curated \texttt{.domainpack} registries.
+\end{enumerate}
+
+The Sunday opening example has a precise answer. The readers obtained different verdicts because their profiles assigned different weights to the same reports. Blocking a source removed a second independent match. Neither operation verified the opening hours in the real world. The larger experiments identify the next practical challenge for DD-MSV. The system must find relevant, independent evidence before its scoring rules can help a reader decide what to believe.

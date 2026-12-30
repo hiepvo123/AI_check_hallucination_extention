@@ -1,0 +1,91 @@
+% !TEX root = ./main.tex
+\chapter{INTRODUCTION}
+\label{chap:intro}
+
+\section{Motivation and Background}
+\label{sec:intro_background}
+
+Large language models (LLMs) can produce fluent Vietnamese answers that mix accurate statements with hallucinations or omit conditions essential to a claim~\cite{ji2023survey}. Consider a news report that says a fee rose from 100,000 to 120,000 VND last year. An answer that places the increase this year changes the context. An answer that reports a 120 percent increase confuses the new fee with the size of the increase. Both answers reuse details from the report.
+
+Detecting these errors requires checking the date and calculating the percentage change. Other domains call for different checks. A legal answer may quote a penalty correctly but apply it to the wrong offence. A mathematical answer may divide by a variable without excluding zero. How much does a verifier gain by choosing a check suited to each claim when the available evidence stays the same?
+
+The primary contribution of this thesis is a method for detecting hallucinations in Vietnamese LLM answers by decomposing them into claims and applying domain-specific checks in news, law and mathematics. A second contribution is an evaluation of how reliably the system expresses uncertainty and how efficiently it runs on a personal computer. Finally, a supplementary study examines how user-selected community trust profiles affect news verdicts when the claim and reports remain fixed.
+
+\section{Problem Statement}
+\label{sec:problem_statement}
+
+The central problem is to verify individual claims in a Vietnamese answer while preserving the context that determines their meaning. Five difficulties shape the design of a verifier for this task.
+
+\textbf{Different standards of evidence.} A news claim may require independent reports from the relevant period. A statutory claim requires the applicable provision. A mathematical statement must hold under its stated assumptions. A verifier must decide which check to apply even when an answer crosses domain boundaries.
+
+\textbf{Small changes in meaning.} A change in a date, a negation or a quantity can reverse a conclusion while leaving most words intact~\cite{naik2018stress}. In Vietnamese, a later clause may also omit a subject introduced earlier. Splitting the sentence at the wrong point can separate a claim from the person or condition it concerns.
+
+\textbf{Uncertain evidence.} Several articles may repeat one original dispatch. Reports from different dates may also disagree because an event is still unfolding~\cite{kasai2023realtime}. A verifier must distinguish independent support from repetition and decide when the available evidence is too weak for a definite answer.
+
+\textbf{Local deployment.} A browser tool must return useful results on a personal computer with limited processing capacity. It must also accommodate changes to its sources and reference material. These constraints raise practical questions about response time and the cost of keeping the system up to date.
+
+\textbf{Personal trust in news sources.} Two readers may assign different weights to the same reports. Consider two readers checking the claim \vn{``Điểm phát thực phẩm hoạt động vào Chủ nhật''} (a food distribution site operates on Sundays) against the same two community bulletins: one reader's source profile treats those outlets as primary authorities and confirms the claim, whereas another reader's default profile treats the same two reports as insufficient. A verifier should show when changing source tiers alters the verdict and when it changes only the balance of evidence.
+
+\section{Research Objectives, Questions and Hypothesis}
+\label{sec:objectives_rqs}
+
+This thesis develops and evaluates \textbf{Domain-Decomposed Multi-Source Verification (DD-MSV)}. The framework checks individual claims, combines the results into an assessment of the answer and links suggested corrections to supporting evidence.
+
+\subsection{Research Objectives}
+\label{sec:research_objectives}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em]
+    \item \textbf{RO1.} Decompose Vietnamese answers into atomic claims, preserve their subjects and conditions, and route each claim to the appropriate domain.
+    \item \textbf{RO2.} Evaluate news and statutory claims using source provenance, publication dates and applicable legal provisions.
+    \item \textbf{RO3.} Combine textbook retrieval with symbolic computation to detect mathematical errors and locate the affected expressions.
+    \item \textbf{RO4.} Evaluate uncertainty calibration, response time on a consumer CPU and the ability to update domain knowledge without retraining.
+    \item \textbf{RO5.} Isolate the effect of user-defined news source tiers on evidence scores and verdicts.
+\end{itemize}
+
+\subsection{Research Questions}
+\label{sec:research_questions}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em]
+    \item \textbf{RQ1.} How well does DD-MSV preserve subjects and conditions when splitting Vietnamese answers and routing the resulting claims?
+    \item \textbf{RQ2.} How effectively do source checks, dates and official provisions help detect misleading news and legal claims?
+    \item \textbf{RQ3.} Which mathematical errors do textbook evidence and symbolic checks detect that text matching misses?
+    \item \textbf{RQ4.} How often do prediction sets contain the correct label, and how often does the system give a definite answer? How quickly can it run on a consumer CPU, and can it accept knowledge updates without retraining?
+    \item \textbf{RQ5.} For a fixed news claim and the same reports, when does changing source tiers alter the verdict, and when do only the scores change?
+\end{itemize}
+
+\subsection{Research Hypothesis}
+\label{sec:research_hypothesis}
+
+We hypothesize that, given the same Vietnamese claims and supporting evidence, DD-MSV will detect contextual, numerical, statutory and symbolic hallucinations more accurately than a baseline that applies the same semantic inference method to every claim. Holding the evidence fixed isolates the effect of the verification method from differences in retrieval.
+
+\section{Scope and Subjects of the Study}
+\label{sec:scope}
+
+The study examines factual claims in Vietnamese text generated by LLMs. It covers individual claims and answers that combine multiple claims. The evaluation focuses on detecting errors, assessing evidence, locating incorrect spans and suggesting corrections where the evidence supports an edit.
+
+\textbf{News} covers selected public events and everyday issues for which the date and origin of reports matter. \textbf{Law} covers selected Vietnamese provisions on road traffic penalties, civil interest limits, labour and criminal penalties. \textbf{Mathematics} covers material from Grades 10 to 12 under the GDPT 2018 curriculum.
+
+The system processes claims on a local computer and may retrieve news and legal evidence from the web. The study excludes subjective opinions, creative writing, non-factual dialogue and audiovisual forensics.
+
+\subsection{Rationale for the Chosen Scope and Its Limits}
+\label{sec:scope_rationale}
+
+Three domains were chosen because each exposes a different failure of text-matching verification and each has an authoritative, checkable source. Statutory law has official texts and exact numeric brackets, so a wrong fine or a superseded provision can be judged unambiguously. News depends on dates and on whether several outlets are independent, which tests source weighting and temporal handling. School mathematics can be checked symbolically against the GDPT 2018 textbooks. In all three, a Vietnamese reader can verify a verdict against a named source, which an open-ended topic does not allow.
+
+The price of this choice is coverage. The legal checks rest on a hand-written set of ten micro-slots and a statutory matrix, and the mathematics module covers Grades 10 to 12 only. Extending to another field such as medicine requires new rules and a new reference store. The \texttt{.domainpack} mechanism reduces the cost of adding them, but does not remove the authoring effort. Claims outside the rule set are expected to be abstained on, and Chapter~\ref{chap:results} measures how often they are.
+
+\subsection{Summary of Contributions}
+\label{sec:contributions_summary}
+
+Each contribution is tied to a measured result reported later.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Domain-routed verification for Vietnamese.} A four-level decomposer with ten micro-slots and statutory and symbolic verifiers. DD-MSV reaches $95.00\%$ on 180 claims against $45.56\%$ for plain NLI, and its selective risk is $1.79\%$ (Tables~\ref{tab:main_comparative} and~\ref{tab:ablation_study}).
+    \item \textbf{Source-aware evidence, calibrated abstention, and out-of-template numeric/formula consistency.} Tiered consensus, syndication collapse, temporal decay, split conformal calibration, and a generic quantity/equation consistency guard (\texttt{DD-MSV-CG}). On the primary suites, $6/6$ syndicated rumors and $14/14$ out-of-scope/paraphrase items were abstained on (Table~\ref{tab:confidence_intervals}). When stressed on strictly frozen out-of-template statutory and curriculum sets ($N = 39$ and $N = 52$; Section~\ref{sec:blind_validation}), adding the generic consistency guard lifts blind accuracy from $69.23\%$ to $88.46\%$ ($p = 0.00098$ vs.\ B1; $p = 0.00195$ vs.\ unguarded DD-MSV).
+    \item \textbf{Curriculum-grounded symbolic checking.} SymPy over $2,829$ textbook passages. Without it, accuracy falls by $10.00$ percentage points and selective risk rises from $1.79\%$ to $12.50\%$.
+    \item \textbf{Auditable personal source trust and an edge prototype.} A paired test separates changes in scores from changes in verdicts, and a local FastAPI server with a Chrome extension runs on a CPU-only laptop (Section~\ref{subsec:latency_eval}).
+\end{enumerate}
+
+\section{Thesis Organization}
+\label{sec:organization}
+
+Chapter 2 compares prior work and identifies the methods adapted here. Chapter 3 maps user goals to verification methods. Chapter 4 describes the implementation and evaluation protocol. Chapter 5 follows a worked example with benchmark results and error analysis. Chapter 6 discusses limitations and future work.

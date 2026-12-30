@@ -36,7 +36,11 @@ EMAIL_RECIPIENTS=
 # Để trống / để "mock" = an toàn, không gọi mạng, TSCV luôn "chưa đủ căn cứ",
 # CGV luôn dựa vào kho tĩnh đã seed (seed_from_textbook.py).
 NEWS_SEARCH_BACKEND=tavily
-TEXTBOOK_SEARCH_BACKEND=tavily
-TAVILY_API_KEY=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
-GOOGLE_CSE_API_KEY=AIzaSyAz9Va0DGGXVXLhrAbJHHmWlMuf6PAPaQA
-GOOGLE_CSE_CX=e1580c398184147fb
+TEXTBOOK_SEARCH_BACKEND=mock
+
+# API keys đã được tách sang client_config.local.txt (được chặn trong .gitignore)
+# hoặc đặt qua biến môi trường CFEDRAG_TAVILY_API_KEY / CFEDRAG_GOOGLE_CSE_API_KEY
+# để tránh lộ secret khi nén nộp bài hoặc đẩy lên Git.
+TAVILY_API_KEY=
+GOOGLE_CSE_API_KEY=
+GOOGLE_CSE_CX=

@@ -1,0 +1,12 @@
+{
+  "scripts/run_chapter4_experiments.py": "eace8fa30e605896fdcba74417b42e8bc59fea3f2a63d5e2d892718afa2cb9cd",
+  "2_Local_Edge_Node/nlp_engine/news_verifier.py": "43b42ef02c021abc7123d40c302b2dc5983c75a88801a777a0d4bc41c3e678a8",
+  "configs/config.py": "9ecf05ab60bf26d901572a0a7ac48737718b75375245a321f18336bc7e2894a2",
+  "2_Local_Edge_Node/nlp_engine/base_verifier.py": "77e15b7e08e382c39c2bdd8578e346ecb4176ad5cb4323ab903a993fc0a533c0",
+  "2_Local_Edge_Node/nlp_engine/computational_verifier.py": "3af70a0ac6d044a37b7dac449d39a512ea13618a25c3df48eda0a0460db9b3ed",
+  "2_Local_Edge_Node/nlp_engine/law_verifier.py": "55c15f152e0070f30773a96446ab63fba255ce213f28026653817c9d033c2c37",
+  "2_Local_Edge_Node/nlp_engine/multimodal_verifier.py": "1937cdab9fab7411bd8ad198842436ef3ef849bc7ab7273d90e7f24d147882fd",
+  "2_Local_Edge_Node/nlp_engine/textbook_verifier.py": "48a950bc49c822bd29701874df2757286a8cee771e9215c09b7714aa0814213a",
+  "2_Local_Edge_Node/nlp_engine/vn_hierarchical_decomposer.py": "a9b32a3ade7ab6df4d6aaa30e5f31514d4d45938f5d72d026677208fa9b32082",
+  "__dataset__": "1aa7657429a9c75150f72819c3fbdcc1cc0d02e1d1fedab9dcfc61d3c645b5a1"
+}

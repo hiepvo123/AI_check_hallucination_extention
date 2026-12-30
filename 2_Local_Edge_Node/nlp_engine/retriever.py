@@ -39,10 +39,13 @@ def _load_embed_model():
         from sentence_transformers import SentenceTransformer
         from configs.config import EMBEDDING_MODEL_NAME
         print(f"[Retriever] Loading embedding model: {EMBEDDING_MODEL_NAME} ...")
-        _embed_model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+        try:
+            _embed_model = SentenceTransformer(EMBEDDING_MODEL_NAME, local_files_only=True)
+        except Exception:
+            _embed_model = SentenceTransformer(EMBEDDING_MODEL_NAME)
         print("[Retriever] Embedding model loaded.")
-    except ImportError:
-        print("[Retriever] WARNING: sentence-transformers not installed. Using TF-IDF fallback.")
+    except Exception:
+        print("[Retriever] WARNING: Embedding model unavailable or offline. Using TF-IDF fallback.")
         _embed_model = "fallback"
 
 

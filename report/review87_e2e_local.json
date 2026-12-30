@@ -1,0 +1,4118 @@
+{
+  "mode": "local",
+  "router": "embedding",
+  "news": "mock",
+  "started_vn": "2026-12-12T12:51:17.212733",
+  "multilingual": true,
+  "rss_init_ms": 2932.2729999839794,
+  "textbook": "mock",
+  "planned": 180,
+  "evaluated": 180,
+  "errors": 0,
+  "correct": 110,
+  "routed_correct": 177,
+  "warmup_excluded": [
+    {
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 8012.766700005159,
+      "verify_including_retrieval_ms": 180.73870000080206,
+      "total_ms": 8193.50540000596
+    },
+    {
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 3,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.35519999801181257,
+      "verify_including_retrieval_ms": 77.59020000230521,
+      "total_ms": 77.94540000031702
+    }
+  ],
+  "torch_threads": 4,
+  "latency": {
+    "total_ms": {
+      "mean": 130.60368666790762,
+      "p50": 54.74349998985417,
+      "p95": 573.9975000033155
+    },
+    "route_ms": {
+      "mean": 6.4044055553191965,
+      "p50": 0.08534999506082386,
+      "p95": 40.15939999953844
+    },
+    "verify_including_retrieval_ms": {
+      "mean": 124.19928111258842,
+      "p50": 44.80854999565054,
+      "p95": 569.9387000058778
+    }
+  },
+  "by_route": {
+    "law": {
+      "total_ms": {
+        "mean": 27.413998306255344,
+        "p50": 29.568099998869002,
+        "p95": 59.442600002512336
+      },
+      "route_ms": {
+        "mean": 0.08776101631001901,
+        "p50": 0.07469998672604561,
+        "p95": 0.20059998496435583
+      },
+      "verify_including_retrieval_ms": {
+        "mean": 27.326237289945325,
+        "p50": 29.52109999023378,
+        "p95": 59.09090000204742
+      }
+    },
+    "news": {
+      "total_ms": {
+        "mean": 86.85426610241787,
+        "p50": 81.67129999492317,
+        "p95": 184.66610001632944
+      },
+      "route_ms": {
+        "mean": 14.877344067287394,
+        "p50": 0.16850000247359276,
+        "p95": 47.46169998543337
+      },
+      "verify_including_retrieval_ms": {
+        "mean": 71.97692203513047,
+        "p50": 67.14610001654364,
+        "p95": 172.30830001062714
+      }
+    },
+    "textbook": {
+      "total_ms": {
+        "mean": 270.43283871147827,
+        "p50": 131.08180000563152,
+        "p95": 1052.6488999894354
+      },
+      "route_ms": {
+        "mean": 4.352448387503354,
+        "p50": 0.07110000296961516,
+        "p95": 39.208300004247576
+      },
+      "verify_including_retrieval_ms": {
+        "mean": 266.08039032397494,
+        "p50": 130.97055000253022,
+        "p95": 1052.6007000007667
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "L01",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.35170000046491623,
+      "verify_including_retrieval_ms": 59.09090000204742,
+      "total_ms": 59.442600002512336
+    },
+    {
+      "id": "N01",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 1.2952999968547374,
+      "verify_including_retrieval_ms": 27.46770001249388,
+      "total_ms": 28.763000009348616
+    },
+    {
+      "id": "M01",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.13580001541413367,
+      "verify_including_retrieval_ms": 132.6173999987077,
+      "total_ms": 132.75320001412183
+    },
+    {
+      "id": "MC01",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "route_ms": 0.10079998173750937,
+      "verify_including_retrieval_ms": 10.674300021491945,
+      "total_ms": 10.775100003229454
+    },
+    {
+      "id": "MC07",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 42.995399999199435,
+      "verify_including_retrieval_ms": 160.22990000783466,
+      "total_ms": 203.2253000070341
+    },
+    {
+      "id": "MC21",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 2,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.12079998850822449,
+      "verify_including_retrieval_ms": 1330.431000009412,
+      "total_ms": 1330.5517999979202
+    },
+    {
+      "id": "L02",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.11759999324567616,
+      "verify_including_retrieval_ms": 40.49359998316504,
+      "total_ms": 40.61119997641072
+    },
+    {
+      "id": "N02",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+      ],
+      "route_ms": 0.1142999972216785,
+      "verify_including_retrieval_ms": 92.01359999133274,
+      "total_ms": 92.12789998855442
+    },
+    {
+      "id": "M02",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05849997978657484,
+      "verify_including_retrieval_ms": 43.40490000322461,
+      "total_ms": 43.463399983011186
+    },
+    {
+      "id": "MC02",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "route_ms": 0.06079999729990959,
+      "verify_including_retrieval_ms": 9.17699999990873,
+      "total_ms": 9.23779999720864
+    },
+    {
+      "id": "MC08",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm",
+        "https://xaydungchinhsach.chinhphu.vn/co-phai-xuat-trinh-giay-phep-lai-xe-khi-da-tich-hop-vao-tai-khoan-vneid-119240412183631978.htm"
+      ],
+      "route_ms": 47.19199999817647,
+      "verify_including_retrieval_ms": 90.67330000107177,
+      "total_ms": 137.86529999924824
+    },
+    {
+      "id": "MC22",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06230000872164965,
+      "verify_including_retrieval_ms": 569.9387000058778,
+      "total_ms": 570.0010000145994
+    },
+    {
+      "id": "L03",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.04569999873638153,
+      "verify_including_retrieval_ms": 38.64740001154132,
+      "total_ms": 38.6931000102777
+    },
+    {
+      "id": "N03",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.08200001320801675,
+      "verify_including_retrieval_ms": 184.58410000312142,
+      "total_ms": 184.66610001632944
+    },
+    {
+      "id": "M03",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 2,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 43.0466000107117,
+      "verify_including_retrieval_ms": 530.9508999926038,
+      "total_ms": 573.9975000033155
+    },
+    {
+      "id": "MC03",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "route_ms": 0.07119998917914927,
+      "verify_including_retrieval_ms": 8.611700002802536,
+      "total_ms": 8.682899991981685
+    },
+    {
+      "id": "MC11",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm",
+        "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-29-2024-tt-bgddt-quy-dinh-ve-day-them-hoc-them-119250103212125862.htm"
+      ],
+      "route_ms": 40.15939999953844,
+      "verify_including_retrieval_ms": 76.13540001329966,
+      "total_ms": 116.2948000128381
+    },
+    {
+      "id": "MC23",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.09459999273531139,
+      "verify_including_retrieval_ms": 154.7971999971196,
+      "total_ms": 154.89179998985492
+    },
+    {
+      "id": "L04",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.0515999854542315,
+      "verify_including_retrieval_ms": 31.44690001499839,
+      "total_ms": 31.498500000452623
+    },
+    {
+      "id": "N04",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+      ],
+      "route_ms": 0.08549998165108263,
+      "verify_including_retrieval_ms": 247.94880000990815,
+      "total_ms": 248.03429999155924
+    },
+    {
+      "id": "M04",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 30.173600011039525,
+      "verify_including_retrieval_ms": 139.87109999288805,
+      "total_ms": 170.04470000392757
+    },
+    {
+      "id": "MC04",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.08850000449456275,
+      "verify_including_retrieval_ms": 11.748399992939085,
+      "total_ms": 11.836899997433648
+    },
+    {
+      "id": "MC12",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+      ],
+      "route_ms": 0.16990001313388348,
+      "verify_including_retrieval_ms": 75.28449999517761,
+      "total_ms": 75.4544000083115
+    },
+    {
+      "id": "MC24",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 32.61409999686293,
+      "verify_including_retrieval_ms": 24.078199989162385,
+      "total_ms": 56.69229998602532
+    },
+    {
+      "id": "L05",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.10519998613744974,
+      "verify_including_retrieval_ms": 31.51960001559928,
+      "total_ms": 31.62480000173673
+    },
+    {
+      "id": "N05",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-29-2024-tt-bgddt-quy-dinh-ve-day-them-hoc-them-119250103212125862.htm"
+      ],
+      "route_ms": 32.93750001466833,
+      "verify_including_retrieval_ms": 80.19459998467937,
+      "total_ms": 113.1320999993477
+    },
+    {
+      "id": "M05",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 33.083299989812076,
+      "verify_including_retrieval_ms": 708.0218000046443,
+      "total_ms": 741.1050999944564
+    },
+    {
+      "id": "MC05",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24",
+        "https://xaydungchinhsach.chinhphu.vn/nhnn-tiep-tuc-dieu-chinh-lai-suat-dieu-hanh-119230616150218505.htm"
+      ],
+      "route_ms": 0.09560000034980476,
+      "verify_including_retrieval_ms": 11.111500003607944,
+      "total_ms": 11.207100003957748
+    },
+    {
+      "id": "MC13",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+      ],
+      "route_ms": 0.15269999857991934,
+      "verify_including_retrieval_ms": 8.4985000139568,
+      "total_ms": 8.65120001253672
+    },
+    {
+      "id": "MC25",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.08939998224377632,
+      "verify_including_retrieval_ms": 136.99570001335815,
+      "total_ms": 137.08509999560192
+    },
+    {
+      "id": "L06",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.04409998655319214,
+      "verify_including_retrieval_ms": 26.37410000897944,
+      "total_ms": 26.418199995532632
+    },
+    {
+      "id": "N06",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-29-2024-tt-bgddt-quy-dinh-ve-day-them-hoc-them-119250103212125862.htm"
+      ],
+      "route_ms": 24.997300002723932,
+      "verify_including_retrieval_ms": 172.30830001062714,
+      "total_ms": 197.30560001335107
+    },
+    {
+      "id": "M06",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.09730001329444349,
+      "verify_including_retrieval_ms": 6.115199998021126,
+      "total_ms": 6.212500011315569
+    },
+    {
+      "id": "MC06",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.1016999885905534,
+      "verify_including_retrieval_ms": 10.181799996644258,
+      "total_ms": 10.283499985234812
+    },
+    {
+      "id": "MC14",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 0.13150001177564263,
+      "verify_including_retrieval_ms": 68.71140000293963,
+      "total_ms": 68.84290001471527
+    },
+    {
+      "id": "MC26",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05530001362785697,
+      "verify_including_retrieval_ms": 12.801400007447228,
+      "total_ms": 12.856700021075085
+    },
+    {
+      "id": "L07",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.048699992476031184,
+      "verify_including_retrieval_ms": 32.501299981959164,
+      "total_ms": 32.549999974435195
+    },
+    {
+      "id": "N07",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      ],
+      "references": [],
+      "route_ms": 26.70010001747869,
+      "verify_including_retrieval_ms": 44.441399979405105,
+      "total_ms": 71.1414999968838
+    },
+    {
+      "id": "M07",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06829999620094895,
+      "verify_including_retrieval_ms": 6.997299991780892,
+      "total_ms": 7.065599987981841
+    },
+    {
+      "id": "MC09",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "route_ms": 0.05460000829771161,
+      "verify_including_retrieval_ms": 9.377499984111637,
+      "total_ms": 9.432099992409348
+    },
+    {
+      "id": "MC15",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 0.08520000847056508,
+      "verify_including_retrieval_ms": 81.58609998645261,
+      "total_ms": 81.67129999492317
+    },
+    {
+      "id": "MC27",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05599998985417187,
+      "verify_including_retrieval_ms": 139.08449999871664,
+      "total_ms": 139.1404999885708
+    },
+    {
+      "id": "L08",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.050000002374872565,
+      "verify_including_retrieval_ms": 30.177799984812737,
+      "total_ms": 30.22779998718761
+    },
+    {
+      "id": "N08",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      ],
+      "route_ms": 27.023699978599325,
+      "verify_including_retrieval_ms": 87.24230001098476,
+      "total_ms": 114.26599998958409
+    },
+    {
+      "id": "M08",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.059399986639618874,
+      "verify_including_retrieval_ms": 8.426600019447505,
+      "total_ms": 8.486000006087124
+    },
+    {
+      "id": "MC10",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+      ],
+      "route_ms": 0.08609998621977866,
+      "verify_including_retrieval_ms": 9.721300011733547,
+      "total_ms": 9.807399997953326
+    },
+    {
+      "id": "MC16",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/diem-san-xet-tuyen-truong-dai-hoc-su-pham-tphcm-2026-119260711152322625.htm"
+      ],
+      "route_ms": 58.80090000573546,
+      "verify_including_retrieval_ms": 98.64270000252873,
+      "total_ms": 157.44360000826418
+    },
+    {
+      "id": "MC28",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 40.62610000255518,
+      "verify_including_retrieval_ms": 5.554300005314872,
+      "total_ms": 46.18040000787005
+    },
+    {
+      "id": "L09",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.10859998292289674,
+      "verify_including_retrieval_ms": 40.761200012639165,
+      "total_ms": 40.86979999556206
+    },
+    {
+      "id": "N09",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      ],
+      "references": [],
+      "route_ms": 33.194599993294105,
+      "verify_including_retrieval_ms": 89.68689999892376,
+      "total_ms": 122.88149999221787
+    },
+    {
+      "id": "M09",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 4.092700022738427,
+      "verify_including_retrieval_ms": 22.17979999841191,
+      "total_ms": 26.272500021150336
+    },
+    {
+      "id": "MC17",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.33160002203658223,
+      "verify_including_retrieval_ms": 85.85469998070039,
+      "total_ms": 86.18630000273697
+    },
+    {
+      "id": "MC29",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.11500000255182385,
+      "verify_including_retrieval_ms": 2574.293999990914,
+      "total_ms": 2574.408999993466
+    },
+    {
+      "id": "L10",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.16110000433400273,
+      "verify_including_retrieval_ms": 56.06360000092536,
+      "total_ms": 56.224700005259365
+    },
+    {
+      "id": "N10",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      ],
+      "references": [],
+      "route_ms": 41.76039999583736,
+      "verify_including_retrieval_ms": 58.95299999974668,
+      "total_ms": 100.71339999558404
+    },
+    {
+      "id": "M10",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.1373999984934926,
+      "verify_including_retrieval_ms": 10.985800006892532,
+      "total_ms": 11.123200005386025
+    },
+    {
+      "id": "MC18",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm",
+        "https://cms.baochinhphu.vn/tien-do-dua-them-4-loai-vaccine-vao-chuong-trinh-tiem-chung-mo-rong-quoc-gia-102260930145117853.htm"
+      ],
+      "route_ms": 0.11600001016631722,
+      "verify_including_retrieval_ms": 95.9492000110913,
+      "total_ms": 96.06520002125762
+    },
+    {
+      "id": "MC30",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.07229999755509198,
+      "verify_including_retrieval_ms": 197.76130001991987,
+      "total_ms": 197.83360001747496
+    },
+    {
+      "id": "L11",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.04509999416768551,
+      "verify_including_retrieval_ms": 45.029500004602596,
+      "total_ms": 45.07459999877028
+    },
+    {
+      "id": "N11",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 39.208300004247576,
+      "verify_including_retrieval_ms": 175.78170000342652,
+      "total_ms": 214.9900000076741
+    },
+    {
+      "id": "M11",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.1010000123642385,
+      "verify_including_retrieval_ms": 8.96360000479035,
+      "total_ms": 9.06460001715459
+    },
+    {
+      "id": "MC19",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 47.46169998543337,
+      "verify_including_retrieval_ms": 101.17070001433603,
+      "total_ms": 148.6323999997694
+    },
+    {
+      "id": "L12",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.056899996707215905,
+      "verify_including_retrieval_ms": 36.63610000512563,
+      "total_ms": 36.69300000183284
+    },
+    {
+      "id": "N12",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+      ],
+      "references": [],
+      "route_ms": 33.41000000364147,
+      "verify_including_retrieval_ms": 44.370399991748855,
+      "total_ms": 77.78039999539033
+    },
+    {
+      "id": "M12",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.09129999671131372,
+      "verify_including_retrieval_ms": 995.7023000170011,
+      "total_ms": 995.7936000137124
+    },
+    {
+      "id": "MC20",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/sap-xep-sap-nhap-don-vi-hanh-chinh-nguoi-dan-co-phai-doi-lai-giay-to-so-do-119250316171510396.htm"
+      ],
+      "route_ms": 0.20059998496435583,
+      "verify_including_retrieval_ms": 14.30780001101084,
+      "total_ms": 14.508399995975196
+    },
+    {
+      "id": "L13",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.06600000779144466,
+      "verify_including_retrieval_ms": 60.89429999701679,
+      "total_ms": 60.96030000480823
+    },
+    {
+      "id": "N13",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+      ],
+      "references": [],
+      "route_ms": 69.62209998164326,
+      "verify_including_retrieval_ms": 55.40899999323301,
+      "total_ms": 125.03109997487627
+    },
+    {
+      "id": "M13",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.22069999249652028,
+      "verify_including_retrieval_ms": 916.6413000202738,
+      "total_ms": 916.8620000127703
+    },
+    {
+      "id": "L14",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.047299981815740466,
+      "verify_including_retrieval_ms": 44.038499996531755,
+      "total_ms": 44.085799978347495
+    },
+    {
+      "id": "N14",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+      ],
+      "references": [],
+      "route_ms": 40.39189999457449,
+      "verify_including_retrieval_ms": 41.37489999993704,
+      "total_ms": 81.76679999451153
+    },
+    {
+      "id": "M14",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.0720999960321933,
+      "verify_including_retrieval_ms": 1027.2272000147495,
+      "total_ms": 1027.2993000107817
+    },
+    {
+      "id": "L15",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.27049999334849417,
+      "verify_including_retrieval_ms": 39.173100027255714,
+      "total_ms": 39.44360002060421
+    },
+    {
+      "id": "N15",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm"
+      ],
+      "references": [],
+      "route_ms": 32.889599999180064,
+      "verify_including_retrieval_ms": 54.65790000744164,
+      "total_ms": 87.5475000066217
+    },
+    {
+      "id": "M15",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06359998951666057,
+      "verify_including_retrieval_ms": 1123.1655000010505,
+      "total_ms": 1123.2290999905672
+    },
+    {
+      "id": "L16",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.05870001041330397,
+      "verify_including_retrieval_ms": 32.67630000482313,
+      "total_ms": 32.73500001523644
+    },
+    {
+      "id": "N16",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/6/10-byt.pdf#page=3",
+        "https://cms.baochinhphu.vn/tien-do-dua-them-4-loai-vaccine-vao-chuong-trinh-tiem-chung-mo-rong-quoc-gia-102260930145117853.htm"
+      ],
+      "route_ms": 0.13000000035390258,
+      "verify_including_retrieval_ms": 92.79809999861754,
+      "total_ms": 92.92809999897145
+    },
+    {
+      "id": "M16",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 3,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.13860000763088465,
+      "verify_including_retrieval_ms": 608.8929999968968,
+      "total_ms": 609.0316000045277
+    },
+    {
+      "id": "L17",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.08080000407062471,
+      "verify_including_retrieval_ms": 53.9899000141304,
+      "total_ms": 54.07070001820102
+    },
+    {
+      "id": "N17",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://cms.baochinhphu.vn/tien-do-dua-them-4-loai-vaccine-vao-chuong-trinh-tiem-chung-mo-rong-quoc-gia-102260930145117853.htm"
+      ],
+      "route_ms": 0.132200017105788,
+      "verify_including_retrieval_ms": 128.59649999882095,
+      "total_ms": 128.72870001592673
+    },
+    {
+      "id": "M17",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06370001938194036,
+      "verify_including_retrieval_ms": 537.3921999998856,
+      "total_ms": 537.4559000192676
+    },
+    {
+      "id": "L18",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.04600000102072954,
+      "verify_including_retrieval_ms": 28.752399986842647,
+      "total_ms": 28.798399987863377
+    },
+    {
+      "id": "N18",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 0.09659997886046767,
+      "verify_including_retrieval_ms": 67.14610001654364,
+      "total_ms": 67.24269999540411
+    },
+    {
+      "id": "M18",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 3,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05609999061562121,
+      "verify_including_retrieval_ms": 449.9394000158645,
+      "total_ms": 449.99550000648014
+    },
+    {
+      "id": "L19",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.08120000711642206,
+      "verify_including_retrieval_ms": 45.48800000338815,
+      "total_ms": 45.569200010504574
+    },
+    {
+      "id": "N19",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 39.205499982926995,
+      "verify_including_retrieval_ms": 70.9050000004936,
+      "total_ms": 110.1104999834206
+    },
+    {
+      "id": "M19",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.04909999552182853,
+      "verify_including_retrieval_ms": 560.4198999935761,
+      "total_ms": 560.4689999890979
+    },
+    {
+      "id": "L20",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.09470002260059118,
+      "verify_including_retrieval_ms": 57.10129998624325,
+      "total_ms": 57.19600000884384
+    },
+    {
+      "id": "N20",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 0.10950001887977123,
+      "verify_including_retrieval_ms": 106.49209999246523,
+      "total_ms": 106.601600011345
+    },
+    {
+      "id": "M20",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 2,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.0481999886687845,
+      "verify_including_retrieval_ms": 1052.6007000007667,
+      "total_ms": 1052.6488999894354
+    },
+    {
+      "id": "L21",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.058900011936202645,
+      "verify_including_retrieval_ms": 68.99800000246614,
+      "total_ms": 69.05690001440234
+    },
+    {
+      "id": "N21",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/nhnn-tiep-tuc-dieu-chinh-lai-suat-dieu-hanh-119230616150218505.htm"
+      ],
+      "route_ms": 0.16850000247359276,
+      "verify_including_retrieval_ms": 107.55839999183081,
+      "total_ms": 107.7268999943044
+    },
+    {
+      "id": "M21",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06849999772384763,
+      "verify_including_retrieval_ms": 186.60970000200905,
+      "total_ms": 186.6781999997329
+    },
+    {
+      "id": "L22",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.13240001862868667,
+      "verify_including_retrieval_ms": 53.169999999227,
+      "total_ms": 53.30240001785569
+    },
+    {
+      "id": "N22",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 24.86589999170974,
+      "verify_including_retrieval_ms": 66.26440002582967,
+      "total_ms": 91.13030001753941
+    },
+    {
+      "id": "M22",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 4,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.040399987483397126,
+      "verify_including_retrieval_ms": 123.59010000363924,
+      "total_ms": 123.63049999112263
+    },
+    {
+      "id": "L23",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.0481999886687845,
+      "verify_including_retrieval_ms": 40.18840001663193,
+      "total_ms": 40.236600005300716
+    },
+    {
+      "id": "N23",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 0.0659999786876142,
+      "verify_including_retrieval_ms": 68.70810000691563,
+      "total_ms": 68.77409998560324
+    },
+    {
+      "id": "M23",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.08669999078847468,
+      "verify_including_retrieval_ms": 129.32370000635274,
+      "total_ms": 129.4103999971412
+    },
+    {
+      "id": "L24",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.10889998520724475,
+      "verify_including_retrieval_ms": 35.766799992416054,
+      "total_ms": 35.8756999776233
+    },
+    {
+      "id": "N24",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 0.08369999704882503,
+      "verify_including_retrieval_ms": 76.72189999721013,
+      "total_ms": 76.80559999425896
+    },
+    {
+      "id": "M24",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 2,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.035900011425837874,
+      "verify_including_retrieval_ms": 164.46739999810234,
+      "total_ms": 164.50330000952817
+    },
+    {
+      "id": "L25",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.05210001836530864,
+      "verify_including_retrieval_ms": 35.925199976190925,
+      "total_ms": 35.97729999455623
+    },
+    {
+      "id": "N25",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/"
+      ],
+      "route_ms": 24.48819999699481,
+      "verify_including_retrieval_ms": 62.84800000139512,
+      "total_ms": 87.33619999838993
+    },
+    {
+      "id": "M25",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.043899985030293465,
+      "verify_including_retrieval_ms": 56.63860001368448,
+      "total_ms": 56.682499998714775
+    },
+    {
+      "id": "L26",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.04700000863522291,
+      "verify_including_retrieval_ms": 29.52109999023378,
+      "total_ms": 29.568099998869002
+    },
+    {
+      "id": "N26",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/nhnn-tiep-tuc-dieu-chinh-lai-suat-dieu-hanh-119230616150218505.htm"
+      ],
+      "route_ms": 0.07619999814778566,
+      "verify_including_retrieval_ms": 65.37310002022423,
+      "total_ms": 65.44930001837201
+    },
+    {
+      "id": "M26",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.1002000062726438,
+      "verify_including_retrieval_ms": 39.5184000080917,
+      "total_ms": 39.61860001436435
+    },
+    {
+      "id": "L27",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.03739999374374747,
+      "verify_including_retrieval_ms": 40.77769999275915,
+      "total_ms": 40.8150999865029
+    },
+    {
+      "id": "N27",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      ],
+      "references": [],
+      "route_ms": 29.715800017584115,
+      "verify_including_retrieval_ms": 24.792799988063052,
+      "total_ms": 54.50860000564717
+    },
+    {
+      "id": "M27",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 3,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05420000525191426,
+      "verify_including_retrieval_ms": 161.5884999919217,
+      "total_ms": 161.64269999717362
+    },
+    {
+      "id": "L28",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.05050000618211925,
+      "verify_including_retrieval_ms": 44.58759998669848,
+      "total_ms": 44.6380999928806
+    },
+    {
+      "id": "N28",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      ],
+      "references": [],
+      "route_ms": 26.407800003653392,
+      "verify_including_retrieval_ms": 28.370699990773574,
+      "total_ms": 54.778499994426966
+    },
+    {
+      "id": "M28",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 3,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.10439998004585505,
+      "verify_including_retrieval_ms": 141.32020002580248,
+      "total_ms": 141.42460000584833
+    },
+    {
+      "id": "L29",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.05260002217255533,
+      "verify_including_retrieval_ms": 42.36229998059571,
+      "total_ms": 42.41490000276826
+    },
+    {
+      "id": "N29_ROUND_E5",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-9-4-2026.html"
+      ],
+      "route_ms": 0.08059997344389558,
+      "verify_including_retrieval_ms": 9.849100024439394,
+      "total_ms": 9.92969999788329
+    },
+    {
+      "id": "M29",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.045599997974932194,
+      "verify_including_retrieval_ms": 138.23219999903813,
+      "total_ms": 138.27779999701306
+    },
+    {
+      "id": "L30",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.035500008380040526,
+      "verify_including_retrieval_ms": 42.87219999241643,
+      "total_ms": 42.90770000079647
+    },
+    {
+      "id": "N30_ROUND_RON95",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.09869999485090375,
+      "verify_including_retrieval_ms": 68.74970000353642,
+      "total_ms": 68.84839999838732
+    },
+    {
+      "id": "M30",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.04569999873638153,
+      "verify_including_retrieval_ms": 148.97680000285618,
+      "total_ms": 149.02250000159256
+    },
+    {
+      "id": "L31",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "route_ms": 0.04680000711232424,
+      "verify_including_retrieval_ms": 9.238800004823133,
+      "total_ms": 9.285600011935458
+    },
+    {
+      "id": "N31_ROUND_DIESEL",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.05699999746866524,
+      "verify_including_retrieval_ms": 44.418999983463436,
+      "total_ms": 44.4759999809321
+    },
+    {
+      "id": "M31",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05020000389777124,
+      "verify_including_retrieval_ms": 120.0978999841027,
+      "total_ms": 120.14809998800047
+    },
+    {
+      "id": "L32",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.06399999256245792,
+      "verify_including_retrieval_ms": 51.85580000397749,
+      "total_ms": 51.91979999653995
+    },
+    {
+      "id": "N32_ROUND_KEROSENE",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.0751999905332923,
+      "verify_including_retrieval_ms": 43.61730001983233,
+      "total_ms": 43.69250001036562
+    },
+    {
+      "id": "M32",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.03440000000409782,
+      "verify_including_retrieval_ms": 134.4495000084862,
+      "total_ms": 134.4839000084903
+    },
+    {
+      "id": "L33",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.0813000078778714,
+      "verify_including_retrieval_ms": 7.797300000675023,
+      "total_ms": 7.878600008552894
+    },
+    {
+      "id": "N33_ROUND_MAZUT",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.07360000745393336,
+      "verify_including_retrieval_ms": 54.634899977827445,
+      "total_ms": 54.70849998528138
+    },
+    {
+      "id": "M33",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.08120000711642206,
+      "verify_including_retrieval_ms": 10.837800014996901,
+      "total_ms": 10.919000022113323
+    },
+    {
+      "id": "L34",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.06920000305399299,
+      "verify_including_retrieval_ms": 7.549100002506748,
+      "total_ms": 7.618300005560741
+    },
+    {
+      "id": "N34_ROUND_E5_MAY",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.07199999527074397,
+      "verify_including_retrieval_ms": 86.24100001179613,
+      "total_ms": 86.31300000706688
+    },
+    {
+      "id": "M34",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "sympy_computational_proof",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.07010000990703702,
+      "verify_including_retrieval_ms": 13.203199981944636,
+      "total_ms": 13.273299991851673
+    },
+    {
+      "id": "L35",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.11069999891333282,
+      "verify_including_retrieval_ms": 13.761800015345216,
+      "total_ms": 13.872500014258549
+    },
+    {
+      "id": "N35_ROUND_RON95_MAY",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.13050000416114926,
+      "verify_including_retrieval_ms": 68.67189999320544,
+      "total_ms": 68.80239999736659
+    },
+    {
+      "id": "M35",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 2,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.0824000162538141,
+      "verify_including_retrieval_ms": 142.30519998818636,
+      "total_ms": 142.38760000444017
+    },
+    {
+      "id": "L36",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.11789999553002417,
+      "verify_including_retrieval_ms": 8.675399993080646,
+      "total_ms": 8.79329998861067
+    },
+    {
+      "id": "N36_ROUND_DIESEL_MAY",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html"
+      ],
+      "route_ms": 0.08140000863932073,
+      "verify_including_retrieval_ms": 45.32259999541566,
+      "total_ms": 45.40400000405498
+    },
+    {
+      "id": "M36",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 2,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06290001329034567,
+      "verify_including_retrieval_ms": 126.1884999985341,
+      "total_ms": 126.25140001182444
+    },
+    {
+      "id": "L37",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.07429998368024826,
+      "verify_including_retrieval_ms": 9.551299997838214,
+      "total_ms": 9.625599981518462
+    },
+    {
+      "id": "N37_SYND_TUOITRE_3",
+      "expected_domain": "news",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 26.58010000595823,
+      "verify_including_retrieval_ms": 40.913800010457635,
+      "total_ms": 67.49390001641586
+    },
+    {
+      "id": "M37_GRAPH_PARABOLA_TRUE",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.04770001396536827,
+      "verify_including_retrieval_ms": 5.326099984813482,
+      "total_ms": 5.37379999877885
+    },
+    {
+      "id": "L38",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.05470000905916095,
+      "verify_including_retrieval_ms": 7.185499998740852,
+      "total_ms": 7.240200007800013
+    },
+    {
+      "id": "N38_SYND_CAND_2",
+      "expected_domain": "news",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 25.58269997825846,
+      "verify_including_retrieval_ms": 63.74579999828711,
+      "total_ms": 89.32849997654557
+    },
+    {
+      "id": "M38_GRAPH_PARABOLA_VERTEX",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05810000584460795,
+      "verify_including_retrieval_ms": 4.468999977689236,
+      "total_ms": 4.527099983533844
+    },
+    {
+      "id": "L39",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.08379999781027436,
+      "verify_including_retrieval_ms": 9.121800016146153,
+      "total_ms": 9.205600013956428
+    },
+    {
+      "id": "N39_SYND_TUOITRE_PLO",
+      "expected_domain": "news",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.07120001828297973,
+      "verify_including_retrieval_ms": 60.866399988299236,
+      "total_ms": 60.937600006582215
+    },
+    {
+      "id": "M39_GRAPH_PARABOLA_CONCAVITY",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.03199998172931373,
+      "verify_including_retrieval_ms": 5.100700014736503,
+      "total_ms": 5.132699996465817
+    },
+    {
+      "id": "L40",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.07700000423938036,
+      "verify_including_retrieval_ms": 9.258900012355298,
+      "total_ms": 9.335900016594678
+    },
+    {
+      "id": "N40_SYND_TUOITRE_NLD",
+      "expected_domain": "news",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 25.324099988210946,
+      "verify_including_retrieval_ms": 62.47490001260303,
+      "total_ms": 87.79900000081398
+    },
+    {
+      "id": "M40_GRAPH_PARABOLA_AXIS",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.044199987314641476,
+      "verify_including_retrieval_ms": 4.869700002018362,
+      "total_ms": 4.913899989333004
+    },
+    {
+      "id": "L41",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.08930001058615744,
+      "verify_including_retrieval_ms": 9.539099992252886,
+      "total_ms": 9.628400002839044
+    },
+    {
+      "id": "N41_SYND_PLO_NLD",
+      "expected_domain": "news",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 22.813299990957603,
+      "verify_including_retrieval_ms": 66.93169998470694,
+      "total_ms": 89.74499997566454
+    },
+    {
+      "id": "M41_GRAPH_PARABOLA_DOWN_TRUE",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.046900007873773575,
+      "verify_including_retrieval_ms": 5.608100007520989,
+      "total_ms": 5.655000015394762
+    },
+    {
+      "id": "L42",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.06590000702999532,
+      "verify_including_retrieval_ms": 8.965699991676956,
+      "total_ms": 9.031599998706952
+    },
+    {
+      "id": "N42_SYND_CAND_PAIR",
+      "expected_domain": "news",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 23.479700001189485,
+      "verify_including_retrieval_ms": 68.09350001276471,
+      "total_ms": 91.57320001395419
+    },
+    {
+      "id": "M42_GRAPH_PARABOLA_VERTEX2",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.045900000259280205,
+      "verify_including_retrieval_ms": 8.512700005667284,
+      "total_ms": 8.558600005926564
+    },
+    {
+      "id": "L43",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.07529999129474163,
+      "verify_including_retrieval_ms": 8.667100017191842,
+      "total_ms": 8.742400008486584
+    },
+    {
+      "id": "N43_TEMP_GOLD_SJC",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://tragiavang.com/gia-vang/sjc"
+      ],
+      "route_ms": 0.11329998960718513,
+      "verify_including_retrieval_ms": 41.26659999019466,
+      "total_ms": 41.37989997980185
+    },
+    {
+      "id": "M43_GRAPH_RATIONAL_TRUE",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.05269999383017421,
+      "verify_including_retrieval_ms": 6.624900008318946,
+      "total_ms": 6.67760000214912
+    },
+    {
+      "id": "L44",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.07819998427294195,
+      "verify_including_retrieval_ms": 9.91040002554655,
+      "total_ms": 9.988600009819493
+    },
+    {
+      "id": "N44_TEMP_USD_RATE",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://www.vietinbank.vn/ca-nhan/ty-gia-khcn?t=rate"
+      ],
+      "route_ms": 25.349400006234646,
+      "verify_including_retrieval_ms": 43.28710000845604,
+      "total_ms": 68.63650001469068
+    },
+    {
+      "id": "M44_GRAPH_RATIONAL_SWAP",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.07270000060088933,
+      "verify_including_retrieval_ms": 5.962700000964105,
+      "total_ms": 6.0354000015649945
+    },
+    {
+      "id": "L45",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.07639999967068434,
+      "verify_including_retrieval_ms": 9.193700010655448,
+      "total_ms": 9.270100010326132
+    },
+    {
+      "id": "N45_TEMP_GOLD_RING",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://tragiavang.com/gia-vang/sjc"
+      ],
+      "route_ms": 0.060200021835044026,
+      "verify_including_retrieval_ms": 51.4234000002034,
+      "total_ms": 51.483600022038445
+    },
+    {
+      "id": "M45_GRAPH_RATIONAL_TRUE2",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06880000000819564,
+      "verify_including_retrieval_ms": 13.394899986451492,
+      "total_ms": 13.463699986459687
+    },
+    {
+      "id": "L46",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.06970000686123967,
+      "verify_including_retrieval_ms": 8.49259999813512,
+      "total_ms": 8.56230000499636
+    },
+    {
+      "id": "N46_TEMP_EXAM_DATE",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm"
+      ],
+      "route_ms": 0.09479999425821006,
+      "verify_including_retrieval_ms": 71.823400008725,
+      "total_ms": 71.91820000298321
+    },
+    {
+      "id": "M46_GRAPH_RATIONAL_SIGN",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.07390000973828137,
+      "verify_including_retrieval_ms": 9.277899982407689,
+      "total_ms": 9.35179999214597
+    },
+    {
+      "id": "L47",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.1604999997653067,
+      "verify_including_retrieval_ms": 14.391200005775318,
+      "total_ms": 14.551700005540624
+    },
+    {
+      "id": "N47_TEMP_BASE_SALARY",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://xaydungchinhsach.chinhphu.vn/tu-01-7-chinh-phu-tang-luong-co-so-119260517100243881.htm"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.08559998241253197,
+      "verify_including_retrieval_ms": 75.14890001039021,
+      "total_ms": 75.23449999280274
+    },
+    {
+      "id": "M47_GRAPH_CUBIC_TRUE",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.08150000940077007,
+      "verify_including_retrieval_ms": 10.411499999463558,
+      "total_ms": 10.493000008864328
+    },
+    {
+      "id": "L48",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/18-vbhn-vpqh.pdf#page=62"
+      ],
+      "route_ms": 0.07469998672604561,
+      "verify_including_retrieval_ms": 11.001900013070554,
+      "total_ms": 11.0765999997966
+    },
+    {
+      "id": "N48_TEMP_METRO_OPEN",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://tphcm.chinhphu.vn/chinh-thuc-van-hanh-metro-so-1-101241222121342133.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://tphcm.chinhphu.vn/chinh-thuc-van-hanh-metro-so-1-101241222121342133.htm"
+      ],
+      "references": [],
+      "route_ms": 0.09440002031624317,
+      "verify_including_retrieval_ms": 64.87649999326095,
+      "total_ms": 64.9709000135772
+    },
+    {
+      "id": "M48_GRAPH_CUBIC_FALSE",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.11150000500492752,
+      "verify_including_retrieval_ms": 26.515599980484694,
+      "total_ms": 26.62709998548962
+    },
+    {
+      "id": "L49",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 1,
+      "evidence": [
+        {
+          "origin": "public_archive",
+          "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [
+        "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm"
+      ],
+      "references": [],
+      "route_ms": 0.19540000357665122,
+      "verify_including_retrieval_ms": 29.58890001173131,
+      "total_ms": 29.784300015307963
+    },
+    {
+      "id": "N49_TEMP_RICE_EXPORT",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://thannong.net/kho-tien-ich/tra-cuu-gia-nong-san.html"
+      ],
+      "route_ms": 22.679599991533905,
+      "verify_including_retrieval_ms": 42.703499988419935,
+      "total_ms": 65.38309997995384
+    },
+    {
+      "id": "M49_GRAPH_CUBIC_DOUBLE_ROOT",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.06359998951666057,
+      "verify_including_retrieval_ms": 15.188199991825968,
+      "total_ms": 15.251799981342629
+    },
+    {
+      "id": "L50",
+      "expected_domain": "law",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "law",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 1,
+      "candidates": 0,
+      "evidence": [
+        {
+          "origin": "reviewed_record",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24"
+        }
+      ],
+      "method": "record_comparison",
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://congbao.chinhphu.vn/tai-ve-van-ban-so-91-2015-qh13-18397-12968?format=pdf"
+      ],
+      "route_ms": 0.09790001786313951,
+      "verify_including_retrieval_ms": 8.565299998736009,
+      "total_ms": 8.663200016599149
+    },
+    {
+      "id": "N50_TEMP_SAVING_RATE",
+      "expected_domain": "news",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 0,
+      "candidates": 0,
+      "evidence": [],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [
+        "https://aristock.vn/vi-mo/vn-dep12-big4"
+      ],
+      "route_ms": 0.11480000102892518,
+      "verify_including_retrieval_ms": 41.842800012091175,
+      "total_ms": 41.9576000131201
+    },
+    {
+      "id": "M50_GRAPH_CUBIC_ZERO_TRUE",
+      "expected_domain": "textbook",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "textbook",
+      "verdict": "CONFIRMED_TRUE",
+      "sources": 4,
+      "candidates": 5,
+      "evidence": [
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        },
+        {
+          "origin": "textbook_corpus",
+          "url": null
+        }
+      ],
+      "method": null,
+      "rss_urls": [],
+      "archive_urls": [],
+      "references": [],
+      "route_ms": 0.07870001718401909,
+      "verify_including_retrieval_ms": 166.1106999963522,
+      "total_ms": 166.18940001353621
+    }
+  ]
+}

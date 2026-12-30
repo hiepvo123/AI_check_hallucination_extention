@@ -108,14 +108,34 @@ def _naive_sentence_split(text: str) -> List[str]:
 
 
 def _sentence_split(text: str) -> List[str]:
+    """Phân rã văn bản phức hợp thành các câu đơn vị hoặc dòng bảng biểu / danh sách
+    (CoVe / SAFE Atomic Decomposition - Dhuliawala et al., ACL 2024 / Wei et al., NeurIPS 2024).
+    """
+    if not text or not text.strip():
+        return []
+        
+    # Nếu văn bản chứa dấu xuống dòng liệt kê dạng bảng biểu hoặc bullet list (ví dụ bảng giá xăng, gạch đầu dòng)
+    lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+    if len(lines) > 1 and any(line.startswith(("-", "•", "*", "|")) or ":" in line for line in lines):
+        split_units = []
+        for line in lines:
+            # Loại bỏ bullet ký tự đầu dòng
+            clean_line = re.sub(r"^[-•*|\s]+", "", line).strip()
+            # Bỏ viền bảng markdown nếu có
+            clean_line = clean_line.strip("|").strip()
+            if len(clean_line.split()) >= 2:
+                split_units.append(clean_line)
+        if len(split_units) > 1:
+            return split_units
+
     try:
         from underthesea import sent_tokenize  # type: ignore
         sentences = sent_tokenize(text)
         if sentences:
             return sentences
     except ImportError:
-        logger.info("underthesea chưa được cài — dùng fallback regex sentence splitter (kém chính xác hơn).")
-    except Exception as exc:  # pragma: no cover — phòng ngừa lỗi runtime từ thư viện ngoài
+        logger.info("underthesea chưa được cài — dùng fallback regex sentence splitter.")
+    except Exception as exc:
         logger.warning("underthesea.sent_tokenize lỗi (%s) — dùng fallback regex.", exc)
     return _naive_sentence_split(text)
 

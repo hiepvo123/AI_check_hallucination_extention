@@ -1,0 +1,330 @@
+{
+  "seed": 20261226,
+  "label_status": "provisional_single_annotator",
+  "n": 39,
+  "methods": {
+    "DD_MSV_FULL": {
+      "n": 39,
+      "correct": 26,
+      "accuracy_pct": 66.67,
+      "accuracy_wilson95": [
+        50.98,
+        79.37
+      ],
+      "accuracy_clopper_pearson95": [
+        49.78,
+        80.91
+      ],
+      "accuracy_bootstrap95": [
+        51.28,
+        82.05
+      ],
+      "macro_f1_pct": 63.18,
+      "macro_f1_bootstrap95": [
+        46.19,
+        78.42
+      ],
+      "abstention_rate_pct": 0.0,
+      "selective_risk_pct": 33.33,
+      "false_confirmation": "12/19",
+      "false_confirmation_rate_pct": 63.16,
+      "false_confirmation_clopper_pearson95": [
+        38.36,
+        83.71
+      ],
+      "ece_pct": 27.64,
+      "ece_bootstrap95": [
+        12.62,
+        43.0
+      ],
+      "by_branch": {
+        "law": 57.89,
+        "math_textbook": 75.0
+      }
+    },
+    "DD_MSV_CG": {
+      "n": 39,
+      "correct": 35,
+      "accuracy_pct": 89.74,
+      "accuracy_wilson95": [
+        76.42,
+        95.94
+      ],
+      "accuracy_clopper_pearson95": [
+        75.78,
+        97.13
+      ],
+      "accuracy_bootstrap95": [
+        79.49,
+        97.44
+      ],
+      "macro_f1_pct": 89.68,
+      "macro_f1_bootstrap95": [
+        79.37,
+        97.43
+      ],
+      "abstention_rate_pct": 0.0,
+      "selective_risk_pct": 10.26,
+      "false_confirmation": "3/19",
+      "false_confirmation_rate_pct": 15.79,
+      "false_confirmation_clopper_pearson95": [
+        3.38,
+        39.58
+      ],
+      "ece_pct": 3.92,
+      "ece_bootstrap95": [
+        0.54,
+        14.18
+      ],
+      "by_branch": {
+        "law": 84.21,
+        "math_textbook": 95.0
+      }
+    },
+    "B1_NLI_TOP1": {
+      "n": 39,
+      "correct": 23,
+      "accuracy_pct": 58.97,
+      "accuracy_wilson95": [
+        43.42,
+        72.92
+      ],
+      "accuracy_clopper_pearson95": [
+        42.1,
+        74.43
+      ],
+      "accuracy_bootstrap95": [
+        43.59,
+        74.36
+      ],
+      "macro_f1_pct": 49.35,
+      "macro_f1_bootstrap95": [
+        33.9,
+        64.32
+      ],
+      "abstention_rate_pct": 0.0,
+      "selective_risk_pct": 41.03,
+      "false_confirmation": "16/19",
+      "false_confirmation_rate_pct": 84.21,
+      "false_confirmation_clopper_pearson95": [
+        60.42,
+        96.62
+      ],
+      "ece_pct": 21.55,
+      "ece_bootstrap95": [
+        8.4,
+        37.33
+      ],
+      "by_branch": {
+        "law": 63.16,
+        "math_textbook": 55.0
+      }
+    },
+    "B2_RAG_NLI_MAJ": {
+      "n": 39,
+      "correct": 22,
+      "accuracy_pct": 56.41,
+      "accuracy_wilson95": [
+        40.98,
+        70.7
+      ],
+      "accuracy_clopper_pearson95": [
+        39.62,
+        72.19
+      ],
+      "accuracy_bootstrap95": [
+        41.03,
+        71.79
+      ],
+      "macro_f1_pct": 30.16,
+      "macro_f1_bootstrap95": [
+        21.82,
+        56.67
+      ],
+      "abstention_rate_pct": 2.56,
+      "selective_risk_pct": 42.11,
+      "false_confirmation": "16/19",
+      "false_confirmation_rate_pct": 84.21,
+      "false_confirmation_clopper_pearson95": [
+        60.42,
+        96.62
+      ],
+      "ece_pct": 22.26,
+      "ece_bootstrap95": [
+        8.05,
+        37.79
+      ],
+      "by_branch": {
+        "law": 63.16,
+        "math_textbook": 50.0
+      }
+    },
+    "B3_TSCV_NLI": {
+      "n": 39,
+      "correct": 22,
+      "accuracy_pct": 56.41,
+      "accuracy_wilson95": [
+        40.98,
+        70.7
+      ],
+      "accuracy_clopper_pearson95": [
+        39.62,
+        72.19
+      ],
+      "accuracy_bootstrap95": [
+        41.03,
+        71.79
+      ],
+      "macro_f1_pct": 30.16,
+      "macro_f1_bootstrap95": [
+        21.82,
+        56.67
+      ],
+      "abstention_rate_pct": 2.56,
+      "selective_risk_pct": 42.11,
+      "false_confirmation": "16/19",
+      "false_confirmation_rate_pct": 84.21,
+      "false_confirmation_clopper_pearson95": [
+        60.42,
+        96.62
+      ],
+      "ece_pct": 31.26,
+      "ece_bootstrap95": [
+        15.87,
+        46.97
+      ],
+      "by_branch": {
+        "law": 63.16,
+        "math_textbook": 50.0
+      }
+    }
+  },
+  "mcnemar_vs_ddmsv": {
+    "B1_NLI_TOP1": {
+      "ddmsv_only": 6,
+      "baseline_only": 3,
+      "p_value": 0.5078125
+    },
+    "B2_RAG_NLI_MAJ": {
+      "ddmsv_only": 7,
+      "baseline_only": 3,
+      "p_value": 0.34375
+    },
+    "B3_TSCV_NLI": {
+      "ddmsv_only": 7,
+      "baseline_only": 3,
+      "p_value": 0.34375
+    }
+  },
+  "errors_ddmsv": [
+    {
+      "id": "BL02",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL04",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL09",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL11",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL13",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL14",
+      "gold": "CONFIRMED_TRUE",
+      "pred": "CONFIRMED_FALSE"
+    },
+    {
+      "id": "BL17",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL19",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BM02",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BM04",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BM12",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BM18",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BM20",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    }
+  ],
+  "errors_ddmsv_cg": [
+    {
+      "id": "BL14",
+      "gold": "CONFIRMED_TRUE",
+      "pred": "CONFIRMED_FALSE"
+    },
+    {
+      "id": "BL17",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BL19",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    },
+    {
+      "id": "BM12",
+      "gold": "CONFIRMED_FALSE",
+      "pred": "CONFIRMED_TRUE"
+    }
+  ],
+  "mcnemar_cg_vs": {
+    "B1_NLI_TOP1": {
+      "cg_only": 14,
+      "other_only": 2,
+      "p_value": 0.004180908203125
+    },
+    "B2_RAG_NLI_MAJ": {
+      "cg_only": 15,
+      "other_only": 2,
+      "p_value": 0.002349853515625
+    },
+    "B3_TSCV_NLI": {
+      "cg_only": 15,
+      "other_only": 2,
+      "p_value": 0.002349853515625
+    },
+    "DD_MSV_FULL": {
+      "cg_only": 9,
+      "other_only": 0,
+      "p_value": 0.00390625
+    }
+  }
+}

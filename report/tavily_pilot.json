@@ -1,0 +1,145 @@
+{
+  "calls": [
+    {
+      "id": "L01",
+      "status": "ConnectionError"
+    },
+    {
+      "id": "N01",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "L02",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "N02",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "L03",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "N03",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "L04",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "N04",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "L05",
+      "status": 200,
+      "results": 8
+    },
+    {
+      "id": "N05",
+      "status": 200,
+      "results": 8
+    }
+  ],
+  "rows": [
+    {
+      "id": "N01",
+      "gold": "CONFIRMED_TRUE",
+      "domain": "news",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "sources": 8,
+      "route_ms": 514.039599976968,
+      "verify_including_retrieval_ms": 2419.98710000189,
+      "total_ms": 2934.0266999788582
+    },
+    {
+      "id": "L02",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 6,
+      "route_ms": 50.92310000327416,
+      "verify_including_retrieval_ms": 4267.228799988516,
+      "total_ms": 4318.15189999179
+    },
+    {
+      "id": "N02",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 8,
+      "route_ms": 41.14379998645745,
+      "verify_including_retrieval_ms": 1788.7036000029184,
+      "total_ms": 1829.8473999893758
+    },
+    {
+      "id": "L03",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 3,
+      "route_ms": 41.94560000905767,
+      "verify_including_retrieval_ms": 3008.480699994834,
+      "total_ms": 3050.426300003892
+    },
+    {
+      "id": "N03",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 7,
+      "route_ms": 42.71660000085831,
+      "verify_including_retrieval_ms": 2282.5993000005838,
+      "total_ms": 2325.315900001442
+    },
+    {
+      "id": "L04",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 3,
+      "route_ms": 65.22019999101758,
+      "verify_including_retrieval_ms": 2615.715399995679,
+      "total_ms": 2680.9355999866966
+    },
+    {
+      "id": "N04",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 8,
+      "route_ms": 39.62570001021959,
+      "verify_including_retrieval_ms": 2636.5786000096705,
+      "total_ms": 2676.20430001989
+    },
+    {
+      "id": "L05",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "law",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 4,
+      "route_ms": 38.863099995069206,
+      "verify_including_retrieval_ms": 2403.421900002286,
+      "total_ms": 2442.284999997355
+    },
+    {
+      "id": "N05",
+      "gold": "CONFIRMED_FALSE",
+      "domain": "news",
+      "verdict": "CONFIRMED_FALSE",
+      "sources": 8,
+      "route_ms": 55.58660000679083,
+      "verify_including_retrieval_ms": 3795.4066999955103,
+      "total_ms": 3850.993300002301
+    }
+  ]
+}

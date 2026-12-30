@@ -1,0 +1,1334 @@
+{
+  "routing": [
+    {
+      "id": "L01",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N01",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M01",
+      "expected": "textbook",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC01",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC07",
+      "expected": "news",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "MC21",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L02",
+      "expected": "law",
+      "old": "news",
+      "new": "law"
+    },
+    {
+      "id": "N02",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M02",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC02",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC08",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC22",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L03",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N03",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M03",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "MC03",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC11",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC23",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L04",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N04",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M04",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "MC04",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC12",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC24",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L05",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N05",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M05",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "MC05",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC13",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC25",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L06",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N06",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M06",
+      "expected": "textbook",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC06",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC14",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC26",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L07",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N07",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M07",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC09",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC15",
+      "expected": "news",
+      "old": "law",
+      "new": "news"
+    },
+    {
+      "id": "MC27",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L08",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N08",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M08",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC10",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC16",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC28",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L09",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N09",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M09",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC17",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC29",
+      "expected": "textbook",
+      "old": "news",
+      "new": "textbook"
+    },
+    {
+      "id": "L10",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N10",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M10",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC18",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "MC30",
+      "expected": "textbook",
+      "old": "law",
+      "new": "textbook"
+    },
+    {
+      "id": "L11",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N11",
+      "expected": "news",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "M11",
+      "expected": "textbook",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "MC19",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "L12",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N12",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M12",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "MC20",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "L13",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N13",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M13",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L14",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N14",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M14",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L15",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N15",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M15",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L16",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N16",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M16",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L17",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N17",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M17",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L18",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N18",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M18",
+      "expected": "textbook",
+      "old": "news",
+      "new": "textbook"
+    },
+    {
+      "id": "L19",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N19",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M19",
+      "expected": "textbook",
+      "old": "news",
+      "new": "textbook"
+    },
+    {
+      "id": "L20",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N20",
+      "expected": "news",
+      "old": "law",
+      "new": "news"
+    },
+    {
+      "id": "M20",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L21",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N21",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M21",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L22",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N22",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M22",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L23",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N23",
+      "expected": "news",
+      "old": "law",
+      "new": "news"
+    },
+    {
+      "id": "M23",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L24",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N24",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M24",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L25",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N25",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M25",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L26",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N26",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M26",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L27",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N27",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M27",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L28",
+      "expected": "law",
+      "old": "news",
+      "new": "law"
+    },
+    {
+      "id": "N28",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M28",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L29",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N29_ROUND_E5",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M29",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L30",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N30_ROUND_RON95",
+      "expected": "news",
+      "old": "law",
+      "new": "news"
+    },
+    {
+      "id": "M30",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L31",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N31_ROUND_DIESEL",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M31",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L32",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N32_ROUND_KEROSENE",
+      "expected": "news",
+      "old": "law",
+      "new": "news"
+    },
+    {
+      "id": "M32",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L33",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N33_ROUND_MAZUT",
+      "expected": "news",
+      "old": "law",
+      "new": "news"
+    },
+    {
+      "id": "M33",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "L34",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N34_ROUND_E5_MAY",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M34",
+      "expected": "textbook",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "L35",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N35_ROUND_RON95_MAY",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M35",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L36",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N36_ROUND_DIESEL_MAY",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M36",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L37",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N37_SYND_TUOITRE_3",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M37_GRAPH_PARABOLA_TRUE",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L38",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N38_SYND_CAND_2",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M38_GRAPH_PARABOLA_VERTEX",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L39",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N39_SYND_TUOITRE_PLO",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M39_GRAPH_PARABOLA_CONCAVITY",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L40",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N40_SYND_TUOITRE_NLD",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M40_GRAPH_PARABOLA_AXIS",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L41",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N41_SYND_PLO_NLD",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M41_GRAPH_PARABOLA_DOWN_TRUE",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L42",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N42_SYND_CAND_PAIR",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M42_GRAPH_PARABOLA_VERTEX2",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L43",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N43_TEMP_GOLD_SJC",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M43_GRAPH_RATIONAL_TRUE",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L44",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N44_TEMP_USD_RATE",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M44_GRAPH_RATIONAL_SWAP",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L45",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N45_TEMP_GOLD_RING",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M45_GRAPH_RATIONAL_TRUE2",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L46",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N46_TEMP_EXAM_DATE",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M46_GRAPH_RATIONAL_SIGN",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L47",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N47_TEMP_BASE_SALARY",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M47_GRAPH_CUBIC_TRUE",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L48",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N48_TEMP_METRO_OPEN",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M48_GRAPH_CUBIC_FALSE",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L49",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N49_TEMP_RICE_EXPORT",
+      "expected": "news",
+      "old": "news",
+      "new": "news"
+    },
+    {
+      "id": "M49_GRAPH_CUBIC_DOUBLE_ROOT",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    },
+    {
+      "id": "L50",
+      "expected": "law",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "N50_TEMP_SAVING_RATE",
+      "expected": "news",
+      "old": "law",
+      "new": "law"
+    },
+    {
+      "id": "M50_GRAPH_CUBIC_ZERO_TRUE",
+      "expected": "textbook",
+      "old": "textbook",
+      "new": "textbook"
+    }
+  ],
+  "timings": [
+    {
+      "id": "MC21",
+      "old_ms": 137584.19690001756,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 2,
+          "route_ms": 0.023599975975230336,
+          "verify_including_retrieval_ms": 1932.8059000254143,
+          "total_ms": 1932.8295000013895
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 2,
+          "route_ms": 0.06220000796020031,
+          "verify_including_retrieval_ms": 1056.008199986536,
+          "total_ms": 1056.0703999944963
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 2,
+          "route_ms": 0.027699978090822697,
+          "verify_including_retrieval_ms": 1168.5916999995243,
+          "total_ms": 1168.619399977615
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "old_ms": 3309.024899994256,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 27.33399998396635,
+          "verify_including_retrieval_ms": 123.283499997342,
+          "total_ms": 150.61749998130836
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 25.946400011889637,
+          "verify_including_retrieval_ms": 122.16569998417981,
+          "total_ms": 148.11209999606945
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 23.39149999897927,
+          "verify_including_retrieval_ms": 124.60550002288073,
+          "total_ms": 147.99700002186
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "old_ms": 16177.732200012542,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 1,
+          "route_ms": 0.026599998818710446,
+          "verify_including_retrieval_ms": 821.9480999978259,
+          "total_ms": 821.9746999966446
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 1,
+          "route_ms": 0.03309999010525644,
+          "verify_including_retrieval_ms": 944.3547000118997,
+          "total_ms": 944.387800002005
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 1,
+          "route_ms": 0.023200002033263445,
+          "verify_including_retrieval_ms": 983.3236999984365,
+          "total_ms": 983.3469000004698
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "old_ms": 14887.166200001957,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.06750001921318471,
+          "verify_including_retrieval_ms": 1224.625200004084,
+          "total_ms": 1224.6927000232972
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.02780000795610249,
+          "verify_including_retrieval_ms": 1052.7978999889456,
+          "total_ms": 1052.8256999969017
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.02710000262595713,
+          "verify_including_retrieval_ms": 1042.423200007761,
+          "total_ms": 1042.4503000103869
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "old_ms": 18597.357700025896,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 1,
+          "route_ms": 0.025299988919869065,
+          "verify_including_retrieval_ms": 1415.3902000107337,
+          "total_ms": 1415.4154999996535
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 1,
+          "route_ms": 0.023999979021027684,
+          "verify_including_retrieval_ms": 1229.4782000244595,
+          "total_ms": 1229.5022000034805
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_TRUE",
+          "sources": 1,
+          "route_ms": 0.016200006939470768,
+          "verify_including_retrieval_ms": 926.5146999969147,
+          "total_ms": 926.5309000038542
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "old_ms": 12997.413200006122,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.03309999010525644,
+          "verify_including_retrieval_ms": 1450.1177000056487,
+          "total_ms": 1450.150799995754
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.021799991372972727,
+          "verify_including_retrieval_ms": 1227.3494999972172,
+          "total_ms": 1227.3712999885902
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.0281000102404505,
+          "verify_including_retrieval_ms": 795.4657999798656,
+          "total_ms": 795.493899990106
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "old_ms": 38611.814600008074,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.0371999922208488,
+          "verify_including_retrieval_ms": 69.75579998106696,
+          "total_ms": 69.7929999732878
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.02090001362375915,
+          "verify_including_retrieval_ms": 39.14579999400303,
+          "total_ms": 39.16670000762679
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.01759998849593103,
+          "verify_including_retrieval_ms": 37.851500004762784,
+          "total_ms": 37.869099993258715
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "old_ms": 111953.84060000652,
+      "old_verdict": "CONFIRMED_FALSE",
+      "runs": [
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.030099996365606785,
+          "verify_including_retrieval_ms": 39.567100000567734,
+          "total_ms": 39.59719999693334
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.015700003132224083,
+          "verify_including_retrieval_ms": 35.0359000149183,
+          "total_ms": 35.05160001805052
+        },
+        {
+          "domain": "textbook",
+          "verdict": "CONFIRMED_FALSE",
+          "sources": 1,
+          "route_ms": 0.02710000262595713,
+          "verify_including_retrieval_ms": 40.04459999850951,
+          "total_ms": 40.07170000113547
+        }
+      ]
+    }
+  ]
+}

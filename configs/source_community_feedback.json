@@ -1,0 +1,118 @@
+{
+  "chinhphu.vn": {
+    "upvotes": 48,
+    "downvotes": 0,
+    "tags": [
+      "#ChinhPhu",
+      "#PhapLuat",
+      "#ChinhThong"
+    ],
+    "reviews": [
+      {
+        "author": "Thầy Minh (GDCD)",
+        "tag": "#PhapLuat",
+        "comment": "Nguồn chính thống tối cao, chuẩn từng văn bản quy phạm.",
+        "date": "2026-10-18",
+        "rating": 5
+      },
+      {
+        "author": "Lớp trưởng 12A3",
+        "tag": "#ChinhThong",
+        "comment": "Tin tức cập nhật chuẩn xác, trích dẫn báo cáo đề tài rất yên tâm.",
+        "date": "2026-10-20",
+        "rating": 5
+      }
+    ]
+  },
+  "toanmath.com": {
+    "upvotes": 38,
+    "downvotes": 1,
+    "tags": [
+      "#Toan12",
+      "#OnThiTHPT",
+      "#DeThiThu"
+    ],
+    "reviews": [
+      {
+        "author": "HS 12A",
+        "tag": "#Toan12",
+        "comment": "Nguon nay tot ne!",
+        "rating": 5,
+        "date": "2026-10-22 00:25"
+      },
+      {
+        "author": "HS A",
+        "tag": "#Toan12",
+        "comment": "Chuan!",
+        "rating": 5,
+        "date": "2026-10-21 23:07"
+      },
+      {
+        "author": "Học sinh A",
+        "tag": "#Toan12",
+        "comment": "Tài liệu khảo sát đồ thị cực chuẩn!",
+        "rating": 5,
+        "date": "2026-10-21 23:05"
+      },
+      {
+        "author": "Bạn Tuấn (Toán 12)",
+        "tag": "#Toan12",
+        "comment": "Nguồn đề thi thử và lời giải toán khảo sát hàm số rất hay và đúng chuẩn Bộ.",
+        "date": "2026-10-19",
+        "rating": 5
+      }
+    ]
+  },
+  "who.int": {
+    "upvotes": 42,
+    "downvotes": 0,
+    "tags": [
+      "#YTe",
+      "#VacXin",
+      "#SucKhoe"
+    ],
+    "reviews": [
+      {
+        "author": "Phụ huynh An",
+        "tag": "#SucKhoe",
+        "comment": "Tài liệu y tế chuẩn quốc tế, kiểm tra thông tin dinh dưỡng trẻ em cực tốt.",
+        "date": "2026-10-15",
+        "rating": 5
+      }
+    ]
+  },
+  "vaticannews.va": {
+    "upvotes": 29,
+    "downvotes": 0,
+    "tags": [
+      "#CongGiao",
+      "#VanHoa",
+      "#TonGiao"
+    ],
+    "reviews": [
+      {
+        "author": "Ban Mục vụ Giáo phận",
+        "tag": "#CongGiao",
+        "comment": "Thông tin chính thức của Tòa Thánh Vatican, chuẩn xác và chuẩn mực.",
+        "date": "2026-10-17",
+        "rating": 5
+      }
+    ]
+  },
+  "vietnamnet.vn": {
+    "upvotes": 1,
+    "downvotes": 0,
+    "tags": [
+      "#BaoChi"
+    ],
+    "reviews": [
+      {
+        "author": "Sinh vien B",
+        "tag": "#BaoChi",
+        "comment": "Bao chinh thong tin cay!",
+        "rating": 5,
+        "date": "2026-10-21 23:26"
+      }
+    ]
+  }
+}

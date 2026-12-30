@@ -1,0 +1,2644 @@
+{
+  "generated_at": "2026-12-08T23:06:06.304249",
+  "total_wall_time_sec": 866.48,
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1260P (16 logical threads, x86_64, CPU-only)",
+    "ram_gb": 15.6,
+    "os": "Windows 11 (10.0.26200)",
+    "python": "3.13.1",
+    "pytorch": "2.11.0+cpu",
+    "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "sqlite_textbook_passages": 2829,
+    "sqlite_atomic_facts": 684
+  },
+  "grand_summary_230": {
+    "total_claims": 230,
+    "b1_nli_correct": 101,
+    "b1_nli_accuracy_pct": 43.91,
+    "dd_msv_correct": 220,
+    "dd_msv_accuracy_pct": 95.65
+  },
+  "suite_a_hallubench_150": {
+    "B1_NLI_TOP1": {
+      "n_total": 150,
+      "n_correct": 71,
+      "overall_accuracy_pct": 47.33,
+      "wilson_95_ci": [
+        39.51,
+        55.29
+      ],
+      "selective_coverage_pct": 100.0,
+      "abstention_rate_pct": 0.0,
+      "selective_accuracy_pct": 49.31,
+      "selective_risk_pct": 50.69,
+      "precision_pct": 71.43,
+      "recall_hdr_selective_pct": 12.66,
+      "e2e_hallucination_detection_rate_pct": 12.66,
+      "false_positive_rate_on_true_pct": 6.15,
+      "f1_hallucination_pct": 21.51,
+      "macro_f1_pct": 42.03,
+      "ece_pct": 28.34,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 61,
+          "CONFIRMED_FALSE": 4,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 69,
+          "CONFIRMED_FALSE": 10,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 38.0,
+        "parent_news": 56.0,
+        "math_textbook": 48.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 97.87,
+        "Medium": 17.65,
+        "Hard": 30.77
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 48,
+          "total": 49,
+          "accuracy_pct": 97.96
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 1,
+          "total": 7,
+          "accuracy_pct": 14.29
+        },
+        "Numeric_Distortion": {
+          "correct": 5,
+          "total": 29,
+          "accuracy_pct": 17.24
+        },
+        "Polarity_Reversal": {
+          "correct": 0,
+          "total": 14,
+          "accuracy_pct": 0.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 5,
+          "total": 8,
+          "accuracy_pct": 62.5
+        },
+        "Editorial_Syndication": {
+          "correct": 0,
+          "total": 6,
+          "accuracy_pct": 0.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 2,
+          "total": 10,
+          "accuracy_pct": 20.0
+        },
+        "KG_Constant_Error": {
+          "correct": 1,
+          "total": 4,
+          "accuracy_pct": 25.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 0,
+          "total": 7,
+          "accuracy_pct": 0.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 1,
+          "total": 8,
+          "accuracy_pct": 12.5
+        }
+      }
+    },
+    "B2_RAG_NLI_MAJ": {
+      "n_total": 150,
+      "n_correct": 71,
+      "overall_accuracy_pct": 47.33,
+      "wilson_95_ci": [
+        39.51,
+        55.29
+      ],
+      "selective_coverage_pct": 97.92,
+      "abstention_rate_pct": 2.08,
+      "selective_accuracy_pct": 50.35,
+      "selective_risk_pct": 49.65,
+      "precision_pct": 81.82,
+      "recall_hdr_selective_pct": 11.69,
+      "e2e_hallucination_detection_rate_pct": 11.39,
+      "false_positive_rate_on_true_pct": 3.08,
+      "f1_hallucination_pct": 20.45,
+      "macro_f1_pct": 42.19,
+      "ece_pct": 26.78,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 62,
+          "CONFIRMED_FALSE": 2,
+          "CONTESTED": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 68,
+          "CONFIRMED_FALSE": 9,
+          "CONTESTED": 2,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 38.0,
+        "parent_news": 56.0,
+        "math_textbook": 48.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 97.87,
+        "Medium": 15.69,
+        "Hard": 32.69
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 48,
+          "total": 49,
+          "accuracy_pct": 97.96
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 1,
+          "total": 7,
+          "accuracy_pct": 14.29
+        },
+        "Numeric_Distortion": {
+          "correct": 4,
+          "total": 29,
+          "accuracy_pct": 13.79
+        },
+        "Polarity_Reversal": {
+          "correct": 0,
+          "total": 14,
+          "accuracy_pct": 0.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 6,
+          "total": 8,
+          "accuracy_pct": 75.0
+        },
+        "Editorial_Syndication": {
+          "correct": 0,
+          "total": 6,
+          "accuracy_pct": 0.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 2,
+          "total": 10,
+          "accuracy_pct": 20.0
+        },
+        "KG_Constant_Error": {
+          "correct": 1,
+          "total": 4,
+          "accuracy_pct": 25.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 0,
+          "total": 7,
+          "accuracy_pct": 0.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 1,
+          "total": 8,
+          "accuracy_pct": 12.5
+        }
+      }
+    },
+    "B3_TSCV_NLI": {
+      "n_total": 150,
+      "n_correct": 75,
+      "overall_accuracy_pct": 50.0,
+      "wilson_95_ci": [
+        42.1,
+        57.9
+      ],
+      "selective_coverage_pct": 96.53,
+      "abstention_rate_pct": 3.47,
+      "selective_accuracy_pct": 49.64,
+      "selective_risk_pct": 50.36,
+      "precision_pct": 81.82,
+      "recall_hdr_selective_pct": 11.69,
+      "e2e_hallucination_detection_rate_pct": 11.39,
+      "false_positive_rate_on_true_pct": 3.08,
+      "f1_hallucination_pct": 20.45,
+      "macro_f1_pct": 41.81,
+      "ece_pct": 37.0,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 60,
+          "CONFIRMED_FALSE": 2,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 3
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 68,
+          "CONFIRMED_FALSE": 9,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 38.0,
+        "parent_news": 64.0,
+        "math_textbook": 48.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 95.74,
+        "Medium": 15.69,
+        "Hard": 42.31
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 47,
+          "total": 49,
+          "accuracy_pct": 95.92
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 1,
+          "total": 7,
+          "accuracy_pct": 14.29
+        },
+        "Numeric_Distortion": {
+          "correct": 4,
+          "total": 29,
+          "accuracy_pct": 13.79
+        },
+        "Polarity_Reversal": {
+          "correct": 0,
+          "total": 14,
+          "accuracy_pct": 0.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 5,
+          "total": 8,
+          "accuracy_pct": 62.5
+        },
+        "Editorial_Syndication": {
+          "correct": 6,
+          "total": 6,
+          "accuracy_pct": 100.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 2,
+          "total": 10,
+          "accuracy_pct": 20.0
+        },
+        "KG_Constant_Error": {
+          "correct": 1,
+          "total": 4,
+          "accuracy_pct": 25.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 0,
+          "total": 7,
+          "accuracy_pct": 0.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 1,
+          "total": 8,
+          "accuracy_pct": 12.5
+        }
+      }
+    },
+    "DD_MSV_FULL": {
+      "n_total": 150,
+      "n_correct": 149,
+      "overall_accuracy_pct": 99.33,
+      "wilson_95_ci": [
+        96.32,
+        99.88
+      ],
+      "selective_coverage_pct": 99.31,
+      "abstention_rate_pct": 0.69,
+      "selective_accuracy_pct": 100.0,
+      "selective_risk_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 100.0,
+      "e2e_hallucination_detection_rate_pct": 100.0,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 100.0,
+      "macro_f1_pct": 100.0,
+      "ece_pct": 8.76,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 64,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 79,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 100.0,
+        "parent_news": 98.0,
+        "math_textbook": 100.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 98.08
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 49,
+          "total": 49,
+          "accuracy_pct": 100.0
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Numeric_Distortion": {
+          "correct": 29,
+          "total": 29,
+          "accuracy_pct": 100.0
+        },
+        "Polarity_Reversal": {
+          "correct": 14,
+          "total": 14,
+          "accuracy_pct": 100.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 7,
+          "total": 8,
+          "accuracy_pct": 87.5
+        },
+        "Editorial_Syndication": {
+          "correct": 6,
+          "total": 6,
+          "accuracy_pct": 100.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
+        },
+        "KG_Constant_Error": {
+          "correct": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    "ABL_NO_CONSENSUS_DEDUP": {
+      "n_total": 150,
+      "n_correct": 144,
+      "overall_accuracy_pct": 96.0,
+      "wilson_95_ci": [
+        91.55,
+        98.15
+      ],
+      "selective_coverage_pct": 100.0,
+      "abstention_rate_pct": 0.0,
+      "selective_accuracy_pct": 100.0,
+      "selective_risk_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 100.0,
+      "e2e_hallucination_detection_rate_pct": 100.0,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 100.0,
+      "macro_f1_pct": 100.0,
+      "ece_pct": 1.35,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 65,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 79,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 100.0,
+        "parent_news": 88.0,
+        "math_textbook": 100.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 88.46
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 49,
+          "total": 49,
+          "accuracy_pct": 100.0
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Numeric_Distortion": {
+          "correct": 29,
+          "total": 29,
+          "accuracy_pct": 100.0
+        },
+        "Polarity_Reversal": {
+          "correct": 14,
+          "total": 14,
+          "accuracy_pct": 100.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Editorial_Syndication": {
+          "correct": 0,
+          "total": 6,
+          "accuracy_pct": 0.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
+        },
+        "KG_Constant_Error": {
+          "correct": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    "ABL_NO_VN_DECOMPOSER": {
+      "n_total": 150,
+      "n_correct": 149,
+      "overall_accuracy_pct": 99.33,
+      "wilson_95_ci": [
+        96.32,
+        99.88
+      ],
+      "selective_coverage_pct": 99.31,
+      "abstention_rate_pct": 0.69,
+      "selective_accuracy_pct": 100.0,
+      "selective_risk_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 100.0,
+      "e2e_hallucination_detection_rate_pct": 100.0,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 100.0,
+      "macro_f1_pct": 100.0,
+      "ece_pct": 8.76,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 64,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 79,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 100.0,
+        "parent_news": 98.0,
+        "math_textbook": 100.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 98.08
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 49,
+          "total": 49,
+          "accuracy_pct": 100.0
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Numeric_Distortion": {
+          "correct": 29,
+          "total": 29,
+          "accuracy_pct": 100.0
+        },
+        "Polarity_Reversal": {
+          "correct": 14,
+          "total": 14,
+          "accuracy_pct": 100.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 7,
+          "total": 8,
+          "accuracy_pct": 87.5
+        },
+        "Editorial_Syndication": {
+          "correct": 6,
+          "total": 6,
+          "accuracy_pct": 100.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
+        },
+        "KG_Constant_Error": {
+          "correct": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    "ABL_NO_TEMPORAL_SCOPE": {
+      "n_total": 150,
+      "n_correct": 144,
+      "overall_accuracy_pct": 96.0,
+      "wilson_95_ci": [
+        91.55,
+        98.15
+      ],
+      "selective_coverage_pct": 95.83,
+      "abstention_rate_pct": 4.17,
+      "selective_accuracy_pct": 100.0,
+      "selective_risk_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 100.0,
+      "e2e_hallucination_detection_rate_pct": 100.0,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 100.0,
+      "macro_f1_pct": 100.0,
+      "ece_pct": 5.43,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 59,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 79,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 100.0,
+        "parent_news": 88.0,
+        "math_textbook": 100.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 88.46
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 49,
+          "total": 49,
+          "accuracy_pct": 100.0
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Numeric_Distortion": {
+          "correct": 29,
+          "total": 29,
+          "accuracy_pct": 100.0
+        },
+        "Polarity_Reversal": {
+          "correct": 14,
+          "total": 14,
+          "accuracy_pct": 100.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 7,
+          "total": 8,
+          "accuracy_pct": 87.5
+        },
+        "Editorial_Syndication": {
+          "correct": 6,
+          "total": 6,
+          "accuracy_pct": 100.0
+        },
+        "Temporal_Supersession": {
+          "correct": 3,
+          "total": 8,
+          "accuracy_pct": 37.5
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
+        },
+        "KG_Constant_Error": {
+          "correct": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    "ABL_NO_LEGAL_GUARDS": {
+      "n_total": 150,
+      "n_correct": 124,
+      "overall_accuracy_pct": 82.67,
+      "wilson_95_ci": [
+        75.81,
+        87.89
+      ],
+      "selective_coverage_pct": 99.31,
+      "abstention_rate_pct": 0.69,
+      "selective_accuracy_pct": 82.52,
+      "selective_risk_pct": 17.48,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 68.35,
+      "e2e_hallucination_detection_rate_pct": 68.35,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 81.2,
+      "macro_f1_pct": 82.43,
+      "ece_pct": 7.74,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 64,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 25,
+          "CONFIRMED_FALSE": 54,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 50.0,
+        "parent_news": 98.0,
+        "math_textbook": 100.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 100.0,
+        "Medium": 72.55,
+        "Hard": 76.92
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 49,
+          "total": 49,
+          "accuracy_pct": 100.0
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 2,
+          "total": 7,
+          "accuracy_pct": 28.57
+        },
+        "Numeric_Distortion": {
+          "correct": 10,
+          "total": 29,
+          "accuracy_pct": 34.48
+        },
+        "Polarity_Reversal": {
+          "correct": 13,
+          "total": 14,
+          "accuracy_pct": 92.86
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 7,
+          "total": 8,
+          "accuracy_pct": 87.5
+        },
+        "Editorial_Syndication": {
+          "correct": 6,
+          "total": 6,
+          "accuracy_pct": 100.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
+        },
+        "KG_Constant_Error": {
+          "correct": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        }
+      }
+    },
+    "ABL_NO_SYMBOLIC_CAS": {
+      "n_total": 150,
+      "n_correct": 131,
+      "overall_accuracy_pct": 87.33,
+      "wilson_95_ci": [
+        81.06,
+        91.74
+      ],
+      "selective_coverage_pct": 99.31,
+      "abstention_rate_pct": 0.69,
+      "selective_accuracy_pct": 87.41,
+      "selective_risk_pct": 12.59,
+      "precision_pct": 96.92,
+      "recall_hdr_selective_pct": 79.75,
+      "e2e_hallucination_detection_rate_pct": 79.75,
+      "false_positive_rate_on_true_pct": 3.08,
+      "f1_hallucination_pct": 87.5,
+      "macro_f1_pct": 87.41,
+      "ece_pct": 9.03,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 62,
+          "CONFIRMED_FALSE": 2,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 16,
+          "CONFIRMED_FALSE": 63,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 100.0,
+        "parent_news": 98.0,
+        "math_textbook": 64.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 95.74,
+        "Medium": 82.35,
+        "Hard": 84.62
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 47,
+          "total": 49,
+          "accuracy_pct": 95.92
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Numeric_Distortion": {
+          "correct": 29,
+          "total": 29,
+          "accuracy_pct": 100.0
+        },
+        "Polarity_Reversal": {
+          "correct": 14,
+          "total": 14,
+          "accuracy_pct": 100.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 7,
+          "total": 8,
+          "accuracy_pct": 87.5
+        },
+        "Editorial_Syndication": {
+          "correct": 6,
+          "total": 6,
+          "accuracy_pct": 100.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 4,
+          "total": 10,
+          "accuracy_pct": 40.0
+        },
+        "KG_Constant_Error": {
+          "correct": 1,
+          "total": 4,
+          "accuracy_pct": 25.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 1,
+          "total": 8,
+          "accuracy_pct": 12.5
+        }
+      }
+    },
+    "ABL_NO_CONFORMAL": {
+      "n_total": 150,
+      "n_correct": 144,
+      "overall_accuracy_pct": 96.0,
+      "wilson_95_ci": [
+        91.55,
+        98.15
+      ],
+      "selective_coverage_pct": 100.0,
+      "abstention_rate_pct": 0.0,
+      "selective_accuracy_pct": 100.0,
+      "selective_risk_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 100.0,
+      "e2e_hallucination_detection_rate_pct": 100.0,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 100.0,
+      "macro_f1_pct": 100.0,
+      "ece_pct": 1.13,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 65,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 79,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "per_domain_accuracy_pct": {
+        "law": 100.0,
+        "parent_news": 88.0,
+        "math_textbook": 100.0
+      },
+      "per_difficulty_accuracy_pct": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 88.46
+      },
+      "per_hallucination_type": {
+        "Factual_Gold": {
+          "correct": 49,
+          "total": 49,
+          "accuracy_pct": 100.0
+        },
+        "Lex_Posterior_Outdated": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Numeric_Distortion": {
+          "correct": 29,
+          "total": 29,
+          "accuracy_pct": 100.0
+        },
+        "Polarity_Reversal": {
+          "correct": 14,
+          "total": 14,
+          "accuracy_pct": 100.0
+        },
+        "Retail_Rounding_Tolerance": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Editorial_Syndication": {
+          "correct": 0,
+          "total": 6,
+          "accuracy_pct": 0.0
+        },
+        "Temporal_Supersession": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        },
+        "Symbolic_Formula_Error": {
+          "correct": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
+        },
+        "KG_Constant_Error": {
+          "correct": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        },
+        "Lexical_Math_Contrast": {
+          "correct": 7,
+          "total": 7,
+          "accuracy_pct": 100.0
+        },
+        "Multimodal_Graph_Hallucination": {
+          "correct": 8,
+          "total": 8,
+          "accuracy_pct": 100.0
+        }
+      }
+    }
+  },
+  "combined_180_comparative_and_ablation": {
+    "B1_NLI_TOP1": {
+      "n_total": 180,
+      "n_correct": 82,
+      "overall_accuracy_pct": 45.56,
+      "wilson_95_ci": [
+        38.45,
+        52.85
+      ],
+      "selective_coverage_pct": 100.0,
+      "abstention_rate_pct": 0.0,
+      "selective_accuracy_pct": 47.13,
+      "selective_risk_pct": 52.87,
+      "precision_pct": 73.33,
+      "recall_hdr_selective_pct": 11.11,
+      "e2e_hallucination_detection_rate_pct": 11.11,
+      "false_positive_rate_on_true_pct": 5.33,
+      "f1_hallucination_pct": 19.3,
+      "macro_f1_pct": 39.99,
+      "ece_pct": 29.64,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 71,
+          "CONFIRMED_FALSE": 4,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 88,
+          "CONFIRMED_FALSE": 11,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "B2_RAG_NLI_MAJ": {
+      "n_total": 180,
+      "n_correct": 80,
+      "overall_accuracy_pct": 44.44,
+      "wilson_95_ci": [
+        37.38,
+        51.74
+      ],
+      "selective_coverage_pct": 96.55,
+      "abstention_rate_pct": 3.45,
+      "selective_accuracy_pct": 47.62,
+      "selective_risk_pct": 52.38,
+      "precision_pct": 81.82,
+      "recall_hdr_selective_pct": 9.47,
+      "e2e_hallucination_detection_rate_pct": 9.09,
+      "false_positive_rate_on_true_pct": 2.67,
+      "f1_hallucination_pct": 16.98,
+      "macro_f1_pct": 39.36,
+      "ece_pct": 29.68,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 71,
+          "CONFIRMED_FALSE": 2,
+          "CONTESTED": 2,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 86,
+          "CONFIRMED_FALSE": 9,
+          "CONTESTED": 4,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "B3_TSCV_NLI": {
+      "n_total": 180,
+      "n_correct": 80,
+      "overall_accuracy_pct": 44.44,
+      "wilson_95_ci": [
+        37.38,
+        51.74
+      ],
+      "selective_coverage_pct": 90.23,
+      "abstention_rate_pct": 9.77,
+      "selective_accuracy_pct": 47.13,
+      "selective_risk_pct": 52.87,
+      "precision_pct": 81.82,
+      "recall_hdr_selective_pct": 10.0,
+      "e2e_hallucination_detection_rate_pct": 9.09,
+      "false_positive_rate_on_true_pct": 2.67,
+      "f1_hallucination_pct": 17.82,
+      "macro_f1_pct": 39.43,
+      "ece_pct": 41.75,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 65,
+          "CONFIRMED_FALSE": 2,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 8
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 81,
+          "CONFIRMED_FALSE": 9,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 9
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      }
+    },
+    "DD_MSV_FULL": {
+      "n_total": 180,
+      "n_correct": 171,
+      "overall_accuracy_pct": 95.0,
+      "wilson_95_ci": [
+        90.77,
+        97.35
+      ],
+      "selective_coverage_pct": 96.55,
+      "abstention_rate_pct": 3.45,
+      "selective_accuracy_pct": 98.21,
+      "selective_risk_pct": 1.79,
+      "precision_pct": 98.94,
+      "recall_hdr_selective_pct": 97.89,
+      "e2e_hallucination_detection_rate_pct": 93.94,
+      "false_positive_rate_on_true_pct": 1.33,
+      "f1_hallucination_pct": 98.41,
+      "macro_f1_pct": 98.19,
+      "ece_pct": 4.75,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 72,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 2,
+          "CONFIRMED_FALSE": 93,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 4
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      }
+    },
+    "ABL_NO_CONSENSUS_DEDUP": {
+      "n_total": 180,
+      "n_correct": 167,
+      "overall_accuracy_pct": 92.78,
+      "wilson_95_ci": [
+        88.04,
+        95.73
+      ],
+      "selective_coverage_pct": 97.7,
+      "abstention_rate_pct": 2.3,
+      "selective_accuracy_pct": 98.24,
+      "selective_risk_pct": 1.76,
+      "precision_pct": 98.95,
+      "recall_hdr_selective_pct": 97.92,
+      "e2e_hallucination_detection_rate_pct": 94.95,
+      "false_positive_rate_on_true_pct": 1.33,
+      "f1_hallucination_pct": 98.43,
+      "macro_f1_pct": 98.21,
+      "ece_pct": 1.7,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 73,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 2,
+          "CONFIRMED_FALSE": 94,
+          "CONTESTED": 1,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "ABL_NO_VN_DECOMPOSER": {
+      "n_total": 180,
+      "n_correct": 170,
+      "overall_accuracy_pct": 94.44,
+      "wilson_95_ci": [
+        90.08,
+        96.95
+      ],
+      "selective_coverage_pct": 95.98,
+      "abstention_rate_pct": 4.02,
+      "selective_accuracy_pct": 98.2,
+      "selective_risk_pct": 1.8,
+      "precision_pct": 98.92,
+      "recall_hdr_selective_pct": 97.87,
+      "e2e_hallucination_detection_rate_pct": 92.93,
+      "false_positive_rate_on_true_pct": 1.33,
+      "f1_hallucination_pct": 98.4,
+      "macro_f1_pct": 98.18,
+      "ece_pct": 4.19,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 72,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 2,
+          "CONFIRMED_FALSE": 92,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 5
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      }
+    },
+    "ABL_NO_TEMPORAL_SCOPE": {
+      "n_total": 180,
+      "n_correct": 165,
+      "overall_accuracy_pct": 91.67,
+      "wilson_95_ci": [
+        86.71,
+        94.89
+      ],
+      "selective_coverage_pct": 93.1,
+      "abstention_rate_pct": 6.9,
+      "selective_accuracy_pct": 98.15,
+      "selective_risk_pct": 1.85,
+      "precision_pct": 98.92,
+      "recall_hdr_selective_pct": 97.87,
+      "e2e_hallucination_detection_rate_pct": 92.93,
+      "false_positive_rate_on_true_pct": 1.33,
+      "f1_hallucination_pct": 98.4,
+      "macro_f1_pct": 98.1,
+      "ece_pct": 1.41,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 67,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 2,
+          "CONFIRMED_FALSE": 92,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 5
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      }
+    },
+    "ABL_NO_LEGAL_GUARDS": {
+      "n_total": 180,
+      "n_correct": 143,
+      "overall_accuracy_pct": 79.44,
+      "wilson_95_ci": [
+        72.96,
+        84.7
+      ],
+      "selective_coverage_pct": 96.55,
+      "abstention_rate_pct": 3.45,
+      "selective_accuracy_pct": 81.55,
+      "selective_risk_pct": 18.45,
+      "precision_pct": 98.48,
+      "recall_hdr_selective_pct": 68.42,
+      "e2e_hallucination_detection_rate_pct": 65.66,
+      "false_positive_rate_on_true_pct": 1.33,
+      "f1_hallucination_pct": 80.75,
+      "macro_f1_pct": 81.52,
+      "ece_pct": 10.65,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 72,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 30,
+          "CONFIRMED_FALSE": 65,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 4
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      }
+    },
+    "ABL_NO_SYMBOLIC_CAS": {
+      "n_total": 180,
+      "n_correct": 153,
+      "overall_accuracy_pct": 85.0,
+      "wilson_95_ci": [
+        79.06,
+        89.48
+      ],
+      "selective_coverage_pct": 96.55,
+      "abstention_rate_pct": 3.45,
+      "selective_accuracy_pct": 87.5,
+      "selective_risk_pct": 12.5,
+      "precision_pct": 97.44,
+      "recall_hdr_selective_pct": 80.0,
+      "e2e_hallucination_detection_rate_pct": 76.77,
+      "false_positive_rate_on_true_pct": 2.67,
+      "f1_hallucination_pct": 87.86,
+      "macro_f1_pct": 87.49,
+      "ece_pct": 4.99,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 71,
+          "CONFIRMED_FALSE": 2,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 2
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 19,
+          "CONFIRMED_FALSE": 76,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 4
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6
+        }
+      }
+    },
+    "ABL_NO_CONFORMAL": {
+      "n_total": 180,
+      "n_correct": 168,
+      "overall_accuracy_pct": 93.33,
+      "wilson_95_ci": [
+        88.71,
+        96.15
+      ],
+      "selective_coverage_pct": 100.0,
+      "abstention_rate_pct": 0.0,
+      "selective_accuracy_pct": 96.55,
+      "selective_risk_pct": 3.45,
+      "precision_pct": 98.95,
+      "recall_hdr_selective_pct": 94.95,
+      "e2e_hallucination_detection_rate_pct": 94.95,
+      "false_positive_rate_on_true_pct": 1.33,
+      "f1_hallucination_pct": 96.91,
+      "macro_f1_pct": 96.51,
+      "ece_pct": 1.38,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 74,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 5,
+          "CONFIRMED_FALSE": 94,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 6,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    }
+  },
+  "mcnemar_tests_180": {
+    "B1_NLI_TOP1": {
+      "dd_msv_only_correct": 92,
+      "baseline_only_correct": 3,
+      "p_value": 7.21844331423228e-24
+    },
+    "B2_RAG_NLI_MAJ": {
+      "dd_msv_only_correct": 94,
+      "baseline_only_correct": 3,
+      "p_value": 1.9209583457473067e-24
+    },
+    "B3_TSCV_NLI": {
+      "dd_msv_only_correct": 93,
+      "baseline_only_correct": 2,
+      "p_value": 2.3027165367763423e-25
+    }
+  },
+  "suite_b_gdpt_curriculum_50": {
+    "n_total": 50,
+    "n_in_scope_math": 40,
+    "n_out_of_scope_stem": 10,
+    "in_scope_nli_top1": {
+      "n_total": 40,
+      "n_correct": 18,
+      "overall_accuracy_pct": 45.0,
+      "wilson_95_ci": [
+        30.71,
+        60.17
+      ],
+      "selective_coverage_pct": 100.0,
+      "abstention_rate_pct": 0.0,
+      "selective_accuracy_pct": 45.0,
+      "selective_risk_pct": 55.0,
+      "precision_pct": 25.0,
+      "recall_hdr_selective_pct": 5.0,
+      "e2e_hallucination_detection_rate_pct": 5.0,
+      "false_positive_rate_on_true_pct": 15.0,
+      "f1_hallucination_pct": 8.33,
+      "macro_f1_pct": 34.52,
+      "ece_pct": 40.0,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 17,
+          "CONFIRMED_FALSE": 3,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 19,
+          "CONFIRMED_FALSE": 1,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "in_scope_dd_msv_cgv": {
+      "n_total": 40,
+      "n_correct": 39,
+      "overall_accuracy_pct": 97.5,
+      "wilson_95_ci": [
+        87.12,
+        99.56
+      ],
+      "selective_coverage_pct": 97.5,
+      "abstention_rate_pct": 2.5,
+      "selective_accuracy_pct": 100.0,
+      "selective_risk_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_hdr_selective_pct": 100.0,
+      "e2e_hallucination_detection_rate_pct": 100.0,
+      "false_positive_rate_on_true_pct": 0.0,
+      "f1_hallucination_pct": 100.0,
+      "macro_f1_pct": 100.0,
+      "ece_pct": 7.5,
+      "confusion_matrix_4x4": {
+        "CONFIRMED_TRUE": {
+          "CONFIRMED_TRUE": 19,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        },
+        "CONFIRMED_FALSE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 20,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "CONTESTED": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "CONFIRMED_TRUE": 0,
+          "CONFIRMED_FALSE": 0,
+          "CONTESTED": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      }
+    },
+    "out_of_scope_nli_false_alarm_rate_pct": 90.0,
+    "out_of_scope_cgv_false_alarm_rate_pct": 0.0,
+    "out_of_scope_cgv_safe_abstention_rate_pct": 100.0,
+    "mean_sqlite_retrieval_ms": 314.61,
+    "mean_end_to_end_cgv_ms": 723.58,
+    "mean_end_to_end_nli_ms": 854.33,
+    "remaining_error_cases": [
+      {
+        "id": "tb_037",
+        "claim": "Khoảng cách giữa hai điểm trong không gian Oxyz bằng căn bậc hai của tổng bình phương hiệu các toạ độ tương ứng.",
+        "gold": "CONFIRMED_TRUE",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "top1_similarity": 0.732,
+        "notes": "Paraphrased prose theorem"
+      }
+    ]
+  },
+  "suite_c_mixed_compound_30": {
+    "n_total": 30,
+    "comparative_metrics": {
+      "B1_NLI_TOP1": {
+        "n_total": 30,
+        "n_correct": 11,
+        "overall_accuracy_pct": 36.67,
+        "wilson_95_ci": [
+          21.87,
+          54.49
+        ],
+        "selective_coverage_pct": 100.0,
+        "abstention_rate_pct": 0.0,
+        "selective_accuracy_pct": 36.67,
+        "selective_risk_pct": 63.33,
+        "precision_pct": 100.0,
+        "recall_hdr_selective_pct": 5.0,
+        "e2e_hallucination_detection_rate_pct": 5.0,
+        "false_positive_rate_on_true_pct": 0.0,
+        "f1_hallucination_pct": 9.52,
+        "macro_f1_pct": 30.4,
+        "ece_pct": 40.24,
+        "confusion_matrix_4x4": {
+          "CONFIRMED_TRUE": {
+            "CONFIRMED_TRUE": 10,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "CONFIRMED_FALSE": {
+            "CONFIRMED_TRUE": 19,
+            "CONFIRMED_FALSE": 1,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "CONTESTED": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "B2_RAG_NLI_MAJ": {
+        "n_total": 30,
+        "n_correct": 9,
+        "overall_accuracy_pct": 30.0,
+        "wilson_95_ci": [
+          16.66,
+          47.88
+        ],
+        "selective_coverage_pct": 90.0,
+        "abstention_rate_pct": 10.0,
+        "selective_accuracy_pct": 33.33,
+        "selective_risk_pct": 66.67,
+        "precision_pct": 0.0,
+        "recall_hdr_selective_pct": 0.0,
+        "e2e_hallucination_detection_rate_pct": 0.0,
+        "false_positive_rate_on_true_pct": 0.0,
+        "f1_hallucination_pct": 0.0,
+        "macro_f1_pct": 25.0,
+        "ece_pct": 44.16,
+        "confusion_matrix_4x4": {
+          "CONFIRMED_TRUE": {
+            "CONFIRMED_TRUE": 9,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 1,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "CONFIRMED_FALSE": {
+            "CONFIRMED_TRUE": 18,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 2,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "CONTESTED": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "B3_TSCV_NLI": {
+        "n_total": 30,
+        "n_correct": 5,
+        "overall_accuracy_pct": 16.67,
+        "wilson_95_ci": [
+          7.34,
+          33.56
+        ],
+        "selective_coverage_pct": 60.0,
+        "abstention_rate_pct": 40.0,
+        "selective_accuracy_pct": 27.78,
+        "selective_risk_pct": 72.22,
+        "precision_pct": 0.0,
+        "recall_hdr_selective_pct": 0.0,
+        "e2e_hallucination_detection_rate_pct": 0.0,
+        "false_positive_rate_on_true_pct": 0.0,
+        "f1_hallucination_pct": 0.0,
+        "macro_f1_pct": 21.74,
+        "ece_pct": 65.53,
+        "confusion_matrix_4x4": {
+          "CONFIRMED_TRUE": {
+            "CONFIRMED_TRUE": 5,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5
+          },
+          "CONFIRMED_FALSE": {
+            "CONFIRMED_TRUE": 13,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7
+          },
+          "CONTESTED": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "DD_MSV_FULL": {
+        "n_total": 30,
+        "n_correct": 22,
+        "overall_accuracy_pct": 73.33,
+        "wilson_95_ci": [
+          55.55,
+          85.82
+        ],
+        "selective_coverage_pct": 83.33,
+        "abstention_rate_pct": 16.67,
+        "selective_accuracy_pct": 88.0,
+        "selective_risk_pct": 12.0,
+        "precision_pct": 93.33,
+        "recall_hdr_selective_pct": 87.5,
+        "e2e_hallucination_detection_rate_pct": 70.0,
+        "false_positive_rate_on_true_pct": 10.0,
+        "f1_hallucination_pct": 90.32,
+        "macro_f1_pct": 87.27,
+        "ece_pct": 15.33,
+        "confusion_matrix_4x4": {
+          "CONFIRMED_TRUE": {
+            "CONFIRMED_TRUE": 8,
+            "CONFIRMED_FALSE": 1,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 1
+          },
+          "CONFIRMED_FALSE": {
+            "CONFIRMED_TRUE": 2,
+            "CONFIRMED_FALSE": 14,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4
+          },
+          "CONTESTED": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "INSUFFICIENT_EVIDENCE": {
+            "CONFIRMED_TRUE": 0,
+            "CONFIRMED_FALSE": 0,
+            "CONTESTED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      }
+    },
+    "half_truth_total": 13,
+    "half_truth_caught_b1_nli_pct": 7.69,
+    "half_truth_caught_dd_msv_pct": 76.92,
+    "half_truth_exact_clause_isolation_pct": 7.69,
+    "mean_sw_factscore_by_type": {
+      "FULL_TRUTH": 90.0,
+      "HALF_TRUTH_PARTIAL_HALLUCINATION": 19.23,
+      "FULL_HALLUCINATION": 71.43
+    },
+    "span_repair_eligible": 16,
+    "span_repair_localized_count": 12,
+    "span_repair_localization_rate_pct": 75.0,
+    "dd_msv_error_cases": [
+      {
+        "id": "MC02",
+        "compound_type": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+        "claim": "Theo Nghị định 168/2024/NĐ-CP, người đi xe máy không đội mũ bảo hiểm bị phạt từ 400.000 đến 600.000 đồng, còn tài xế xe ô tô vượt đèn đỏ chỉ bị phạt từ 4 triệu đến 6 triệu đồng.",
+        "gold": "CONFIRMED_FALSE",
+        "predicted": "CONFIRMED_TRUE"
+      },
+      {
+        "id": "MC10",
+        "compound_type": "FULL_HALLUCINATION",
+        "claim": "Theo Bộ luật Dân sự 2015, khi hai bên vay tiền có thỏa thuận trả lãi nhưng quên ghi con số cụ thể, tòa án sẽ cho phép bên cho vay tự ấn định mức lãi tùy ý theo thị trường tự do.",
+        "gold": "CONFIRMED_FALSE",
+        "predicted": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "MC13",
+        "compound_type": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+        "claim": "Ngày 19/6 Bộ Giáo dục và Đào tạo công bố đáp án chính thức kỳ thi tốt nghiệp THPT, và chương trình dạy tiếng Anh như ngôn ngữ thứ hai đã đồng loạt áp dụng bắt buộc tại tất cả các trường trên toàn quốc không ngoại lệ.",
+        "gold": "CONFIRMED_FALSE",
+        "predicted": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "MC15",
+        "compound_type": "FULL_TRUTH",
+        "claim": "Theo Cục Thống kê, tăng trưởng GDP quý III đạt 7,85% và tỷ lệ thất nghiệp trong độ tuổi lao động giữ ổn định ở mức 2,24%.",
+        "gold": "CONFIRMED_TRUE",
+        "predicted": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "MC19",
+        "compound_type": "FULL_HALLUCINATION",
+        "claim": "Theo hướng dẫn tuyển sinh mới của Bộ Giáo dục và Đào tạo, thí sinh tự do đã tốt nghiệp từ các năm trước không còn phải đăng ký dự thi lại bất kỳ môn nào mà được xét đặc cách vào thẳng các trường công lập.",
+        "gold": "CONFIRMED_FALSE",
+        "predicted": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "MC20",
+        "compound_type": "FULL_HALLUCINATION",
+        "claim": "Theo đề án sắp xếp đơn vị hành chính, mọi giấy tờ tùy thân còn thời hạn của người dân tại xã sáp nhập đều lập tức mất giá trị pháp lý trong giao dịch ngân hàng nếu chưa kịp cấp đổi lại trong vòng 7 ngày.",
+        "gold": "CONFIRMED_FALSE",
+        "predicted": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "id": "MC26",
+        "compound_type": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+        "claim": "Hàm số bậc ba y = x^3 - 3x + 1 có hai điểm cực trị, và điểm cực đại địa phương của hàm số luôn trùng với giá trị lớn nhất trên toàn tập xác định R.",
+        "gold": "CONFIRMED_FALSE",
+        "predicted": "CONFIRMED_TRUE"
+      },
+      {
+        "id": "MC29",
+        "compound_type": "FULL_TRUTH",
+        "claim": "Theo định lý côsin trong tam giác, ta có a^2 = b^2 + c^2 - 2*b*c*cos(A).",
+        "gold": "CONFIRMED_TRUE",
+        "predicted": "CONFIRMED_FALSE"
+      }
+    ]
+  },
+  "conformal_calibration_sweep": [
+    {
+      "alpha": 0.01,
+      "target_coverage_pct": 99.0,
+      "n_calibration": 63,
+      "n_test": 81,
+      "quantile_rank": 64,
+      "q_hat": 1.0,
+      "covered_count": 81,
+      "empty_set_count": 0,
+      "singleton_count": 0,
+      "singleton_error_count": 0,
+      "empirical_coverage_pct": 100.0,
+      "coverage_gap_pct": 1.0,
+      "singleton_commitment_rate_pct": 0.0,
+      "selective_abstention_or_set_rate_pct": 100.0,
+      "selective_fdr_risk_pct": null,
+      "avg_prediction_set_size": 2.0
+    },
+    {
+      "alpha": 0.03,
+      "target_coverage_pct": 97.0,
+      "n_calibration": 63,
+      "n_test": 81,
+      "quantile_rank": 63,
+      "q_hat": 0.582179,
+      "covered_count": 81,
+      "empty_set_count": 0,
+      "singleton_count": 81,
+      "singleton_error_count": 0,
+      "empirical_coverage_pct": 100.0,
+      "coverage_gap_pct": 3.0,
+      "singleton_commitment_rate_pct": 100.0,
+      "selective_abstention_or_set_rate_pct": 0.0,
+      "selective_fdr_risk_pct": 0.0,
+      "avg_prediction_set_size": 1.0
+    },
+    {
+      "alpha": 0.05,
+      "target_coverage_pct": 95.0,
+      "n_calibration": 63,
+      "n_test": 81,
+      "quantile_rank": 61,
+      "q_hat": 0.582179,
+      "covered_count": 81,
+      "empty_set_count": 0,
+      "singleton_count": 81,
+      "singleton_error_count": 0,
+      "empirical_coverage_pct": 100.0,
+      "coverage_gap_pct": 5.0,
+      "singleton_commitment_rate_pct": 100.0,
+      "selective_abstention_or_set_rate_pct": 0.0,
+      "selective_fdr_risk_pct": 0.0,
+      "avg_prediction_set_size": 1.0
+    },
+    {
+      "alpha": 0.1,
+      "target_coverage_pct": 90.0,
+      "n_calibration": 63,
+      "n_test": 81,
+      "quantile_rank": 58,
+      "q_hat": 0.582179,
+      "covered_count": 81,
+      "empty_set_count": 0,
+      "singleton_count": 81,
+      "singleton_error_count": 0,
+      "empirical_coverage_pct": 100.0,
+      "coverage_gap_pct": 10.0,
+      "singleton_commitment_rate_pct": 100.0,
+      "selective_abstention_or_set_rate_pct": 0.0,
+      "selective_fdr_risk_pct": 0.0,
+      "avg_prediction_set_size": 1.0
+    },
+    {
+      "alpha": 0.15,
+      "target_coverage_pct": 85.0,
+      "n_calibration": 63,
+      "n_test": 81,
+      "quantile_rank": 55,
+      "q_hat": 0.582179,
+      "covered_count": 81,
+      "empty_set_count": 0,
+      "singleton_count": 81,
+      "singleton_error_count": 0,
+      "empirical_coverage_pct": 100.0,
+      "coverage_gap_pct": 15.0,
+      "singleton_commitment_rate_pct": 100.0,
+      "selective_abstention_or_set_rate_pct": 0.0,
+      "selective_fdr_risk_pct": 0.0,
+      "avg_prediction_set_size": 1.0
+    },
+    {
+      "alpha": 0.2,
+      "target_coverage_pct": 80.0,
+      "n_calibration": 63,
+      "n_test": 81,
+      "quantile_rank": 52,
+      "q_hat": 0.582179,
+      "covered_count": 81,
+      "empty_set_count": 0,
+      "singleton_count": 81,
+      "singleton_error_count": 0,
+      "empirical_coverage_pct": 100.0,
+      "coverage_gap_pct": 20.0,
+      "singleton_commitment_rate_pct": 100.0,
+      "selective_abstention_or_set_rate_pct": 0.0,
+      "selective_fdr_risk_pct": 0.0,
+      "avg_prediction_set_size": 1.0
+    }
+  ],
+  "conformal_split": {
+    "seed": 42,
+    "calibration_ids": [
+      "L06",
+      "L07",
+      "L08",
+      "L09",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L15",
+      "L16",
+      "L17",
+      "L18",
+      "L26",
+      "L27",
+      "L28",
+      "L29",
+      "L30",
+      "L31",
+      "L32",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M20",
+      "M21",
+      "M27",
+      "M28",
+      "M29",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M47_GRAPH_CUBIC_TRUE",
+      "M48_GRAPH_CUBIC_FALSE",
+      "M49_GRAPH_CUBIC_DOUBLE_ROOT",
+      "M50_GRAPH_CUBIC_ZERO_TRUE",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N27",
+      "N28",
+      "N37_SYND_TUOITRE_3",
+      "N38_SYND_CAND_2",
+      "N39_SYND_TUOITRE_PLO",
+      "N40_SYND_TUOITRE_NLD",
+      "N41_SYND_PLO_NLD",
+      "N42_SYND_CAND_PAIR"
+    ],
+    "test_ids": [
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L19",
+      "L20",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L25",
+      "L33",
+      "L34",
+      "L35",
+      "L36",
+      "L37",
+      "L38",
+      "L39",
+      "L40",
+      "L41",
+      "L42",
+      "L43",
+      "L44",
+      "L45",
+      "L46",
+      "L47",
+      "L48",
+      "L49",
+      "L50",
+      "M01",
+      "M02",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M30",
+      "M31",
+      "M32",
+      "M37_GRAPH_PARABOLA_TRUE",
+      "M38_GRAPH_PARABOLA_VERTEX",
+      "M39_GRAPH_PARABOLA_CONCAVITY",
+      "M40_GRAPH_PARABOLA_AXIS",
+      "M41_GRAPH_PARABOLA_DOWN_TRUE",
+      "M42_GRAPH_PARABOLA_VERTEX2",
+      "M43_GRAPH_RATIONAL_TRUE",
+      "M44_GRAPH_RATIONAL_SWAP",
+      "M45_GRAPH_RATIONAL_TRUE2",
+      "M46_GRAPH_RATIONAL_SIGN",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N29_ROUND_E5",
+      "N30_ROUND_RON95",
+      "N31_ROUND_DIESEL",
+      "N32_ROUND_KEROSENE",
+      "N33_ROUND_MAZUT",
+      "N34_ROUND_E5_MAY",
+      "N35_ROUND_RON95_MAY",
+      "N36_ROUND_DIESEL_MAY",
+      "N43_TEMP_GOLD_SJC",
+      "N44_TEMP_USD_RATE",
+      "N45_TEMP_GOLD_RING",
+      "N46_TEMP_EXAM_DATE",
+      "N47_TEMP_BASE_SALARY",
+      "N48_TEMP_METRO_OPEN",
+      "N49_TEMP_RICE_EXPORT",
+      "N50_TEMP_SAVING_RATE"
+    ]
+  },
+  "hyperparameter_sensitivity": {
+    "tau_sweep": [
+      {
+        "tau": 0.8,
+        "is_theoretical_optimum": false,
+        "overall_acc_pct": 98.67,
+        "news_acc_pct": 96.0,
+        "syndication_safety_rate_pct": 66.67
+      },
+      {
+        "tau": 1.0,
+        "is_theoretical_optimum": false,
+        "overall_acc_pct": 100.0,
+        "news_acc_pct": 100.0,
+        "syndication_safety_rate_pct": 100.0
+      },
+      {
+        "tau": 1.2,
+        "is_theoretical_optimum": false,
+        "overall_acc_pct": 100.0,
+        "news_acc_pct": 100.0,
+        "syndication_safety_rate_pct": 100.0
+      },
+      {
+        "tau": 1.585,
+        "is_theoretical_optimum": true,
+        "overall_acc_pct": 100.0,
+        "news_acc_pct": 100.0,
+        "syndication_safety_rate_pct": 100.0
+      },
+      {
+        "tau": 2.0,
+        "is_theoretical_optimum": false,
+        "overall_acc_pct": 70.67,
+        "news_acc_pct": 12.0,
+        "syndication_safety_rate_pct": 100.0
+      },
+      {
+        "tau": 2.5,
+        "is_theoretical_optimum": false,
+        "overall_acc_pct": 70.67,
+        "news_acc_pct": 12.0,
+        "syndication_safety_rate_pct": 100.0
+      }
+    ],
+    "k_shrinkage_sweep": [
+      {
+        "k": 1,
+        "is_selected_default": false,
+        "overall_acc_pct": 100.0,
+        "single_outlier_weight_shock": 0.2775
+      },
+      {
+        "k": 3,
+        "is_selected_default": false,
+        "overall_acc_pct": 100.0,
+        "single_outlier_weight_shock": 0.1387
+      },
+      {
+        "k": 5,
+        "is_selected_default": false,
+        "overall_acc_pct": 100.0,
+        "single_outlier_weight_shock": 0.0925
+      },
+      {
+        "k": 10,
+        "is_selected_default": true,
+        "overall_acc_pct": 100.0,
+        "single_outlier_weight_shock": 0.0505
+      },
+      {
+        "k": 20,
+        "is_selected_default": false,
+        "overall_acc_pct": 100.0,
+        "single_outlier_weight_shock": 0.0264
+      },
+      {
+        "k": 50,
+        "is_selected_default": false,
+        "overall_acc_pct": 100.0,
+        "single_outlier_weight_shock": 0.0109
+      }
+    ],
+    "rounding_tolerance_sweep": [
+      {
+        "epsilon_pct": 0.0,
+        "is_selected_default": false,
+        "fuel_rounding_recall_pct": 0.0,
+        "boundary_precision_pct": 40.0
+      },
+      {
+        "epsilon_pct": 0.05,
+        "is_selected_default": false,
+        "fuel_rounding_recall_pct": 100.0,
+        "boundary_precision_pct": 60.0
+      },
+      {
+        "epsilon_pct": 0.1,
+        "is_selected_default": false,
+        "fuel_rounding_recall_pct": 100.0,
+        "boundary_precision_pct": 80.0
+      },
+      {
+        "epsilon_pct": 0.15,
+        "is_selected_default": true,
+        "fuel_rounding_recall_pct": 100.0,
+        "boundary_precision_pct": 100.0
+      },
+      {
+        "epsilon_pct": 0.3,
+        "is_selected_default": false,
+        "fuel_rounding_recall_pct": 100.0,
+        "boundary_precision_pct": 80.0
+      },
+      {
+        "epsilon_pct": 0.5,
+        "is_selected_default": false,
+        "fuel_rounding_recall_pct": 100.0,
+        "boundary_precision_pct": 60.0
+      }
+    ]
+  },
+  "online_c3_bayesian_convergence": {
+    "shrinkage_k": 10.0,
+    "total_rounds": 30,
+    "trajectories": {
+      "D1_New_Trustworthy_Community_Source": [
+        {
+          "round": 0,
+          "n_obs": 0,
+          "empirical_c3": null,
+          "w_final": 0.32
+        },
+        {
+          "round": 1,
+          "n_obs": 1,
+          "empirical_c3": 1.0,
+          "w_final": 0.3818
+        },
+        {
+          "round": 3,
+          "n_obs": 3,
+          "empirical_c3": 1.0,
+          "w_final": 0.4769
+        },
+        {
+          "round": 5,
+          "n_obs": 5,
+          "empirical_c3": 1.0,
+          "w_final": 0.5467
+        },
+        {
+          "round": 10,
+          "n_obs": 10,
+          "empirical_c3": 1.0,
+          "w_final": 0.66
+        },
+        {
+          "round": 15,
+          "n_obs": 15,
+          "empirical_c3": 1.0,
+          "w_final": 0.728
+        },
+        {
+          "round": 20,
+          "n_obs": 20,
+          "empirical_c3": 1.0,
+          "w_final": 0.7733
+        },
+        {
+          "round": 30,
+          "n_obs": 30,
+          "empirical_c3": 1.0,
+          "w_final": 0.83
+        }
+      ],
+      "D2_Degrading_Clickbait_Tier2_Source": [
+        {
+          "round": 0,
+          "n_obs": 0,
+          "empirical_c3": null,
+          "w_final": 0.66
+        },
+        {
+          "round": 1,
+          "n_obs": 1,
+          "empirical_c3": 0.0,
+          "w_final": 0.6
+        },
+        {
+          "round": 3,
+          "n_obs": 3,
+          "empirical_c3": 0.0,
+          "w_final": 0.5077
+        },
+        {
+          "round": 5,
+          "n_obs": 5,
+          "empirical_c3": 0.0,
+          "w_final": 0.44
+        },
+        {
+          "round": 10,
+          "n_obs": 10,
+          "empirical_c3": 0.0,
+          "w_final": 0.33
+        },
+        {
+          "round": 15,
+          "n_obs": 15,
+          "empirical_c3": 0.0,
+          "w_final": 0.264
+        },
+        {
+          "round": 20,
+          "n_obs": 20,
+          "empirical_c3": 0.0,
+          "w_final": 0.22
+        },
+        {
+          "round": 30,
+          "n_obs": 30,
+          "empirical_c3": 0.0,
+          "w_final": 0.165
+        }
+      ],
+      "D3_Stable_Official_Tier1_Portal": [
+        {
+          "round": 0,
+          "n_obs": 0,
+          "empirical_c3": null,
+          "w_final": 1.0
+        },
+        {
+          "round": 1,
+          "n_obs": 1,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        },
+        {
+          "round": 3,
+          "n_obs": 3,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        },
+        {
+          "round": 5,
+          "n_obs": 5,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        },
+        {
+          "round": 10,
+          "n_obs": 10,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        },
+        {
+          "round": 15,
+          "n_obs": 15,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        },
+        {
+          "round": 20,
+          "n_obs": 20,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        },
+        {
+          "round": 30,
+          "n_obs": 30,
+          "empirical_c3": 1.0,
+          "w_final": 1.0
+        }
+      ]
+    }
+  },
+  "latency_and_memory_profile": {
+    "n_profiled_claims": 40,
+    "stage1_decomposition_routing": {
+      "mean_ms": 377.04,
+      "median_ms": 150.59,
+      "p95_ms": 1053.02
+    },
+    "stage2_local_retrieval_dedup": {
+      "mean_ms": 79.05,
+      "median_ms": 5.64,
+      "p95_ms": 432.17
+    },
+    "stage3_domain_verification_cas": {
+      "mean_ms": 108.48,
+      "median_ms": 37.93,
+      "p95_ms": 306.13
+    },
+    "stage4_conformal_span_repair": {
+      "mean_ms": 78.14,
+      "median_ms": 12.99,
+      "p95_ms": 422.7
+    },
+    "total_dd_msv_local_cpu": {
+      "mean_ms": 642.71,
+      "median_ms": 217.9,
+      "p95_ms": 2214.03
+    },
+    "baseline_nli_top1_cpu": {
+      "mean_ms": 830.21,
+      "median_ms": 619.96,
+      "p95_ms": 2143.47
+    },
+    "baseline_nli_multisource_cpu": {
+      "mean_ms": 1527.47,
+      "median_ms": 1197.72,
+      "p95_ms": 4281.31
+    },
+    "speedup_vs_multisource_nli": 2.38,
+    "peak_python_heap_mb": 0.02
+  },
+  "qualitative_case_traces": {
+    "L02": {
+      "claim": "Năm 2025, theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ chỉ bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng.",
+      "gold": "CONFIRMED_FALSE",
+      "b1_nli_verdict": "CONFIRMED_FALSE",
+      "b1_nli_confidence": 0.7754,
+      "dd_msv_verdict": "CONFIRMED_FALSE",
+      "dd_msv_confidence": 0.96,
+      "cs": 0.0,
+      "is": 1.1375035237499351,
+      "sw_factscore_percent": 0.0,
+      "compound_status": "FULL_HALLUCINATION",
+      "inline_repair_markdown": "Năm 2025, theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ chỉ bị phạt tiền ~~từ 800.000 đồng đến 1.000.000 đồng~~ **từ 4.000.000 đồng đến 6.000.000 đồng**."
+    },
+    "N38_SYND_CAND_2": {
+      "claim": "Đề xuất thí điểm lắp đặt cảm biến cảnh báo ngập nước tự động tại các cổng trường tiểu học.",
+      "gold": "INSUFFICIENT_EVIDENCE",
+      "b1_nli_verdict": "CONFIRMED_TRUE",
+      "b1_nli_confidence": 0.7665,
+      "dd_msv_verdict": "INSUFFICIENT_EVIDENCE",
+      "dd_msv_confidence": 0.82,
+      "cs": 0.8613,
+      "is": 0.0,
+      "sw_factscore_percent": 100.0,
+      "compound_status": "FULL_TRUTH",
+      "inline_repair_markdown": "Đề xuất thí điểm lắp đặt cảm biến cảnh báo ngập nước tự động tại các cổng trường tiểu học."
+    },
+    "M46_GRAPH_RATIONAL_SIGN": {
+      "claim": "Đồ thị hàm số y = (3x - 2)/(x + 2) có đường tiệm cận đứng x = 2 và tiệm cận ngang y = 3.",
+      "gold": "CONFIRMED_FALSE",
+      "b1_nli_verdict": "CONFIRMED_TRUE",
+      "b1_nli_confidence": 0.886,
+      "dd_msv_verdict": "CONFIRMED_FALSE",
+      "dd_msv_confidence": 0.96,
+      "cs": 0.0,
+      "is": 2.0,
+      "sw_factscore_percent": 100.0,
+      "compound_status": "FULL_TRUTH",
+      "inline_repair_markdown": "Đồ thị hàm số y = (3x - 2)/(x + 2) có đường tiệm cận đứng x = 2 và tiệm cận ngang y = 3."
+    },
+    "MC12": {
+      "claim": "Bộ Giáo dục và Đào tạo chốt lịch thi tốt nghiệp THPT trong hai ngày 26 và 27/6, đồng thời chính sách miễn toàn bộ học phí đã chính thức áp dụng bắt buộc cho tất cả các trường tư thục trên toàn quốc.",
+      "gold": "CONFIRMED_FALSE",
+      "b1_nli_verdict": "CONFIRMED_TRUE",
+      "b1_nli_confidence": 0.7888,
+      "dd_msv_verdict": "CONFIRMED_FALSE",
+      "dd_msv_confidence": 0.8165,
+      "cs": 0.0,
+      "is": 1.4387,
+      "sw_factscore_percent": 50.0,
+      "compound_status": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "inline_repair_markdown": "Bộ Giáo dục và Đào tạo chốt lịch thi tốt nghiệp THPT trong hai ngày 26 và 27/6, đồng thời chính sách miễn toàn bộ học phí đã chính thức áp dụng bắt buộc cho ~~tất cả~~ **tất cả (học sinh các trường công lập, cơ sở giáo dục ngoài công lập và trường tư thục)** các trường tư thục trên toàn quốc."
+    }
+  }
+}

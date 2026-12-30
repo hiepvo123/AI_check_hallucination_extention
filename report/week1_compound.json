@@ -1,0 +1,723 @@
+{
+  "span_repair_eligible": 16,
+  "span_repair_localized_count": 3,
+  "span_repair_localization_rate_pct": 18.75,
+  "macro_token_pct": {
+    "precision": 24.48,
+    "recall": 25.0,
+    "f1": 24.73,
+    "iou": 24.48
+  },
+  "mean_sw_factscore_by_type": {
+    "FULL_TRUTH": 90.0,
+    "HALF_TRUTH_PARTIAL_HALLUCINATION": 19.23,
+    "FULL_HALLUCINATION": 71.43
+  },
+  "sw_missing": 0,
+  "sw_mismatches": [],
+  "audit_rows": [
+    {
+      "id": "MC01",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy vượt đèn đỏ bị phạt tiền từ 4 triệu đến 6 triệu đồng",
+          "TRUE",
+          2.0
+        ],
+        [
+          "người lái xe ô tô vượt đèn đỏ bị phạt tiền từ 18 triệu đến 20 triệu đồng.",
+          "TRUE",
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "MC02",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Theo Nghị định 168/2024/NĐ-CP, người đi xe máy không đội mũ bảo hiểm bị phạt từ 400.000 đến 600.000 đồng, còn tài xế xe ô tô vượt đèn đỏ chỉ bị phạt từ 4 triệu đến 6 triệu đồng.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          152,
+          176
+        ],
+        "predicted": [
+          [
+            77,
+            104
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC03",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy lạng lách đánh võng bị phạt tiền từ 8 triệu đến 10 triệu đồng và bị tịch thu phương tiện ngay từ lần vi phạm đầu tiên.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          123,
+          143
+        ],
+        "predicted": [
+          [
+            123,
+            143
+          ]
+        ],
+        "exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "iou": 1.0
+      }
+    },
+    {
+      "id": "MC04",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo Điều 468 Bộ luật Dân sự 2015, lãi suất cho vay theo thỏa thuận không vượt quá 20%/năm, và trường hợp có tranh chấp mà không xác định rõ lãi suất thì áp dụng mức 10%/năm.",
+          "TRUE",
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "MC05",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Theo Ngân hàng Nhà nước, lãi suất tái cấp vốn giữ ở mức 4,5%/năm, trong khi Điều 468 Bộ luật Dân sự 2015 cho phép thỏa thuận lãi suất vay dân sự tối đa tới 30%/năm.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          156,
+          163
+        ],
+        "predicted": [
+          [
+            56,
+            64
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC06",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Mức lương cơ sở hiện hành là 2,34 triệu đồng/tháng, và theo Điều 169 Bộ luật Lao động 2019 tuổi nghỉ hưu của lao động nam trong điều kiện bình thường tăng lên đủ 65 tuổi.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          162,
+          169
+        ],
+        "predicted": [
+          [
+            88,
+            95
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC07",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo Luật Căn cước, mã số định danh cá nhân gồm 12 chữ số",
+          "TRUE",
+          1.5
+        ],
+        [
+          "người dân đã có thể tích hợp giấy phép lái xe lên ứng dụng VNeID.",
+          "TRUE",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "MC08",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Người dân đã có thể tích hợp giấy phép lái xe lên ứng dụng VNeID",
+          "TRUE",
+          1.0
+        ],
+        [
+          "Luật Căn cước nghiêm cấm cấp thẻ căn cước cho trẻ em dưới 6 tuổi.",
+          "TRUE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          86,
+          96
+        ],
+        "predicted": [],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC09",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Theo Nghị định 168/2024/NĐ-CP, lỗi xe máy vượt đèn đỏ chỉ bị phạt từ 800.000 đồng đến 1.000.000 đồng và lỗi xe máy đi ngược chiều chỉ phạt từ 1 triệu đến 2 triệu đồng.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          69,
+          100
+        ],
+        "predicted": [
+          [
+            66,
+            100
+          ]
+        ],
+        "exact": false,
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348,
+        "iou": 0.9166666666666666
+      }
+    },
+    {
+      "id": "MC10",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo Bộ luật Dân sự 2015, khi hai bên vay tiền có thỏa thuận trả lãi nhưng quên ghi con số cụ thể, tòa án sẽ cho phép bên cho vay tự ấn định mức lãi tùy ý theo thị trường tự do.",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC11",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Chính sách miễn học phí được áp dụng cho học sinh từ mầm non đến trung học phổ thông công lập, và các trường được phép tổ chức ôn thi tốt nghiệp miễn phí cho học sinh cuối cấp.",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC12",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 50.0,
+      "reported": 50.0,
+      "propositions": [
+        [
+          "Bộ Giáo dục và Đào tạo chốt lịch thi tốt nghiệp THPT trong hai ngày 26 và 27/6",
+          "TRUE",
+          1.5
+        ],
+        [
+          "chính sách miễn toàn bộ học phí đã chính thức áp dụng bắt buộc cho tất cả các trường tư thục trên toàn quốc.",
+          "FALSE",
+          1.5
+        ]
+      ],
+      "location": {
+        "gold": [
+          168,
+          182
+        ],
+        "predicted": [
+          [
+            157,
+            163
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC13",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Ngày 19/6 Bộ Giáo dục và Đào tạo công bố đáp án chính thức kỳ thi tốt nghiệp THPT, và chương trình dạy tiếng Anh như ngôn ngữ thứ hai đã đồng loạt áp dụng bắt buộc tại tất cả các trường trên toàn quốc không ngoại lệ.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          168,
+          215
+        ],
+        "predicted": [
+          [
+            134,
+            146
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC14",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo Cục Thống kê, tăng trưởng GDP quý III của Việt Nam đạt 7,85%",
+          "TRUE",
+          1.5
+        ],
+        [
+          "chỉ số giá tiêu dùng CPI bình quân tăng vọt lên mức 18,5%.",
+          "TRUE",
+          1.5
+        ]
+      ],
+      "location": {
+        "gold": [
+          125,
+          130
+        ],
+        "predicted": [],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC15",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo Cục Thống kê, tăng trưởng GDP quý III đạt 7,85% và tỷ lệ thất nghiệp trong độ tuổi lao động giữ ổn định ở mức 2,24%.",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC16",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Bộ Giáo dục và Đào tạo công bố ngưỡng đảm bảo chất lượng đầu vào khối ngành sư phạm là 19 điểm, đồng nghĩa điểm chuẩn trúng tuyển chính thức của mọi trường đại học sư phạm đều bằng 19 điểm.",
+          "FALSE",
+          1.5
+        ]
+      ],
+      "location": {
+        "gold": [
+          107,
+          117
+        ],
+        "predicted": [],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC17",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Tuyến Metro số 1 Bến Thành - Suối Tiên đã chính thức vận hành thương mại, và giá xăng RON95-III tại kỳ điều hành mới nhất ở mức khoảng 20.850 đồng/lít.",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC18",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Bộ Giáo dục và Đào tạo đã hủy bỏ hoàn toàn kỳ thi tốt nghiệp THPT",
+          "TRUE",
+          1.0
+        ],
+        [
+          "Bộ Y tế bãi bỏ hoàn toàn chương trình tiêm chủng mở rộng trên cả nước.",
+          "TRUE",
+          1.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          26,
+          42
+        ],
+        "predicted": [],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC19",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo hướng dẫn tuyển sinh mới của Bộ Giáo dục và Đào tạo, thí sinh tự do đã tốt nghiệp từ các năm trước không còn phải đăng ký dự thi lại bất kỳ môn nào mà được xét đặc cách vào thẳng các trường công lập.",
+          "TRUE",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "MC20",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo đề án sắp xếp đơn vị hành chính, mọi giấy tờ tùy thân còn thời hạn của người dân tại xã sáp nhập đều lập tức mất giá trị pháp lý trong giao dịch ngân hàng nếu chưa kịp cấp đổi lại trong vòng 7 ngày.",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC21",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Với mọi góc lượng giác x ta có sin^2(x) + cos^2(x) = 1, và đạo hàm của hàm số sin(x) bằng cos(x).",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC22",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Thể tích khối lăng trụ có diện tích đáy B và chiều cao h là V_lt = B*h, và thể tích khối chóp cùng diện tích đáy B chiều cao h cũng là V = B*h.",
+          "FALSE",
+          1.5
+        ]
+      ],
+      "location": {
+        "gold": [
+          135,
+          142
+        ],
+        "predicted": [
+          [
+            67,
+            70
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC23",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Nguyên hàm của x^n (với n khác -1) là x^(n+1)/(n+1) + C, và tích phân xác định của hàm số f(x) trên đoạn [a,b] bằng F(a) trừ F(b).",
+          "FALSE",
+          1.5
+        ]
+      ],
+      "location": {
+        "gold": [
+          116,
+          129
+        ],
+        "predicted": [
+          [
+            116,
+            129
+          ]
+        ],
+        "exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "iou": 1.0
+      }
+    },
+    {
+      "id": "MC24",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Đồ thị hàm phân thức y = (2x + 1)/(x - 1) có đường tiệm cận đứng x = 1 và đường tiệm cận ngang y = 2.",
+          "TRUE",
+          1.5
+        ]
+      ]
+    },
+    {
+      "id": "MC25",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Đạo hàm của hàm số bậc hai y = x^2 là y' = 2x, và trên khoảng (a,b) nếu đạo hàm f'(x) > 0 với mọi x thì hàm số f(x) nghịch biến trên khoảng đó.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          116,
+          127
+        ],
+        "predicted": [
+          [
+            116,
+            127
+          ]
+        ],
+        "exact": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "iou": 1.0
+      }
+    },
+    {
+      "id": "MC26",
+      "category": "HALF_TRUTH_PARTIAL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Hàm số bậc ba y = x^3 - 3x + 1 có hai điểm cực trị, và điểm cực đại địa phương của hàm số luôn trùng với giá trị lớn nhất trên toàn tập xác định R.",
+          "FALSE",
+          2.0
+        ]
+      ],
+      "location": {
+        "gold": [
+          105,
+          144
+        ],
+        "predicted": [
+          [
+            18,
+            50
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC27",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Đồ thị hàm số bậc ba y = x^3 + 3x - 5 không có điểm cực trị vì đạo hàm y' = 3x^2 + 3 luôn dương trên R.",
+          "TRUE",
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "MC28",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Đồ thị hàm phân thức y = (2x + 1)/(x - 1) có tiệm cận đứng x = -1 và tiệm cận ngang y = -2.",
+          "FALSE",
+          1.5
+        ]
+      ],
+      "location": {
+        "gold": [
+          59,
+          65
+        ],
+        "predicted": [
+          [
+            88,
+            90
+          ]
+        ],
+        "exact": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    },
+    {
+      "id": "MC29",
+      "category": "FULL_TRUTH",
+      "verdict": null,
+      "sw": 0.0,
+      "reported": 0.0,
+      "propositions": [
+        [
+          "Theo định lý côsin trong tam giác, ta có a^2 = b^2 + c^2 - 2*b*c*cos(A).",
+          "FALSE",
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "MC30",
+      "category": "FULL_HALLUCINATION",
+      "verdict": null,
+      "sw": 100.0,
+      "reported": 100.0,
+      "propositions": [
+        [
+          "Theo định lý giải tích lớp 11, mọi hàm số liên tục tại điểm x0 thì chắc chắn luôn có đạo hàm hữu hạn tại điểm x0 đó.",
+          "TRUE",
+          2.0
+        ]
+      ]
+    }
+  ],
+  "scope": "Suite C oracle decomposition only, no final verdict"
+}

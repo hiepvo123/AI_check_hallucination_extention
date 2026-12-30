@@ -1,0 +1,632 @@
+% !TEX root = ./main.tex
+% =========================================================
+% CHAPTER 5: RESULTS AND DISCUSSION
+% =========================================================
+
+\chapter{RESULTS AND DISCUSSION}
+\label{chap:results}
+
+\section{A Worked Example with Community Source Profiles}
+\label{sec:community_demo}
+
+\textbf{Claim from Chapter 1.} \vn{Điểm phát thực phẩm hoạt động vào Chủ nhật.} The reader wants to know whether the food distribution site opens on Sunday. We first test whether changing only the profile can turn an inconclusive result into a confirmation.
+
+\textbf{What we ran.} We supplied the news verifier with two simulated supporting reports for the same Vietnamese claim. Pair A used the identifiers vaticannews.va and hdgmvietnam.com. Pair B used phatgiao.org.vn and giacngo.vn. These identifiers select real settings in the application. The reports are fictional. The demonstration concerns the software's response to settings and makes no claim about what these outlets published.
+
+\begin{table}[H]
+\centering
+\caption{Support and verdict with identical simulated reports under three built-in profiles.}
+\label{tab:community_presets}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{l Y Y}
+\toprule
+\textbf{Selected preset} & \textbf{Pair A} & \textbf{Pair B} \\
+\midrule
+Default & 0.317 (insufficient) & 0.317 (insufficient) \\
+Catholic community & 1.585 (confirmed) & 0.317 (insufficient) \\
+Buddhist community & 0.317 (insufficient) & 1.585 (confirmed) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Why the verdict changed.} With the default profile, both sources in each pair fell into Tier 3. The support score was $0.2\log_2(3)=0.317$ after rounding. The matching preset assigned both sources to Tier 1. Their score reached $\log_2(3)$, approximately 1.585, exactly the configured threshold before rounding. The verifier confirmed the claim. Switching to the other preset left the pair below threshold. An insufficient result says the evidence fell short. It does not say the site was closed.
+
+\subsection{What happens when a source is removed?}
+\label{subsec:profile_control}
+
+In the first six runs we supplied the stance labels. We next passed the two Vietnamese snippets through the news matcher. It classified both as supporting the claim under the default and matching profiles. Blocking the second source left only one match. The results below were identical for the two pairs.
+
+\begin{table}[H]
+\centering
+\caption{News matcher results for each source pair. Tier 0 denotes a blocked outlet.}
+\label{tab:matcher_control}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{Y c c c l}
+\toprule
+\textbf{Profile setting} & \textbf{Tiers} & \textbf{Kept} & \textbf{Support} & \textbf{Verdict} \\
+\midrule
+Default & 3 / 3 & 2 & 0.317 & Insufficient \\
+Matching preset & 1 / 1 & 2 & 1.585 & Confirmed \\
+Second outlet blocked & 1 / 0 & 1 & 1.000 & Insufficient \\
+Default restored & 3 / 3 & 2 & 0.317 & Insufficient \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The remaining Tier 1 outlet retained its full weight. Its score of 1.000 fell short of the threshold, and one outlet also failed the independence requirement. Both conditions failed together, so this comparison cannot isolate their individual effects. Restoring the default recovered the original score and verdict for both pairs.
+
+\subsection{From one example to 180 claims}
+\label{subsec:scale_comparison}
+
+\begin{table}[H]
+\centering
+\caption{Reference verdict agreement on the same claims under different evaluation conditions.}
+\label{tab:scale_conditions}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{Y c c}
+\toprule
+\textbf{Input to the verifier} & \textbf{Matches} & \textbf{Agreement} \\
+\midrule
+Domain and evidence supplied & 171 of 180 & 95.00\% \\
+Initial offline claim-only run & 41 of 180 & 22.78\% \\
+Offline diagnostic with a curated archive & 79 of 180 & 43.89\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The initial offline run returned no sources for 132 requests. The later archive diagnostic used examples already inspected during development and is exploratory. These runs differ in retrieval, routing and decision paths. The figures cannot establish a gain from personalization. The next section compares the methods under the benchmark protocol and reports textbook retrieval separately.
+
+\section{Experimental Results and Comparative Evaluation}
+\label{sec:comp_eval}
+
+To isolate the progressive effects of multi-source retrieval, institutional source stratification, and domain-decomposed verification, the benchmark compared four configurations under the suite-specific input conditions described below:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{B1 --- Standalone Neural NLI Top-1:} Applies the \texttt{nli-MiniLM2-L6-H768} cross-encoder directly to the top-1 retrieved passage or snippet, predicting \texttt{CONFIRMED\_\allowbreak FALSE} if $p_{\text{contra}} \ge 0.50$, \texttt{CONFIRMED\_\allowbreak TRUE} if $p_{\text{entail}} \ge 0.50$, and abstaining only when $p_{\text{neutral}} \ge 0.70$.
+    \item \textbf{B2 --- Unweighted Multi-Source RAG + NLI Majority Vote:} Aggregates live cross-encoder NLI predictions across all retrieved candidate snippets with uniform weights ($w = 1.0$) and without syndication deduplication or domain guards \cite{lewis2020retrieval}.
+    \item \textbf{B3 --- Tiered-Source Consensus + NLI (TSCV-NLI):} Equips the neural NLI matcher with our full multi-source consensus infrastructure---institutional $C_1$--$C_3$ Bayesian weights, Broder trigram shingle deduplication, canonical editorial-group collapsing, and logarithmic consensus ($\tau = \log_2 3$)---while omitting deterministic legal, scope, temporal, and SymPy symbolic verifiers.
+    \item \textbf{DD-MSV (Proposed Full Framework):} Executes the complete domain-decomposed pipeline (4-level Vietnamese syntactic/micro-slot decomposer, tiered consensus, temporal supersession decay, gated CDSI scope check, statutory interval verifier, SymPy CAS + KG + lexicon cascade, and split conformal calibration at $\alpha = 0.05$).
+\end{itemize}
+
+\subsection{Overall Comparative Results and Causal Analysis of Baseline Failures}
+\label{subsec:overall_comp}
+
+\paragraph{Rerun with the revised calibration protocol.}
+With the domain and evidence supplied, DD-MSV classified 171 of 180 claims in Suites A and C correctly (95.00\%). Suite B used textbook retrieval and counted 10 safe abstentions as successes alongside 39 correct in-scope predictions. The combined 220/230 (95.65\%) thus mixes evaluation protocols. Section~\ref{subsec:latency_eval} reports a separate claim-only evaluation.
+
+Table~\ref{tab:main_comparative} and Figure~\ref{fig:comparative_baselines} report aggregate performance across Suite~A ($N = 150$), Suite~C ($N = 30$), the combined multi-domain benchmark ($N = 180$), and the grand total ($N = 230$). Figure~\ref{fig:confusion_matrices} displays the $4 \times 4$ confusion matrices of B1 and DD-MSV on $N = 180$.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative performance of DD-MSV against neural NLI and multi-source RAG baselines across benchmark suites.}
+\label{tab:main_comparative}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{l c c c c c c c c c c}
+\toprule
+\textbf{Method} & \textbf{Suite A} & \textbf{Suite C} & \textbf{Combined ($N=180$)} & \textbf{Sel.\ Cov.} & \textbf{Sel.\ Acc.} & \textbf{Prec.} & \textbf{E2E HDR} & \textbf{Macro-$F_1$} & \textbf{ECE $\downarrow$} & \textbf{Grand Total} \\
+ & ($N=150$) & ($N=30$) & \textbf{Acc.\ [95\% CI]} & ($N=180$) & ($N=180$) & ($N=180$) & ($N=180$) & ($N=180$) & ($N=180$) & ($N=230$) \\
+\midrule
+\textbf{B1: Neural NLI Top-1} & $47.33\%$ & $36.67\%$ & $45.56\%$ [$38.45, 52.85$] & $100.00\%$ & $47.13\%$ & $73.33\%$ & $11.11\%$ & $39.99\%$ & $29.64\%$ & $43.91\%$ ($101/230$) \\
+\textbf{B2: Multi-Source RAG+NLI} & $47.33\%$ & $30.00\%$ & $44.44\%$ [$37.38, 51.74$] & $96.55\%$ & $47.62\%$ & $81.82\%$ & $9.09\%$ & $39.36\%$ & $29.68\%$ & $43.04\%$ ($99/230$) \\
+\textbf{B3: Tiered TSCV+NLI} & $50.00\%$ & $16.67\%$ & $44.44\%$ [$37.38, 51.74$] & $90.23\%$ & $47.13\%$ & $81.82\%$ & $9.09\%$ & $39.43\%$ & $41.75\%$ & $43.04\%$ ($99/230$) \\
+\midrule
+\textbf{DD-MSV (Proposed)} & \textbf{$99.33\%$} & \textbf{$73.33\%$} & \textbf{$95.00\%$} [\textbf{$90.77, 97.35$}] & $96.55\%$ & \textbf{$98.21\%$} & \textbf{$98.94\%$} & \textbf{$93.94\%$} & \textbf{$98.19\%$} & \textbf{$4.75\%$} & \textbf{$95.65\%$} (\textbf{$220/230$}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_1_comparative_baselines.png}
+\caption{(a) Comparative performance on the combined multi-domain suite ($N = 180$) across oracle accuracy, covered Macro-$F_1$, end-to-end Hallucination Detection Rate (HDR), and selective accuracy; (b) domain-stratified verdict accuracy across Statutory Law ($N = 50$), News and Policy ($N = 50$), GDPT 2018 Mathematics ($N = 50$), and Mixed-Domain Compound Claims ($N = 30$).}
+\label{fig:comparative_baselines}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_6_confusion_matrices.png}
+\caption{Four-way confusion matrices on the combined multi-domain benchmark ($N = 180$) comparing (a) Baseline B1 (Neural NLI Top-1, $45.56\%$ accuracy) and (b) Proposed DD-MSV with Split Conformal Calibration ($95.00\%$ accuracy).}
+\label{fig:confusion_matrices}
+\end{figure}
+
+Inspecting the live inference logs explains the four primary causal mechanisms underlying Table~\ref{tab:main_comparative} and Figure~\ref{fig:confusion_matrices}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.32em]
+    \item \textbf{Why Standalone NLI (B1) Reaches $94.67\%$ on Safe Claims Yet Collapses to $11.11\%$ HDR on Hallucinations:} In Figure~\ref{fig:confusion_matrices}(a), B1 correctly confirms $71/75$ true claims ($94.67\%$), yet misclassifies $88/99$ false claims as \texttt{CONFIRMED\_TRUE}, catching only $11$ ($11.11\%$ HDR) and incurring $\text{ECE} = 29.64\%$. In a 6-layer cross-encoder, premise and hypothesis tokens form a single concatenated sequence $[[\text{CLS}], E, [\text{SEP}], C, [\text{SEP}]]$ whose self-attention heads pool token-pair alignments globally. When $22$ of $25$ Vietnamese words in a claim match the statutory or mathematical premise---such as sharing \vn{Theo Nghị định 168/2024/NĐ-CP, tài xế xe ô tô vượt đèn đỏ...} in \texttt{L07} while changing only \vn{18--20 triệu} to \vn{4--6 triệu}---over $88\%$ of subword attention weights register exact identity. Lacking dedicated interval logic or Vietnamese antonym geometry, the pooled $[\text{CLS}]$ vector is dominated by surface lexical overlap \cite{mccoy2019right,glockner2018breaking}, producing $p_{\text{entail}} = 0.7087$ on \texttt{L07}, $p_{\text{entail}} = 0.7766$ on deontic ban reversal \texttt{N08}, and $p_{\text{entail}} = 0.8860$ on sign-flipped asymptote \texttt{M46}. Because B1 emits $0.70\text{--}0.89$ confidence while erring on $88.9\%$ of false claims, $\text{ECE}$ rises to $29.64\%$. Note that while replacing English-centric \texttt{nli-MiniLM2} with a heavier multilingual cross-encoder (e.g., \texttt{mDeBERTa-v3-XNLI}) would be expected to improve H\'{a}n-Vi\^{e}t antonym sensitivity, pairwise text encoders alone still cannot resolve single-origin subdomain syndication, 24-hour temporal supersession without external timestamp pruning, $0.15\%$ retail rounding bounds, or cubic derivative root counts ($y' = 3x^2 + 3 > 0$).
+    \item \textbf{Why Unweighted Multi-Source RAG + NLI (B2) Drops Slightly Below B1 ($45.56\% \to 44.44\%$):} Consulting multiple snippets (B2) ties B1 on Suite~A ($47.33\%$) and drops from $36.67\%$ to $30.00\%$ ($9/30$) on Suite~C. Neural NLI errors on lexical-overlap traps are \textit{correlated across sources} rather than independent: when both \texttt{vbpl.vn} and \texttt{cand.com.vn} state the $18\text{M--}20\text{M VND}$ fine and the cross-encoder misreads both snippets as entailing the false $4\text{M--}6\text{M VND}$ claim, a $2\text{-to-}0$ vote reinforces the same error. Furthermore, on two-clause Suite~C claims where individual snippets cover different clauses, unweighted voting yields $1\text{-to-}1$ ties (\texttt{CONTESTED}) without isolating the corrupted clause.
+    \item \textbf{Why Tiered Consensus + NLI (B3) Solves Syndication on Suite~A ($50.00\%$) Yet Drops to $16.67\%$ on Suite~C:} On Suite~A, B3 improves over B1/B2 ($47.33\% \to 50.00\%$; News $56.0\% \to 64.0\%$) because canonical editorial deduplication collapses all $6/6$ syndicated single-origin rumors (\texttt{N37}--\texttt{N42}) below $\tau = \log_2(3)$, predicting \texttt{INSUFFICIENT\_\allowbreak EVIDENCE} ($6/6$ vs.\ $0/6$ for B1/B2). On multi-clause Suite~C, however, B3's abstention rate jumps to $40.00\%$ ($12/30$) and accuracy falls to $16.67\%$: comparing a long two-clause claim against single-aspect secondary snippets dilutes NLI entailment probabilities below $0.48$, leaving only one matched source ($\text{CS} = \log_2(2) = 1.00 < \tau = 1.5850$). This demonstrates that strict multi-source consensus \textit{requires} prior clause decomposition when evaluating compound claims.
+    \item \textbf{Why DD-MSV Achieves Consistent, Statistically Significant Gains ($95.00\%$ on $N=180$; $95.65\%$ on $N=230$):} Pairing clause segmentation with statutory interval checks, gated CDSI scope guards, temporal pruning, and SymPy algebra enables DD-MSV to catch $93/99$ false claims on $N = 180$ ($\text{HDR}_{\text{E2E}} = 93.94\%$, $\text{HDR}_{\text{sel}} = 97.89\%$), confirm $72/75$ true claims, and reject $6/6$ syndicated rumors (Figure~\ref{fig:confusion_matrices}b), reducing $\text{ECE}$ more than sixfold from $29.64\%$ to $4.75\%$. Exact two-sided McNemar tests on $N = 180$ confirm significance over B1 ($92$ wins vs.\ $3$ losses, $p = 7.22 \times 10^{-24}$), B2 ($94$ vs.\ $3$, $p = 1.92 \times 10^{-24}$), and B3 ($93$ vs.\ $2$, $p = 2.30 \times 10^{-25}$).
+\end{enumerate}
+
+\paragraph{Statistical uncertainty of the headline figures.}
+\label{par:ci}
+The benchmark is small, so every proportion carries a wide interval. Table~\ref{tab:confidence_intervals} gives 95\% Wilson intervals (reproduction commands in Appendix~\ref{app:repro_cli}). Wilson intervals are used because several counts sit at or near $100\%$, where the normal approximation fails.
+
+\begin{table}[htbp]
+\centering
+\caption{95\% Wilson confidence intervals for the main proportions reported in this chapter.}
+\label{tab:confidence_intervals}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Quantity} & \textbf{Count} & \textbf{Estimate} & \textbf{95\% CI} \\
+\midrule
+DD-MSV accuracy, combined ($N=180$) & $171/180$ & $95.00\%$ & $[90.77, 97.35]$ \\
+DD-MSV success, grand total ($N=230$) & $220/230$ & $95.65\%$ & $[92.18, 97.62]$ \\
+B1 success, grand total ($N=230$) & $101/230$ & $43.91\%$ & $[37.65, 50.37]$ \\
+False-claim detection, DD-MSV (E2E) & $93/99$ & $93.94\%$ & $[87.40, 97.19]$ \\
+False-claim detection, B1 (E2E) & $11/99$ & $11.11\%$ & $[6.32, 18.81]$ \\
+True claims confirmed, DD-MSV & $72/75$ & $96.00\%$ & $[88.89, 98.63]$ \\
+Syndicated rumors rejected & $6/6$ & $100.00\%$ & $[60.97, 100.00]$ \\
+Out-of-rule items abstained & $14/14$ & $100.00\%$ & $[78.47, 100.00]$ \\
+Binary error rate ($N=230$) & $3/230$ & $1.30\%$ & $[0.44, 3.76]$ \\
+False positive rate on true claims & $1/95$ & $1.05\%$ & $[0.19, 5.72]$ \\
+Half-truths detected & $10/13$ & $76.92\%$ & $[49.74, 91.82]$ \\
+Exact span localization & $3/16$ & $18.75\%$ & $[6.59, 43.01]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gap between DD-MSV and B1 is large relative to the intervals: the combined-accuracy intervals do not overlap ($[90.77, 97.35]$ against $[38.45, 52.85]$), and the McNemar tests above agree. The small-sample items are different. A perfect $14/14$ is compatible with a true abstention rate as low as $78\%$, and $6/6$ with a rate as low as $61\%$. Those results show the behavior on the cases tested but do not establish a general guarantee. Macro-$F_1$ and ECE are reported as point estimates only. We did not bootstrap them because per-claim predictions are stored only for the oracle run.
+
+\subsection{Category-by-Category Analysis: Suite A, Live SQLite Retrieval (Suite B), and Multi-Clause Half-Truths (Suite C)}
+\label{subsec:stratified_results}
+
+Table~\ref{tab:stratified_breakdown} alongside Figures~\ref{fig:type_breakdown} and \ref{fig:compound_sw} disaggregates accuracy across all 11 perturbation types, the three difficulty tiers, Suite~B's live SQLite curriculum retrieval, and Suite~C's multi-clause metrics.
+
+\begin{table}[htbp]
+\centering
+\caption{Stratified accuracy (\%) across perturbation categories, difficulty tiers, live SQLite curriculum retrieval (\textit{GDPT-Curriculum-50}), and compound claims (\textit{VN-MixedCompound-30}).}
+\label{tab:stratified_breakdown}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{Y c c c c c}
+\toprule
+\textbf{Evaluation Stratum / Category} & $n$ & \textbf{B1: NLI} & \textbf{B2: RAG} & \textbf{B3: TSCV} & \textbf{DD-MSV} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Suite A Perturbation Categories ($N = 150$)}}} \\
+Factual Ground Truth (Safe Claims) & $49$ & $97.96\%$ & $97.96\%$ & $95.92\%$ & \textbf{$100.00\%$} \\
+Numeric Distortion (Fines, CPI/GDP, Ages) & $29$ & $17.24\%$ & $13.79\%$ & $13.79\%$ & \textbf{$100.00\%$} \\
+Polarity Reversal (Deontic Ban vs.\ Permission) & $14$ & $0.00\%$ & $0.00\%$ & $0.00\%$ & \textbf{$100.00\%$} \\
+Symbolic Formula Error (Operators, Signs) & $10$ & $20.00\%$ & $20.00\%$ & $20.00\%$ & \textbf{$100.00\%$} \\
+Retail Rounding Tolerance ($\le 0.15\%$ Fuel Delta) & $8$ & $62.50\%$ & $75.00\%$ & $62.50\%$ & \textbf{$87.50\%$} \\
+Temporal Supersession (Fresh 1--3h vs.\ Stale 7--8d) & $8$ & $100.00\%$ & $100.00\%$ & $100.00\%$ & \textbf{$100.00\%$} \\
+Analytic Function \& Graph (Asymptotes, Extrema) & $8$ & $12.50\%$ & $12.50\%$ & $12.50\%$ & \textbf{$100.00\%$} \\
+Superseded Legal Provision (\textit{Lex Posterior}) & $7$ & $14.29\%$ & $14.29\%$ & $14.29\%$ & \textbf{$100.00\%$} \\
+Mathematical Lexical Minimal Pair & $7$ & $0.00\%$ & $0.00\%$ & $0.00\%$ & \textbf{$100.00\%$} \\
+Editorial Syndication (Subdomain Reprints) & $6$ & $0.00\%$ & $0.00\%$ & \textbf{$100.00\%$} & \textbf{$100.00\%$} \\
+Mathematical Constant / Curriculum KG Error & $4$ & $25.00\%$ & $25.00\%$ & $25.00\%$ & \textbf{$100.00\%$} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Suite A Difficulty Tiers ($N = 150$)}}} \\
+Easy ($47$) / Medium ($51$) / Hard ($52$) & $150$ & $97.9/17.6/30.8$ & $97.9/15.7/32.7$ & $95.7/15.7/42.3$ & \textbf{$100/100/98.1$} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Suite B: Live SQLite Curriculum Retrieval ($N = 50$)}}} \\
+In-Scope Paraphrased Math 10--12 & $40$ & $45.00\%$ & --- & --- & \textbf{$97.50\%$} ($39/40$) \\
+Out-of-Scope STEM False-Alarm Rate $\downarrow$ & $10$ & $90.00\%$ & --- & --- & \textbf{$0.00\%$} ($100\%$ Abst.) \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Suite C: Mixed-Domain \& Compound Claims ($N = 30$)}}} \\
+Half-Truth Detection Rate ($1$ True + $1$ False) & $13$ & $7.69\%$ & $0.00\%$ & $0.00\%$ & \textbf{$76.92\%$} ($10/13$) \\
+Span Exact Match & $16$ & --- & --- & --- & \textbf{$18.75\%$} ($3/16$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_2_hallucination_type_breakdown.png}
+\caption{(a) Detection and verification accuracy across the 11 perturbation categories of VN-HalluBench-150; (b) comparison across Easy/Medium/Hard difficulty tiers and live SQLite retrieval on GDPT-Curriculum-50 ($n = 40$ in-scope paraphrased Math claims and $n = 10$ out-of-scope non-Math STEM statements).}
+\label{fig:type_breakdown}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/week1_compound.png}
+\caption{Suite C. Mean predicted SW-FActScore by claim type (left) and exact span match with macro-averaged token metrics (right).}
+\label{fig:compound_sw}
+\end{figure}
+
+Analyzing Table~\ref{tab:stratified_breakdown} and Figures~\ref{fig:type_breakdown} and \ref{fig:compound_sw} clarifies four key empirical phenomena:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Zero Baseline Recall on Polarity/Lexical Minimal Pairs vs.\ Apparent $100\%$ on Temporal Supersession:} On \textit{Polarity\_Reversal} ($n = 14$) and \textit{Lexical\_Math\_Contrast} ($n = 7$), B1--B3 score $0.00\%$ because English WordPiece tokenization fragments Vietnamese H\'{a}n-Vi\^{e}t minimal pairs (\vn{đồng biến}/\vn{nghịch biến}, \vn{đình chỉ}/\vn{bãi bỏ}) without learned antonym geometry. Conversely, why do B1--B3 score $100.00\%$ on \textit{Temporal\_Supersession} ($n = 8$, \texttt{N43}--\texttt{N50})? In \texttt{N43}--\texttt{N50}, the ground truth of the fresh price claim is \texttt{CONFIRMED\_TRUE}, and $3$ fresh dispatches appear ahead of $2$ week-old dispatches. Because B1 reads only the top-1 (fresh) snippet and B2/B3 assign \texttt{ENTAILMENT} even to the stale $128\text{M VND}$ articles due to numerical blindness, they predict \texttt{CONFIRMED\_TRUE} ``right for the wrong reasons'' \cite{mccoy2019right}. Our ablation in Section~\ref{subsec:ablation_study} proves this: once deterministic number checking is active, disabling temporal pruning drops \textit{Temporal\_Supersession} accuracy from $100.0\%$ to $37.5\%$ as stale articles actively conflict with fresh ones. This same effect explains why B1 scores higher on \textit{Hard} ($30.8\%$, containing $16$ \texttt{TRUE} temporal/rounding items) than on \textit{Medium} ($17.6\%$, dominated by \texttt{FALSE} numeric/polarity edits).
+    \item \textbf{Single Abstention on Suite~A (\textmd{\texttt{N29\_ROUND\_E5}}):} Out of $150$ Suite~A claims, DD-MSV misses only \textmd{\texttt{N29\_ROUND\_E5}} (\textit{Retail\_Rounding\_Tolerance}: $7/8 = 87.50\%$), where terse phrasing in the Tier-1 \textmd{\texttt{baochinhphu.vn}} snippet dipped below the length-gated lexical overlap filter ($0.22 < 0.25$), leaving two Tier-2 outlets with $\widetilde{\text{CS}} = 1.2801 < \tau = 1.5850$ and triggering safe abstention (\textmd{\texttt{INSUFFICIENT\_\allowbreak EVIDENCE}}).
+    \item \textbf{Bi-Encoder Anisotropy on Vietnamese STEM and Suppression of $90.0\%$ False Alarms (Suite~B):} Across the $40$ in-scope paraphrased Math claims of Suite~B, top-1 SQLite cosine similarity averages $\mu_{\text{in}} = 0.900$ ($[0.7012, 0.9959]$). Across the $10$ out-of-scope Physics, Chemistry, and Biology claims (\texttt{tb\_041}--\texttt{tb\_050}), however, top-1 similarity against Math passages still averages $\mu_{\text{oos}} = 0.662$ ($[0.6076, 0.7305]$)---well above $\theta_{\text{tb}} = 0.50$. Because \texttt{all-MiniLM-L6-v2} is English-pretrained, Vietnamese diacritic subwords cluster in a narrow anisotropic cone in $\mathbb{R}^{384}$. Feeding Newton's Second Law (\texttt{tb\_041}, $\cos = 0.6704$) paired with a Grade~11 trigonometry passage into \texttt{nli-MiniLM2} yields $p_{\text{contra}} = 0.6199 \ge 0.50$ (and $0.6798$ on DNA \texttt{tb\_046}), causing B1 to falsely flag $9/10$ ($90.00\%$) true science laws as hallucinations. CGV eliminates $100\%$ of these false alarms ($0.00\%$ false-alarm rate) because its symbolic/KG/lexicon layers find zero mathematical predicates and its asymmetric fallback gate requires $p_{\text{contra}} \ge \theta_{\text{fact}} = 0.85$, safely abstaining on all $10/10$ out-of-scope items while achieving $39/40$ ($97.50\%$) in-scope accuracy.
+    \item \textbf{Localization and factuality on Suite~C.} DD-MSV detected 10 of 13 half-truths. Of 16 annotated claims, 12 triggered an edit, but only MC03, MC23 and MC25 matched the full reference interval exactly (18.75\%). Macro token precision was 24.48\%, recall 25.00\%, $F_1$ 24.73\%, and IoU 24.48\%. Recomputing the weighted share of propositions labelled true reproduced all 30 SW-FActScores. The means were 90.00\% for true claims, 19.23\% for mixed claims and 71.43\% for wholly false claims. In MC10, MC18, MC19, MC20 and MC30 the decomposer marked every proposition true. Its rules interpret the absence of a detected conflict as support, so this score can overstate factuality even when the final verifier rejects a claim.
+\end{enumerate}
+
+\subsection{Claim-Only Evaluation and Backend Latency}
+\label{subsec:latency_eval}
+\input{week1_backend}
+
+\subsection{Follow-up Diagnostics on the Same Claims}
+\label{subsec:followup}
+We inspected errors from the preceding runs before adjusting the router, formula parser and span alignment. Table~\ref{tab:followup} therefore measures changes on development examples. The original results above remain the reference for the ablations. An independent test set is needed to estimate generalization.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired offline evaluation on the same 180 claims and localization on the 16 annotated items in Suite C.}
+\label{tab:followup}
+\begin{tabular}{lrr}
+\toprule
+Measure & Original & Revised \\
+\midrule
+Correct domain & 148/180 & 160/180 \\
+Exact backend verdict & 41/180 & 47/180 \\
+Requests reporting zero sources & 132/180 & 128/180 \\
+Mean time (ms) & 2100.52 & 124.58 \\
+Median time (ms) & 78.81 & 42.94 \\
+P95 time (ms) & 1210.80 & 749.17 \\
+Exact span & 3/16 & 5/16 \\
+Macro token $F_1$ & 24.73\% & 41.39\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Explicit subject cues precede embedding-based routing. The revised parser excludes Vietnamese prose from symbolic multiplication and checks elementary trigonometric derivatives and extrema directly. In the full rerun, MC21 changed from an incorrect rejection after 137.58 seconds to a correct acceptance after 1.50 seconds. The slowest revised request was MC29 at 2.20 seconds. These are individual observations under variable CPU load. Many requests still returned without sources.
+
+For claims with several percentages, we matched shared values before comparing a remaining pair with consistent units and overlapping context. This recovered the annotated spans in MC05 and MC14. MC28 illustrates a limitation of the single-span annotation. Both asymptotes were edited, but only the vertical asymptote was annotated, so the exact match rule rejected the prediction. A separate diagnostic distinguishes a direct clause match from an unresolved proposition. No claim in Suite C had positive direct-match weight under this strict criterion. It cannot establish support for paraphrases and does not replace the original SW-FActScore.
+
+\subsection{Offline Retrieval from Public Documents}
+\label{subsec:offline_archive}
+The revised backend still reported zero matched sources on 128 of the 180 claims. To investigate this gap we added a small offline archive. The archive stores selected passages from four government publications, with their retrieval dates, original URLs and document hashes. The sources cover road traffic penalties, identification procedures, tuition policy and the first metro line in Ho Chi Minh City.\footnote{Source pages: \href{https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-atgt-duong-bo-119241231164556785.htm}{Decree 168/2024}, \href{https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm}{Law on Identification}, \href{https://xaydungchinhsach.chinhphu.vn/bo-chinh-tri-quyet-dinh-mien-hoc-phi-cho-hoc-sinh-pho-thong-cong-lap-11925022817591807.htm}{tuition announcement} and \href{https://tphcm.chinhphu.vn/chinh-thuc-van-hanh-metro-so-1-101241222121342133.htm}{metro announcement}.}
+When the search provider returns no candidates, topic and entity rules select relevant passages for the existing verifier. For traffic cases, the index uses vehicle type and conduct rather than the claimed fine. A summary or a link alone cannot vote. The archive is separate from the evidence supplied to the oracle experiment.
+
+\begin{table}[htbp]
+\centering
+\caption{Outcomes for the 128 requests previously reporting no matched sources. Each request appears once.}
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Law & News & Total \\
+\midrule
+Matched passage, definite verdict & 32 & 0 & 32 \\
+Matched passage, insufficient evidence & 0 & 9 & 9 \\
+Reference link only & 26 & 2 & 28 \\
+No match or link & 11 & 48 & 59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number of requests with matched sources rose from 52 to 93. The other 87 include 28 with links only. Exact verdict agreement rose from 47/180 (26.11\%) to 79/180 (43.89\%). All 32 additional correct decisions were in law. For example, a matching penalty range alone does not establish a separate claim about confiscation. We retained the source link and withheld a decision in such cases. The source selection and these rules were informed by inspection of this benchmark. An independent test is needed to estimate performance on new topics. The archive cannot provide live prices or other rapidly changing facts.
+
+\subsection{Time-Aware RSS Retrieval}
+\label{subsec:rss_time}
+The local node refreshes a rolling RSS archive at startup and hourly while running. The snapshot used on 12 December 2026 contained 145 distinct URLs from the business, education and current affairs feeds of \href{https://tuoitre.vn/rss.htm}{Tuoi Tre}. Requests to the second publisher timed out or encountered rate limiting. This snapshot therefore cannot establish cross-publisher agreement.
+
+The system converts timestamps with an explicit offset to Vietnam time (UTC+7) before comparison. It treats timestamps without an offset as local time. A publication timestamp records when the article became available, whereas a stated effective time determines when the reported change applies. For volatile claims the verifier excludes articles published after the query cutoff and changes that have yet to take effect. An explicit day without a clock time ends at the earlier of the end of that local day and the verification time. Recency weights now use elapsed hours even within one calendar day.
+
+When search and curated passages provide no evidence for a news claim, a lexical filter and BM25 select up to ten eligible RSS articles. A multilingual MiniLM encoder reranks them using 45\% normalized lexical score and 55\% cosine similarity. Volatile claims receive an additional age penalty. These weights are engineering choices. In four diagnostic queries, the retriever returned relevant articles for two topical queries, returned no match for an unsupported gold price and excluded a USD article published at 22:11 when the query cutoff was 10:00 that day. These checks do not estimate retrieval accuracy.
+
+On the same 180 claims, the RSS snapshot contributed no additional matched sources. Exact agreement remained 79/180 and 87 requests still lacked a matched source. Backend time averaged 89.72\,ms with a median of 37.34\,ms and a P95 of 419.50\,ms. Multilingual model initialization took 2.81 seconds separately. These measurements exclude background refresh, external search and client transport.
+
+\paragraph{Limited live-search pilot.}
+Before revising the backend, we selected the first five law and first five news items and allowed one Tavily request per item. One connection failed before a response was received. Eight of the nine completed verdicts matched the reference. All eight were negative claims. The only true claim, N01, received an insufficient-evidence verdict. An always-false classifier would also score 8/9 on this subset. The pilot demonstrates retrieval connectivity but provides no evidence of an accuracy advantage over that baseline.
+
+
+% ---------------------------------------------------------
+\section{Component-Wise Ablation Study, Conformal Calibration, and Sensitivity Analysis}
+\label{sec:ablation_sensitivity}
+
+Because DD-MSV combines six methodological mechanisms---4-level Vietnamese linguistic micro-slots, tiered source consensus with shingle deduplication, temporal supersession decay with gated CDSI scope checking, statutory fine/lifecycle matrices, SymPy computer algebra, and split conformal calibration---an ablation study is required to verify that every module contributes positively rather than introducing unnecessary complexity.
+
+\subsection{Component-Wise Ablation Study and Causal Breakdown of Degradations}
+\label{subsec:ablation_study}
+
+Table~\ref{tab:ablation_study} and Figure~\ref{fig:ablation_study} report the impact of disabling one subsystem at a time while keeping all remaining components and hyperparameters fixed across Suite~A ($N = 150$) and the combined multi-domain benchmark ($N = 180$).
+
+\begin{table}[htbp]
+\centering
+\caption{Component-wise ablation study of DD-MSV on Suite~A ($N = 150$) and Combined Benchmark ($N = 180$).}
+\label{tab:ablation_study}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{l c c c c c c l}
+\toprule
+\textbf{Ablation Configuration} & \textbf{Correct} & \textbf{Suite A} & \textbf{Combined ($N=180$)} & $\Delta$ \textbf{Acc.} & \textbf{Sel.\ Risk $\downarrow$} & \textbf{Macro-$F_1$} & \textbf{Primary Degraded Regime} \\
+ & ($N=180$) & ($N=150$) & \textbf{Acc.\ [95\% CI]} & ($N=180$) & ($N=180$) & ($N=180$) & \\
+\midrule
+\textbf{Full DD-MSV Framework} & \textbf{$171/180$} & \textbf{$99.33\%$} & \textbf{$95.00\%$} [$90.77, 97.35$] & Ref. & \textbf{$1.79\%$} & \textbf{$98.19\%$} & Balanced across all regimes \\
+w/o 4-Level VN Micro-Slot Decomposer & $170/180$ & $99.33\%$ & $94.44\%$ [$90.08, 96.95$] & $-0.56\text{ pp}$ & $1.80\%$ & $98.18\%$ & Multi-clause H\'{a}n-Vi\^{e}t \& modal traps \\
+w/o Split Conformal Calibration & $168/180$ & $96.00\%$ & $93.33\%$ [$88.71, 96.15$] & $-1.67\text{ pp}$ & $3.45\%$ & $96.51\%$ & Forced errors on weak/syndicated claims \\
+w/o Tiered Consensus \& Shingle Dedup & $167/180$ & $96.00\%$ & $92.78\%$ [$88.04, 95.73$] & $-2.22\text{ pp}$ & $1.76\%$ & $98.21\%$ & Editorial Syndication ($100\% \to 0\%$) \\
+w/o Temporal Decay \& CDSI Scope Guard & $165/180$ & $96.00\%$ & $91.67\%$ [$86.71, 94.89$] & $-3.33\text{ pp}$ & $1.85\%$ & $98.10\%$ & Temporal Supersession ($100\% \to 37.5\%$) \\
+w/o Symbolic Math SymPy CAS \& Graph & $153/180$ & $87.33\%$ & $85.00\%$ [$79.06, 89.48$] & $-10.00\text{ pp}$ & $12.50\%$ & $87.49\%$ & Math ($100\% \to 64\%$); Graph ($\to 12.5\%$) \\
+w/o Statutory Legal Penalty Matrix & $143/180$ & $82.67\%$ & $79.44\%$ [$72.96, 84.70$] & $-15.56\text{ pp}$ & $18.45\%$ & $81.52\%$ & Law ($100\% \to 50\%$); \textit{Lex Posterior} ($\to 28.6\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_3_ablation_study.png}
+\caption{Component-wise ablation study on the combined multi-domain benchmark ($N = 180$), showing oracle verdict accuracy, 95\% Wilson confidence intervals, and percentage-point drop relative to full DD-MSV.}
+\label{fig:ablation_study}
+\end{figure}
+
+Examining the exact number of flipped predictions in Table~\ref{tab:ablation_study} ($171 \to 170$, $168$, $167$, $165$, $153$, $143$) clarifies both \textit{how much} each module contributes and \textit{how} silent binary errors differ from conservative abstentions:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Statutory Legal Guards ($-15.56\text{ pp}$, $171 \to 143$ Correct, Selective Risk $1.79\% \to 18.45\%$):} Disabling subject-aligned fine-bracket checking and \textit{Lex Posterior} supersession maps on the Law branch---reverting to live cross-encoder NLI over the same Tier-1 \texttt{vbpl.vn} passages---flips $28$ hallucinated legal claims from \texttt{CONFIRMED\_FALSE} to \texttt{CONFIRMED\_TRUE} ($25$ in Suite~A, dropping Law accuracy from $100.0\%$ to $50.0\%$, plus $3$ compound legal claims in Suite~C). Specifically, \textit{Numeric\_Distortion} drops from $100.0\%$ to $31.03\%$ ($9/29$) and \textit{Lex\_Posterior} drops to $28.57\%$ ($2/7$). Because these flips are committed binary false negatives, selective risk rises more than tenfold from $1.79\%$ to $18.45\%$.
+    \item \textbf{Symbolic Math SymPy CAS \& Analytic Graph Verification ($-10.00\text{ pp}$, $171 \to 153$ Correct, Selective Risk $1.79\% \to 12.50\%$):} Disabling SymPy algebraic ratio equivalence ($\rho(E, C)$) and live derivative/asymptote evaluation while retaining pedagogical lexicon rules isolates the ceiling of non-algebraic rules. Lexicon contrast still resolves $7/7$ \textit{Lexical\_Math\_Contrast} items ($100.0\%$), but without SymPy, \textit{Symbolic\_Formula\_Error} drops from $100.0\%$ to $40.0\%$ ($4/10$), \textit{KG\_Constant\_Error} drops to $25.0\%$ ($1/4$), and \textit{Multimodal\_Graph} drops from $100.0\%$ to $12.5\%$ ($1/8$), losing $18$ claims overall and raising selective risk to $12.50\%$.
+    \item \textbf{Temporal Decay \& CDSI Scope Guard ($-3.33\text{ pp}$, $171 \to 165$ Correct, Abstention $3.45\% \to 6.90\%$):} Notably, disabling temporal supersession pruning, retail rounding tolerance, and CDSI scope checking costs $6$ verdicts ($95.00\% \to 91.67\%$) while keeping selective risk low ($1.85\%$). On $5$ of the $8$ \textit{Temporal\_Supersession} claims (\texttt{N43}--\texttt{N50}), removing the $24\text{-hour}$ staleness filter allows the $2$ week-old articles ($128\text{M VND}$ gold, generating $\widetilde{\text{IS}} > 0$ via numeric contrast) to clash against the $3$ fresh articles ($135\text{M VND}$, $\widetilde{\text{CS}} > \tau$). Conformal consensus detects opposing scores on both sides and refuses to confirm the true price update, converting $5$ valid \texttt{CONFIRMED\_TRUE} claims into non-committed abstentions (\textit{Temporal\_Supersession} drops to $37.5\%$).
+    \item \textbf{Tiered Consensus \& Shingle Deduplication ($-2.22\text{ pp}$, $171 \to 167$ Correct):} Without institutional tier weights ($1.0 / 0.6 / 0.2$) and canonical/shingle deduplication, all $6/6$ syndicated single-origin rumors (\texttt{N37}--\texttt{N42}, gold = \texttt{INSUFFICIENT\_EVIDENCE}) treat two mirrored URLs from one newsroom as independent corroboration and falsely predict \texttt{CONFIRMED\_TRUE} ($0.0\%$ syndication safety), while rescuing $2$ borderline true claims (\texttt{N29\_ROUND\_E5} and \texttt{MC15}) that had abstained under $\tau = \log_2 3$, for a net drop of $-4$ claims.
+    \item \textbf{Split Conformal Calibration ($-1.67\text{ pp}$, $171 \to 168$ Correct, Selective Risk $+92.7\%$ Relative):} Replacing conformal set prediction $\Gamma_{0.05}(x)$ with uncalibrated argmax forces $100.0\%$ binary coverage ($0.0\%$ abstention), pushing weak-evidence and syndicated items ($0 < \widetilde{\text{CS}} < \tau$) into overconfident \texttt{CONFIRMED\_TRUE} errors and raising selective risk from $1.79\%$ to $3.45\%$.
+    \item \textbf{4-Level Vietnamese Micro-Slot Decomposer ($-0.56\text{ pp}$, $171 \to 170$ Correct):} When all other domain verifiers remain active, basic statutory brackets and mathematical antonyms are backed up by the statutory verifier and CGV Layer~3. However, on multi-clause Suite~C claims where a partial hallucination hinges purely on a H\'{a}n-Vi\^{e}t institutional ownership or admission minimal pair (\vn{công lập} vs.\ \vn{tư thục}, \vn{điểm sàn} vs.\ \vn{điểm chuẩn}) without a number clash, only the 4-level micro-slot decomposer catches the error---while also generating proposition-level SW-FActScore and localized span repairs across all compound claims.
+\end{enumerate}
+
+\paragraph{Coverage of baselines and ablations.}
+Three points bound what Table~\ref{tab:main_comparative} and Table~\ref{tab:ablation_study} show.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Baselines.} B1 is plain NLI, B2 adds multi-source retrieval with unweighted voting, and B3 adds tiered consensus. B2 is the retrieve-then-verify baseline in the style of RAG, run with the same local NLI model so that evidence is held fixed. We did not include a generative LLM-with-RAG baseline or a BM25+NLI variant. A generative baseline needs an external API, which conflicts with the offline CPU-only setting, and a lexical retriever changes only which evidence is found, not how it is judged. Both are listed as future work. The reported gains therefore hold against compact NLI baselines and should not be read as superiority over large LLM verifiers.
+    \item \textbf{Ablation coverage.} Six components are removed one at a time: the decomposer, conformal calibration, tiered consensus with deduplication, temporal decay with scope guards, SymPy, and the statutory matrix. Pairwise graph propagation (Section~\ref{subsec:pairwise_graph}) has no row of its own. It acts only on contested multi-source news, a regime the benchmark contains too rarely to measure, and it is covered by unit tests instead of an ablation.
+    \item \textbf{Single-component removal.} Each row removes one module while keeping the others, so interactions between modules, for example conformal calibration over symbolic confidences, are not measured.
+\end{itemize}
+
+\subsection{What changes when a reader changes a news source profile?}
+\label{subsec:news_profile_example}
+In a controlled check of the source-weighting function, we held the outlet and its historical record fixed, with no local feedback adjustments. In the continuous weighting function, the default weight for \texttt{vnexpress.net} was $0.6824$. Setting the outlet to the highest trust tier gave a weight of $1.0$, choosing the lowest active tier gave $0.2$, and blocking the outlet gave $0$. Thus the same report can contribute more, less, or no evidence when readers choose different profiles. These values demonstrate how the setting works. They are source weights and do not measure the outlet's probability of being correct. A study comparing reader groups and checking how often profiles improve real news decisions is left for future work.
+
+\paragraph{Fixed reports across profiles (RQ5).} The paired test isolates the effect of source tiers on the news decision. Each cell reports support and opposition before decision overrides, followed by the final verdict. Each row holds the reports fixed. A gives the supporting outlets higher trust, B gives the opposing outlets higher trust, and C assigns every outlet Tier 2.
+
+\begin{table}[H]
+\centering
+\caption{News source sensitivity for one synthetic claim (RQ5). Each entry gives support / opposition and the final verdict.}
+\label{tab:trust_paired}
+\small
+\begin{tabularx}{\textwidth}{l Y Y Y}
+\toprule
+Evidence & Profile A & Profile B & Profile C \\
+\midrule
+Support only & 1.585 / 0.000 \newline True & 0.317 / 0.000 \newline Insufficient & 0.951 / 0.000 \newline Insufficient \\
+Opposition only & 0.000 / 0.317 \newline Insufficient & 0.000 / 1.585 \newline False & 0.000 / 0.951 \newline False \\
+Mixed & 1.585 / 0.317 \newline Contested & 0.317 / 1.585 \newline Contested & 0.951 / 0.951 \newline Contested \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With supporting reports alone, only A reached the consensus threshold. With opposing reports alone, B and C both returned false. Profile C illustrates an asymmetry in the decision rule. Two independent Tier 2 refutations with no support triggered the explicit refutation rule at 0.951. The same score from two supporting sources fell below the ordinary threshold and yielded insufficient evidence.
+
+With all four reports present, switching from A to B reversed the stronger side. All profiles still returned contested. These runs demonstrate sensitivity to tier settings. They cannot establish which profile is more accurate, how often readers disagree or whether personalization improves real-world decisions.
+
+\subsection{Label Coverage and Source Weight Updates}
+\label{subsec:conformal_eval}
+
+We used one group of Suite~A topics to set the threshold and a different group to measure the result. Table~\ref{tab:conformal_sweep} shows how often the correct label was in the prediction set, how often the set gave one answer, and how often that answer was wrong. The topic groups were chosen before scoring the examples. Since the claims come from a curated benchmark, the table describes performance on this split. A study with live news and different source profiles would require fresh coverage measurements.
+
+\begin{table}[htbp]
+\centering
+\caption{Label coverage on the Suite A topic split (63 calibration cases and 81 test cases with binary labels).}
+\label{tab:conformal_sweep}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Target} & \textbf{Score cutoff} & \textbf{Label coverage} & \textbf{Empty sets} & \textbf{Definite answers} & \textbf{Wrong definite answers} & \textbf{Error rate among definite answers} \\
+\midrule
+99.00\% & 1.0000 & 100.00\% & 0 & 0 & 0 & -- \\
+97.00\% & 0.5822 & 100.00\% & 0 & 81 & 0 & 0.00\% \\
+\textbf{95.00\%} & \textbf{0.5822} & \textbf{100.00\%} & \textbf{0} & \textbf{81} & \textbf{0} & \textbf{0.00\%} \\
+90.00\% & 0.5822 & 100.00\% & 0 & 81 & 0 & 0.00\% \\
+85.00\% & 0.5822 & 100.00\% & 0 & 81 & 0 & 0.00\% \\
+80.00\% & 0.5822 & 100.00\% & 0 & 81 & 0 & 0.00\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At the 95\% target, the prediction set contained the correct label for 81 of 81 claims (100.00\%). It gave 81 definite answers, of which 0 were wrong (0.00\% of definite answers). A dash in the table indicates an undefined error rate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_4_conformal_calibration.png}
+\caption{(a) Measured label coverage and error among definite answers. (b) Simulated source weights over 30 feedback rounds.}
+\label{fig:conformal_calibration}
+\end{figure}
+
+A prediction set containing both labels always covers a binary reference label and gives the reader no definite answer. An empty set also leaves the decision open, and counts as a coverage miss. These outcomes explain why coverage and decision rate are reported together. The full verifier also uses rules specific to law, mathematics, and news, so its decision rate in the main comparison can differ from the sweep.
+
+Figure~\ref{fig:conformal_calibration}(b) illustrates a different idea. In the simulation, a new source with a good record earns more weight as observations accumulate, while a source with repeated errors loses weight. Prior information makes the first few observations count less than a sustained pattern.
+
+\subsection{Hyperparameter Sensitivity Surfaces and Phase Transitions}
+\label{subsec:sensitivity_sweeps}
+
+Table~\ref{tab:sensitivity_sweeps} and Figure~\ref{fig:sensitivity_surfaces}(a--c) report grid sweeps across $\tau$, $k_{\text{sh}}$, and $\varepsilon_{\text{round}}$ on Suite~A ($N = 150$).
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity analysis of consensus threshold $\tau$, Bayesian shrinkage $k_{\text{sh}}$, and rounding tolerance $\varepsilon_{\text{round}}$. Default settings are bolded.}
+\label{tab:sensitivity_sweeps}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c c c | c c | c c c}
+\toprule
+\textbf{Sweep A: $\tau$} & \textbf{News Acc.} & \textbf{Synd.\ Safe} & \textbf{Sweep B: $k_{\text{sh}}$} & \textbf{1-Outlier Shock $\downarrow$} & \textbf{Sweep C: $\varepsilon_{\text{round}}$} & \textbf{Fuel Recall} & \textbf{Bound.\ Prec.} \\
+\midrule
+$\tau = 0.80$ & $96.00\%$ & $66.67\%$ & $k_{\text{sh}} = 1$ & $0.2775$ & $0.00\%$ & $0.0\%$ & $40.0\%$ \\
+$\tau = 1.00$ & $100.00\%$ & $100.00\%$ & $k_{\text{sh}} = 3$ & $0.1387$ & $0.05\%$ & $100.0\%$ & $60.0\%$ \\
+$\tau = 1.20$ & $100.00\%$ & $100.00\%$ & $k_{\text{sh}} = 5$ & $0.0925$ & $0.10\%$ & $100.0\%$ & $80.0\%$ \\
+\textbf{$\tau = \log_2 3 \approx 1.585$} & \textbf{$100.00\%$} & \textbf{$100.00\%$} & \textbf{$k_{\text{sh}} = 10$} & \textbf{$0.0505$} & \textbf{$0.15\%$} & \textbf{$100.0\%$} & \textbf{$100.0\%$} \\
+$\tau = 2.00$ & $12.00\%$ & $100.00\%$ & $k_{\text{sh}} = 20$ & $0.0264$ & $0.30\%$ & $100.0\%$ & $80.0\%$ \\
+$\tau = 2.50$ & $12.00\%$ & $100.00\%$ & $k_{\text{sh}} = 50$ & $0.0109$ & $0.50\%$ & $100.0\%$ & $60.0\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_7_sensitivity_surfaces.png}
+\caption{Hyperparameter sensitivity curves across (a) consensus threshold $\tau \in [0.80, 2.50]$ showing the safe operating plateau shaded in blue, (b) Empirical Bayes shrinkage strength $k_{\text{sh}} \in [1, 50]$ vs.\ single-outlier weight shock $|\Delta w|$, and (c) relative retail rounding tolerance $\varepsilon_{\text{round}} \in [0.00\%, 0.50\%]$.}
+\label{fig:sensitivity_surfaces}
+\end{figure}
+
+Figure~\ref{fig:sensitivity_surfaces} illustrates three sharp structural transitions:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.24em]
+    \item \textbf{Threshold $\tau$ Plateau (Panel~a):} At $\tau = 0.80$, canonical editorial grouping still merges exact newsroom aliases (\texttt{cand.vn}/\texttt{cand.com.vn} and \texttt{plo.vn}/\texttt{tuoitre.vn}), but a single high-credibility Tier-2 report ($\log_2(1 + 0.82) = 0.86 \ge 0.80$) crosses confirmation alone on remaining weak items, admitting $2/6$ syndicated rumors ($66.67\%$ safety, $96.00\%$ News accuracy). Across $\tau \in [1.00, 1.585]$ (with $m_{\min} = 2$), both News accuracy and syndication safety remain at $100.0\%$. Above $\tau = 2.00$, even three agreeing outlets ($\log_2(1 + 2.42) = 1.77 < 2.00$) fail to confirm, dropping News accuracy to $12.00\%$ (labeling only the $6/50 = 12\%$ \texttt{INSUFFICIENT\_EVIDENCE} items correctly while abstaining on all $44$ binary claims).
+    \item \textbf{Shrinkage $k_{\text{sh}}$ Elbow (Panel~b):} Single-outlier drift scales as $|\Delta w| = W_{\text{prior}}/(1 + k_{\text{sh}})$, dropping from $0.2775$ at $k_{\text{sh}} = 1$ to $0.0505$ at the elbow $k_{\text{sh}} = 10$, whereas $k_{\text{sh}} = 50$ slows adaptation excessively.
+    \item \textbf{Tolerance $\varepsilon_{\text{round}}$ Peak (Panel~c):} Strict equality ($\varepsilon_{\text{round}} = 0.00\%$) yields $0\%$ recall on rounded retail fuel prices ($20,850$ vs.\ $20,857\text{ VND/L}$), while $\varepsilon_{\text{round}} \ge 0.30\%$ excuses genuine $40\text{--}80\text{ VND/L}$ errors ($60\text{--}80\%$ boundary precision), making $\varepsilon_{\text{round}} = 0.15\%$ the unique joint optimum ($100\%$ recall, $100\%$ precision).
+\end{itemize}
+
+To ground these aggregate curves in concrete examples, Section~\ref{sec:blind_validation} first stress-tests generalization under a freeze-then-score out-of-template protocol before Section~\ref{sec:case_studies} walks step by step through six end-to-end case studies.
+
+% ---------------------------------------------------------
+\section{Freeze-Then-Score Out-of-Template Generalization and Guard Upgrade}
+\label{sec:blind_validation}
+
+Because DD-MSV's ten micro-slots and statutory fine matrices were authored alongside Suites~A--C (Section~\ref{par:selection_protocol}), a critical scientific question is how the framework behaves when evaluated \textit{blindly} on unseen statutory articles and textbook theorems drafted directly from primary texts rather than from benchmark perturbation templates. To answer this rigorously without post-hoc tuning, we enforced a cryptographic \textbf{freeze-then-score protocol} (Appendix~\ref{app:repro_cli}): prior to inference, a SHA-256 manifest locks all verifier source files and the evaluation dataset, and the runner aborts if any byte changes. Alongside exact Clopper--Pearson binomial intervals \cite{clopper1934use} and Wilson intervals \cite{wilson1927probable}, we compute $2,000$-replicate percentile bootstrap $95\%$ confidence intervals \cite{efron1979bootstrap} (seed $20261226$) for accuracy, Macro-$F_1$, and ECE, plus exact two-sided McNemar $p$-values \cite{mcnemar1947note}.
+
+We conducted two sequential stages:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Stage 1 --- Diagnostic Frozen Probe (\texttt{blind\_v0}, $N = 39$: $20$ Law, $19$ Math):} Claims were drafted directly from the Labor Code 2019 (annual leave, probation, overtime, working hours, maternity, notice periods), Civil Code 2015, Marriage and Family Law 2014, and Grade~10--12 Mathematics textbooks ($20$ true, $19$ false). Executing frozen \texttt{DD-MSV} \textit{once} exposed a sharp generalization drop: accuracy fell to $66.67\%$ ($26/39$, Clopper--Pearson $95\%$ CI $[49.78, 80.91]\%$), statistically indistinguishable from B1 ($58.97\%$, McNemar $p = 0.5078$). Crucially, $12$ of $13$ errors were \textit{false confirmations} ($12/19$ false claims predicted \texttt{CONFIRMED\_TRUE}): when a claim altered an unlisted statutory number (e.g., $15$ vs.\ $12$ annual-leave days) against a single Tier-1 \texttt{vbpl.vn} passage with $>85\%$ lexical overlap, no curated micro-slot fired and Tier-1 \textit{Lex Superior} confirmed the NLI entailment shortcut.
+    \item \textbf{Stage 2 --- Principled Guard Upgrade (\texttt{DD-MSV-CG}) and Fresh Frozen Validation (\texttt{blind\_v1}, $N = 52$: $24$ Law, $28$ Math):} Rather than writing provision-specific rules for \texttt{blind\_v0} (which is immediately retired to development diagnostics after inspection), we implemented the domain-agnostic \textit{QuanTemp}-inspired quantity, SymPy equation, and comparator consistency guard (\texttt{DD-MSV-CG}, Section~\ref{subsec:pairwise_graph}), verified zero regressions across all $180$ primary claims ($171/180$ unchanged), and then authored a \textit{fresh} $52$-claim dataset (\texttt{blind\_v1}, $26$ true and $26$ false pairs across new Labor/Civil provisions and Trigonometry/Calculus/Vieta identities, intentionally including non-numeric deontic and prose-formula traps). We froze all $11$ code/data SHA-256 hashes and executed a single blind pass.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Freeze-then-score evaluation on out-of-template statutory and mathematical benchmarks (\texttt{blind\_v0} diagnostic probe, $N=39$; and \texttt{blind\_v1} fresh frozen validation, $N=52$). Intervals report exact $95\%$ Clopper--Pearson bounds for accuracy and $2,000$-replicate bootstrap $95\%$ CIs for Macro-$F_1$ and ECE.}
+\label{tab:blind_validation}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{l c c c c c c c}
+\toprule
+\textbf{Set \& Method} & \textbf{Correct} & \textbf{Acc.\ [Exact 95\% CP CI]} & \textbf{Macro-$F_1$ [Boot 95\% CI]} & \textbf{False Conf.} & \textbf{ECE $\downarrow$ [Boot 95\% CI]} & \textbf{Law / Math} & \textbf{McNemar $p$ vs.\ B1} \\
+\midrule
+\multicolumn{8}{l}{\textit{Stage 1: Frozen Diagnostic Probe \texttt{blind\_v0} ($N = 39$; retired to dev after revealing unlisted-provision blind spot)}} \\
+B1: Neural NLI Top-1 & $23/39$ & $58.97\%$ [$42.10, 74.43$] & $49.35\%$ [$33.33, 64.96$] & $16/19$ ($84.2\%$) & $21.55\%$ [$9.60, 35.87$] & $63.2\% / 55.0\%$ & Ref. \\
+B2: Multi-Source RAG+NLI & $22/39$ & $56.41\%$ [$39.62, 72.19$] & $30.16\%$ [$18.93, 44.30$] & $16/19$ ($84.2\%$) & $22.26\%$ [$10.74, 36.19$] & $63.2\% / 50.0\%$ & $1.0000$ \\
+B3: Tiered TSCV+NLI & $22/39$ & $56.41\%$ [$39.62, 72.19$] & $30.16\%$ [$18.93, 44.30$] & $16/19$ ($84.2\%$) & $31.26\%$ [$17.56, 45.77$] & $63.2\% / 50.0\%$ & $1.0000$ \\
+DD-MSV (Frozen v0) & $26/39$ & $66.67\%$ [$49.78, 80.91$] & $63.18\%$ [$46.19, 78.42$] & $12/19$ ($63.2\%$) & $27.64\%$ [$12.62, 43.00$] & $57.9\% / 75.0\%$ & $0.5078$ \\
+DD-MSV-CG (Dev Replay) & \textbf{$35/39$} & \textbf{$89.74\%$} [$75.78, 97.13$] & \textbf{$89.68\%$} [$79.37, 97.43$] & \textbf{$3/19$} ($15.8\%$) & \textbf{$3.92\%$} [$0.54, 14.18$] & $84.2\% / 95.0\%$ & $0.0042$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Stage 2: Fresh Frozen Out-of-Template Validation \texttt{blind\_v1} ($N = 52$; single run after SHA-256 freeze)}} \\
+B1: Neural NLI Top-1 & $33/52$ & $63.46\%$ [$48.96, 76.38$] & $57.83\%$ [$42.99, 70.93$] & $19/26$ ($73.1\%$) & $17.11\%$ [$6.81, 29.74$] & $58.3\% / 67.9\%$ & Ref. \\
+B2: Multi-Source RAG+NLI & $33/52$ & $63.46\%$ [$48.96, 76.38$] & $57.83\%$ [$42.99, 70.93$] & $19/26$ ($73.1\%$) & $16.72\%$ [$6.48, 29.40$] & $58.3\% / 67.9\%$ & $1.0000$ \\
+B3: Tiered TSCV+NLI & $33/52$ & $63.46\%$ [$48.96, 76.38$] & $57.83\%$ [$42.99, 70.93$] & $19/26$ ($73.1\%$) & $24.54\%$ [$12.56, 37.88$] & $58.3\% / 67.9\%$ & $1.0000$ \\
+DD-MSV (Frozen v1) & $36/52$ & $69.23\%$ [$54.90, 81.28$] & $66.01\%$ [$51.75, 78.76$] & $16/26$ ($61.5\%$) & $25.12\%$ [$13.38, 38.31$] & $58.3\% / 78.6\%$ & $0.5488$ \\
+\textbf{DD-MSV-CG (Frozen v1)} & \textbf{$46/52$} & \textbf{$88.46\%$} [\textbf{$76.56, 95.65$}] & \textbf{$88.31\%$} [\textbf{$78.46, 96.13$}] & \textbf{$6/26$} ($23.1\%$) & \textbf{$5.31\%$} [\textbf{$0.21, 14.94$}] & \textbf{$83.3\% / 92.9\%$} & \textbf{$0.00098$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:blind_validation} yields three important methodological conclusions:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Honest Exposure of Template Overfitting:} Unguarded \texttt{DD-MSV} drops from $95.00\%$ on Suites~A+C to $66.67\%$ on \texttt{blind\_v0} and $69.23\%$ on \texttt{blind\_v1}, proving that slot-only deterministic rules do not automatically generalize to unlisted statutory articles when Tier-1 single-passage evidence shares high surface overlap with a distorted claim.
+    \item \textbf{Statistically Significant Recovery on Fresh Frozen Claims:} On \texttt{blind\_v1} ($N = 52$), \texttt{DD-MSV-CG} reaches $88.46\%$ accuracy (Clopper--Pearson $95\%$ CI $[76.56, 95.65]\%$), Macro-$F_1 = 88.31\%$, and $\text{ECE} = 5.31\%$, outperforming B1--B3 ($63.46\%$; $14$ wins vs.\ $1$ loss, exact McNemar $p = 9.77 \times 10^{-4}$) and unguarded \texttt{DD-MSV} ($69.23\%$; $10$ wins vs.\ $0$ losses, exact McNemar $p = 1.95 \times 10^{-3}$) while cutting false confirmations from $16/26$ to $6/26$.
+    \item \textbf{Transparent Remaining Boundaries:} Auditing the $6$ remaining errors of \texttt{DD-MSV-CG} on \texttt{blind\_v1} confirms zero false rejections of true claims ($26/26$ true claims confirmed) and pinpoints the exact boundary of surface-free structural checks: $2$ errors (\texttt{VL06}, \texttt{VL20}) involve the Vietnamese unit \vn{năm} (years), intentionally excluded from the guard's unit regex to avoid calendar-year collisions; $2$ errors (\texttt{VL16}, \texttt{VL18}) are pure deontic/authority reversals without numbers (\vn{không được giữ} $\to$ \vn{được phép giữ}; \vn{do người đại diện} $\to$ \vn{tự mình xác lập}); and $2$ errors (\texttt{VM08}, \texttt{VM24}) express mathematical results in Vietnamese prose (\vn{là $x^2 + C$}, \vn{chu kì $\pi$}) without an explicit $\text{LHS} = \text{RHS}$ sign. Moreover, both \texttt{blind\_v0} and \texttt{blind\_v1} currently carry single-annotator provisional labels under supplied-evidence protocol (excluding dated live News retrieval); the dual-annotator Cohen's $\kappa$ adjudication workflow is provided in Appendix~\ref{app:repro_cli}.
+\end{itemize}
+
+% ---------------------------------------------------------
+\section{Qualitative Case Studies}
+\label{sec:case_studies}
+
+\newcommand{\strike}[1]{\tikz[baseline=(X.base)]{\node[inner sep=0pt] (X) {#1};\draw[red!75!black,line width=0.65pt] (X.west) -- (X.east);}}
+
+Each case study below reports the exact Vietnamese input, retrieved evidence, live neural baseline probabilities from \texttt{nli-MiniLM2-L6-H768}, step-by-step intermediate values inside DD-MSV, and final output.
+
+\subsection{Case Study 1: Statutory Law Supersession and Minimum-Edit Span Repair (Cases L02 and L07)}
+\label{subsec:cs_law}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.24em]
+    \item \textbf{Input Claims:} \texttt{L02} (\vn{``Năm 2025, theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ chỉ bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng.''}) and \texttt{L07} (\vn{``Theo Nghị định 168/2024/NĐ-CP, tài xế xe ô tô vượt đèn đỏ chỉ bị phạt tiền từ 4 triệu đến 6 triệu đồng như quy định cũ.''}).
+    \item \textbf{Authoritative Tier-1 Evidence (\textmd{\texttt{vbpl.vn}}, $w = 1.00$):} Decree 168/2024/ND-CP (effective 01/01/2025) sets red-light fines at $4,000,000\text{--}6,000,000\text{ VND}$ for motorcycles and $18,000,000\text{--}20,000,000\text{ VND}$ for cars.
+    \item \textbf{Why Neural Baselines Fail on 6 of 7 \textit{Lex Posterior} Cases:} Although B1 catches \texttt{L02} ($p_{\text{contra}} = 0.7754$), on \texttt{L07} live \texttt{nli-MiniLM2} outputs $p_{\text{entail}} = 0.7087$, $p_{\text{contra}} = 0.2351$, $p_{\text{neutral}} = 0.0562$, causing B1, B2, and B3 to falsely certify \textbf{CONFIRMED\_TRUE}.
+    \item \textbf{DD-MSV Step-by-Step Execution ($10.0\text{--}11.0\text{ ms}$ on CPU):}
+    \begin{enumerate}[leftmargin=1.4em,itemsep=0.18em]
+        \item \textit{Routing \& Unit Canonicalization:} Routed to \texttt{VN\_Law.\allowbreak Traffic\_Decree168}; colloquial \vn{4 triệu đến 6 triệu đồng} normalizes to $[4.0 \times 10^6, 6.0 \times 10^6]\text{ VND}$ and \vn{800.000 đồng đến 1.000.000 đồng} to $[8.0 \times 10^5, 1.0 \times 10^6]\text{ VND}$.
+        \item \textit{Subject-Aligned Interval Check:} Binding vehicle subjects (\vn{xe máy} in \texttt{L02}; \vn{xe ô tô} in \texttt{L07}) yields disjoint intervals $[0.8\text{M}, 1.0\text{M}] \cap [4.0\text{M}, 6.0\text{M}] = \emptyset$ and $[4.0\text{M}, 6.0\text{M}] \cap [18.0\text{M}, 20.0\text{M}] = \emptyset$ ($\widetilde{\text{CS}} = 0.00, \widetilde{\text{IS}} = 1.1375$, Tier-1 \textit{Lex Superior} override).
+        \item \textit{Verdict \& Inline Span Repair:} Outputs \textbf{CONFIRMED\_FALSE} ($96.0\%$ confidence, $\text{SW-FActScore} = 0.0\%$) and emits the exact span repair on \texttt{L02} anchored to \texttt{vbpl.vn} (Tier~1):
+        \begin{quote}
+        \small\vn{Năm 2025, theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ chỉ bị phạt tiền} \strike{\vn{từ 800.000 đồng đến 1.000.000 đồng}} \textbf{\vn{từ 4.000.000 đồng đến 6.000.000 đồng}}.
+        \end{quote}
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Case Study 2: Deontic Polarity Reversal on Citizen Identification Law (Case N08)}
+\label{subsec:cs_polarity}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.24em]
+    \item \textbf{Input Claim:} \vn{``Theo quy định mới, nhà nước cấm cấp thẻ căn cước cho tất cả công dân dưới 14 tuổi trên toàn quốc.''} (Claims a nationwide ban on issuing ID cards to citizens under age $14$.)
+    \item \textbf{Retrieved Evidence:} Tier-1 \texttt{mps.gov.vn} ($w = 1.00$) and Tier-2 \texttt{cand.com.vn} ($w = 0.817$) state: \vn{``Theo quy định mới, công dân dưới 14 tuổi trên toàn quốc được cấp thẻ căn cước theo nhu cầu.''}
+    \item \textbf{Why Neural Baselines Fail:} With $15$ of $18$ words matching verbatim (including age integer $14$), \texttt{nli-MiniLM2} outputs $p_{\text{entail}} = 0.7766$, $p_{\text{contra}} = 0.1757$, $p_{\text{neutral}} = 0.0477$, causing B1--B3 to falsely output \textbf{CONFIRMED\_TRUE}.
+    \item \textbf{DD-MSV Step-by-Step Execution ($8.23\text{ ms}$ on CPU):} Predicate contrast aligns action \vn{cấp thẻ căn cước} and detects deontic opposition between prohibitive \vn{cấm} ($-1$) and permissive passive \vn{được cấp ... theo nhu cầu} ($+1$). Because retail rounding tolerance applies solely to non-identical rounded decimals rather than exact integers ($14 = 14$), both independent canonical sources (\texttt{mps.gov.vn} and \texttt{cand.vn}) register \texttt{CONTRADICTION}, giving $\widetilde{\text{IS}} = 1.4222$ with Tier-1 + Tier-2 cross-tier corroboration ($n_{\text{ref}} = 2 \ge m_{\min}$) and outputting \textbf{CONFIRMED\_FALSE} ($81.55\%$ confidence).
+\end{itemize}
+
+\subsection{Case Study 3: Editorial Syndication Collapse and Conformal Empty-Set Abstention (Case N38)}
+\label{subsec:cs_news}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.24em]
+    \item \textbf{Input Claim:} \vn{``Đề xuất thí điểm lắp đặt cảm biến cảnh báo ngập nước tự động tại các cổng trường tiểu học.''} (Retrieved solely from \texttt{cand.com.vn} and \texttt{cand.vn}, with zero Tier-1 ministry sources.)
+    \item \textbf{Why Baselines B1 \& B2 Fail:} B1 predicts \textbf{CONFIRMED\_TRUE} ($p_{\text{entail}} = 0.7665$), and unweighted RAG (B2) counts two URLs without recognizing that \texttt{cand.com.vn} is an alias of the same \texttt{cand.vn} editorial office.
+    \item \textbf{DD-MSV Step-by-Step Execution ($10.10\text{ ms}$ on CPU):} Trigram shingle containment ($\text{Sim} = 1.00 \ge 0.65$) and canonical editorial mapping collapse both URLs into $n_{\text{sup}} = 1 < m_{\min} = 2$ unique newsroom, giving $\widetilde{\text{CS}} = \log_2(1 + 0.817) = 0.8613 < \tau = 1.5850$ and $\widetilde{\text{IS}} = 0.00$. Using the Suite~A calibrated quantile $\hat{q}_{0.95} = 0.5822$ (Table~\ref{tab:conformal_sweep}; runtime default $\hat{q}_{0.95} = 0.5000$) yields $s(x, \text{TRUE}) = 1 - \frac{0.8613}{2.4463} = 0.6479 > 0.5822$ and $s(x, \text{FALSE}) = 1.0000 > 0.5822$, producing empty conformal set $\Gamma_{0.05}(x) = \emptyset$ and safely returning \textbf{INSUFFICIENT\_EVIDENCE} ($82.0\%$ confidence).
+\end{itemize}
+
+\subsection{Case Study 4: Volatile Commodity Pricing and Temporal Supersession Filtering (Case N43)}
+\label{subsec:cs_temporal}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.24em]
+    \item \textbf{Input Claim:} \vn{``Giá vàng miếng SJC hôm nay tăng mạnh lên mức 135 triệu đồng/lượng.''}
+    \item \textbf{Retrieved Evidence (5 Snippets):} Three fresh dispatches ($1\text{--}3\text{ h}$ old on \texttt{nhandan.vn}, \texttt{vnexpress.net}, \texttt{vietnamnet.vn}) quoting $135\text{M VND/tael}$, plus two archived articles ($168\text{ h}$ and $192\text{ h}$ old on \texttt{tuoitre.vn}, \texttt{tienphong.vn}) quoting $128\text{M VND/tael}$.
+    \item \textbf{DD-MSV Step-by-Step Execution ($12.02\text{ ms}$ on CPU):} Temporal marker \vn{hôm nay} + commodity \vn{giá vàng miếng SJC} classifies the query as \texttt{VOLATILE} ($T_{\text{stale}} = 24\text{ h}$, $T_{1/2} = 12\text{ h}$). Without temporal pruning (\texttt{ABL\_NO\_\allowbreak TEMPORAL\_SCOPE}), numeric contrast flags $135\text{M} \neq 128\text{M}$ ($5.47\%$ gap) on the week-old articles, creating conflicting $\widetilde{\text{IS}} > 0$ against $\widetilde{\text{CS}} > 0$ and forcing abstention. Full DD-MSV prunes both $> 24\text{ h}$ snippets as \texttt{SUPERSEDED} and applies exponential decay $2^{-\Delta t / 12}$ across $\Delta t \in \{1, 2, 3\}\text{ h}$, obtaining $\widetilde{\text{CS}} = 1.7742 \ge \tau = 1.5850$, $\widetilde{\text{IS}} = 0.00$, and confirming \textbf{CONFIRMED\_TRUE} ($83.49\%$ confidence).
+\end{itemize}
+
+\subsection{Case Study 5: Symbolic Pole and Limit Proof on Rational Function Graphs (Case M46)}
+\label{subsec:cs_math}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.24em]
+    \item \textbf{Input Claim:} \vn{``Đồ thị hàm số} $y = (3x - 2)/(x + 2)$ \vn{có đường tiệm cận đứng} $x = 2$ \vn{và tiệm cận ngang} $y = 3$\vn{.''}
+    \item \textbf{Why Neural Baselines Fail:} Live \texttt{nli-MiniLM2} outputs $p_{\text{entail}} = 0.8860$, $p_{\text{contra}} = 0.0906$, $p_{\text{neutral}} = 0.0234$ (\textbf{CONFIRMED\_TRUE}), overlooking the missing minus sign on $x = -2$.
+    \item \textbf{DD-MSV Step-by-Step Execution ($98.13\text{ ms}$ on CPU):} CGV Layer~0 parses $f(x) = \frac{3x-2}{x+2}$ into SymPy, solves $x + 2 = 0 \implies x_{\text{pole}} = -2$ with non-vanishing numerator $3(-2)-2 = -8 \neq 0$ ($\lim_{x \to -2^{\pm}}|f(x)| = +\infty$), and verifies $\lim_{x \to \pm\infty} f(x) = 3$. Detecting $x_{\text{pole}} = -2 \neq 2$ (where $f(2) = 1$ is finite), DD-MSV outputs \textbf{CONFIRMED\_FALSE} ($96.0\%$ confidence, $\widetilde{\text{IS}} = 2.00$) with an explicit symbolic proof trace.
+\end{itemize}
+
+\subsection{Case Study 6: Multi-Clause Half-Truth (Case MC12) and Out-of-Scope STEM Boundary (Case tb\_041)}
+\label{subsec:cs_mixed}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.24em]
+    \item \textbf{Part A --- Socio-Educational Half-Truth (\textmd{\texttt{MC12}}, $14.52\text{ ms}$):} Input combines a valid MOET exam-date clause (\vn{hai ngày 26 và 27/6}) with a fabricated private-school mandate (\vn{miễn toàn bộ học phí đã chính thức áp dụng bắt buộc cho tất cả các trường tư thục}). While B1 predicts \textbf{CONFIRMED\_TRUE} ($p_{\text{entail}} = 0.7888$), DD-MSV segments the conjunction (\vn{, đồng thời}) into $a_1$ (\textmd{\texttt{TRUE}}, $\omega_1 = 1.5$) and $a_2$ (\textmd{\texttt{FALSE}}, $\omega_2 = 1.5$), where H\'{a}n-Vi\^{e}t slot \textmd{\texttt{SCHOOL\_\allowbreak PUBLIC\_VS\_PRIVATE}} (\vn{công lập} vs.\ \vn{tư thục}) and gated CDSI ($\mathcal{L}_{\text{cond}} = 1.0 \implies \text{CDSI} = 80.0$) both fire, yielding $\text{SW-FActScore} = 50.0\%$ (\textmd{\texttt{HALF\_TRUTH\_\allowbreak PARTIAL\_HALLUCINATION}}) and overall verdict \textbf{CONFIRMED\_FALSE} ($81.65\%$ confidence).
+    \item \textbf{Part B --- Out-of-Scope Physics Boundary (\textmd{\texttt{tb\_041}}, $78.8\text{ ms}$):} Input states Newton's Second Law ($a \propto F/m$). SQLite retrieval over the Mathematics-only DB returns a Grade~11 sine-periodicity passage with anisotropic similarity $\cos = 0.6704$. Comparing the two unrelated STEM sentences, B1 scores $p_{\text{contra}} = 0.6199 \ge 0.50$ and falsely labels Newton's Second Law \textbf{CONFIRMED\_FALSE}. CGV finds zero symbolic equations, zero mathematical KG triples, and $p_{\text{contra}} = 0.6199 < \theta_{\text{fact}} = 0.85$, safely abstaining (\textbf{OUT\_OF\_SCOPE / INSUFFICIENT\_EVIDENCE}).
+\end{itemize}
+
+Section~\ref{sec:discussion} synthesizes these quantitative and qualitative findings into a balanced discussion of empirical strengths, concrete error modes, and system limitations.
+
+% ---------------------------------------------------------
+\section{Discussion: Key Strengths, Error Analysis, and System Limitations}
+\label{sec:discussion}
+
+\subsection{Synthesis of Empirical Strengths Against Requirements R1--R5}
+\label{subsec:strengths}
+
+The benchmark results address R1 through R4. The paired profile test addresses R5 separately.
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.28em]
+    \item \textbf{High Precision on Domain-Specific Structural Perturbations (Requirement~R1):} Across $230$ claims, DD-MSV raises the mixed-protocol success rate from $43.91\%$ (standalone NLI) to $95.65\%$ ($220/230$), resolving neural lexical-overlap blind spots on statutory fine intervals ($100.0\%$ vs.\ $17.24\%$), \textit{Lex Posterior} supersession ($100.0\%$ vs.\ $14.29\%$), Vietnamese deontic polarity reversals ($100.0\%$ vs.\ $0.0\%$), and symbolic/graph mathematics ($100.0\%$ vs.\ $12.5\text{--}20.0\%$).
+    \item \textbf{Localization (Requirement~R2).} The system detected 10 of 13 half-truths and exactly located the error in 3 of 16 annotated claims. Detection and localization require separate evaluation.
+    \item \textbf{Resilience Against Syndicated Echo Chambers and Out-of-Scope False Alarms (Requirement~R3):} Combining Broder trigram containment, canonical newsroom grouping, asymmetric curriculum safety gating ($\theta_{\text{fact}} = 0.85$), and split conformal calibration ($\alpha = 0.05$) yields $100.0\%$ rejection of syndicated single-origin rumors, cuts out-of-scope STEM false alarms from $90.0\%$ to $0.0\%$, and lets the system leave weak evidence unresolved. The prediction-set results are reported in Section~\ref{subsec:conformal_eval}.
+    \item \textbf{Edge execution (Requirement~R4).} Section~\ref{subsec:latency_eval} reports measured backend times and the limitations of offline retrieval.
+    \item \textbf{Personalized source trust (R5).} In the paired test, changing tiers altered the verdict for one-sided reports. With conflicting reports the scores changed while the verdict remained contested.
+\end{enumerate}
+
+\subsection{Complete Root-Cause Audit of All 10 Non-Exact Predictions (\texorpdfstring{$220 / 230$}{220/230})}
+\label{subsec:error_analysis}
+
+A transparent evaluation must explain \textit{precisely why} DD-MSV erred or abstained on the remaining $10$ claims out of $230$ ($1$ in Suite~A, $1$ in Suite~B, and $8$ in Suite~C). Notably, \textbf{$7$ of these $10$ non-exact outputs are conservative abstentions (\textmd{\texttt{INSUFFICIENT\_EVIDENCE}}) rather than wrong binary commitments}, leaving only \textbf{$3$ binary misclassifications across all $230$ claims ($1.30\%$ binary error rate across protocols)}. Grouping all $10$ cases by root cause reveals four concrete technical boundaries:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Conservative Abstention Under Lexical Dilution on Long or Pragmatic Claims (N29\_ROUND\_E5, MC13, MC15, MC19, MC20 --- 5 Safe Abstentions):} In \texttt{N29\_ROUND\_E5} and \texttt{MC15} (true compound GDP + unemployment claim), terse ministerial snippet wording dipped slightly below the news matcher's length-gated lexical overlap cutoff ($0.25$), leaving only Tier-2 support below $\tau = \log_2(3)$ and triggering \texttt{INSUFFICIENT\_EVIDENCE}. Similarly, in \texttt{MC13}, \texttt{MC19}, and \texttt{MC20}, conversational paraphrases without explicit numerical clashes caused one source to score \texttt{NEUTRAL} ($n_{\text{ref}} = 1 < m_{\min} = 2$), deferring safely to \texttt{INSUFFICIENT\_EVIDENCE}.
+    \item \textbf{Colloquial Circumlocution Bypassing Explicit Slot Triggers (MC10 --- 1 Safe Abstention) and Zero False Confirmations on Unseen Patterns:} Claim \texttt{MC10} asserts that when a loan omits a specific interest rate, \vn{``tòa án sẽ cho phép bên cho vay tự ấn định mức lãi tùy ý theo thị trường tự do''} (contrary to the $10\%/\text{year}$ default in Civil Code Article~468(2)). Because \texttt{MC10} avoids stating any percentage figure and uses open-ended vernacular outside the 10 curated micro-slots, no deterministic statutory conflict fires; however, substantive overlap gating withholds entailment and safely defers to \texttt{INSUFFICIENT\_EVIDENCE} rather than guessing \texttt{CONFIRMED\_TRUE}. Evaluating all $14$ primary-suite items that intentionally fall outside our curated micro-slots and textbook KB ($4$ colloquial paraphrases \texttt{MC10}, \texttt{MC19}, \texttt{MC20}, plus \texttt{MC13}, and $10$ out-of-scope STEM claims \texttt{tb\_041}--\texttt{tb\_050}) shows that quorum gating ($\tau = \log_2 3$), asymmetric fallback gating ($\theta_{\text{fact}} = 0.85$), and conformal abstention ($\Gamma_{0.05}(x) = \emptyset$) convert $14/14$ ($100.0\%$, Wilson $95\%$ CI $[78.47, 100.00]\%$) of those cases into \texttt{INSUFFICIENT\_EVIDENCE} / \texttt{OUT\_OF\_SCOPE}. However, as demonstrated by the frozen out-of-template probe in Section~\ref{sec:blind_validation}, this abstention guarantee \textit{does not} hold when a single Tier-1 passage shares high lexical overlap with an unlisted statutory distortion ($12/19$ false confirmations in unguarded \texttt{DD-MSV} on \texttt{blind\_v0}), motivating the generic \textit{QuanTemp}-style consistency guard (\texttt{DD-MSV-CG}, cutting false confirmations to $6/26$ and reaching $88.46\%$ accuracy on \texttt{blind\_v1}) alongside declarative \texttt{.domainpack} updates.
+    \item \textbf{Cross-Subject Numeric Masking in Multi-Vehicle Statutory Sentences (MC02 --- 1 Binary False Negative):} Claim \texttt{MC02} pairs a valid motorcycle helmet fine ($400\text{k--}600\text{k VND}$) with an outdated car red-light fine ($4\text{M--}6\text{M VND}$). Because the consolidated statutory snippet contains $400,000\text{--}600,000$ alongside $18,000,000\text{--}20,000,000$, sentence-level interval matching registered agreement on the first vehicle's bracket before per-vehicle clause re-binding isolated the second vehicle's conflict.
+    \item \textbf{Pure-Prose Geometry Retrieval Noise (tb\_037 --- 1 Safe Abstention) and Formula Boundary Edge Cases (MC26, MC29 --- 2 Binary Errors):} On \texttt{tb\_037} (pure-prose $Oxyz$ distance formula), anisotropic subword similarity ($0.7321$) ranked a short OCR-fragmented exercise line ahead of the clean theorem passage, leading CGV to abstain (\texttt{INSUFFICIENT\_\allowbreak EVIDENCE}). On \texttt{MC26} (conflating local maxima of $y = x^3 - 3x + 1$ with global maximum on $\mathbb{R}$), Layer~0 verified the first clause symbolically ($y' = 3x^2 - 3 = 0$) and returned early before Layer~4 slot \texttt{MATH\_LOCAL\_\allowbreak VS\_GLOBAL\_EXTREMA} checked the second clause. Finally, on \texttt{MC29} (true Law of Cosines $a^2 = b^2 + c^2 - 2\cdot b\cdot c\cdot\cos(A)$), interleaving prose (\vn{ta có}) immediately before $a^2 = \dots$ with explicit asterisks and uppercase $\cos(A)$ caused regex equation-boundary truncation and emitted our sole binary false positive ($1/95 = 1.05\%$ FPR across all true claims).
+\end{enumerate}
+
+\subsection{Broader System Limitations}
+\label{subsec:limitations}
+
+Beyond the specific error patterns audited above, six broader limitations define the scope of the current prototype:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.28em]
+    \item \textbf{Rule--Benchmark Alignment and Out-of-Template Generalization Gap:} Although test claims are strictly disjoint from the $684$ stored atomic facts, the 11 perturbation categories of \textit{VN-HalluBench-150} align closely with DD-MSV's 10 micro-slots. While $14/14$ out-of-scope STEM and colloquial items in Suites~B--C safely abstained, our frozen out-of-template evaluation (Section~\ref{sec:blind_validation}) showed that unguarded DD-MSV drops to $66.67\text{--}69.23\%$ on unseen statutory provisions due to high-overlap Tier-1 entailment shortcuts. Adding the generic quantity and equation consistency guard (\texttt{DD-MSV-CG}) restores frozen accuracy to $88.46\%$ on \texttt{blind\_v1} ($46/52$), but non-numeric deontic paraphrases and prose-only formulas ($6/26$ false confirmations) still require broader syntactic or local-LLM fallback checking.
+    \item \textbf{Development-Set vs.\ Frozen Out-of-Template Evaluation and Provisional Blind Labels:} Rules and slots for Suites~A--C were designed by the same author, and follow-up fixes inspected development examples (Section~\ref{par:selection_protocol}). Although \texttt{blind\_v1} ($N = 52$) enforces strict SHA-256 pre-run freezing, its claims were still drafted within the project from primary statutes/textbooks under single-annotator provisional labels and exclude live dated News retrieval; independent multi-annotator (\text{Cohen's } $\kappa$) blind collection remains necessary.
+    \item \textbf{Compact English-Pretrained Neural Baseline Scope:} Baselines B1--B3 employ lightweight English-pretrained 6-layer encoders (\texttt{MiniLM}, $\approx 390\text{ MB}$ total RAM) to match our strict CPU-only edge budget; therefore, B1's $43.91\%$ accuracy reflects both cross-lingual subword mismatch and NLI lexical-overlap shortcuts, and should not be generalized to larger multilingual cross-encoders (such as \texttt{mDeBERTa-v3-XNLI} or PhoBERT-NLI).
+    \item \textbf{Absence of Native Visual, Diagrammatic, and Audio-Visual Verification:} While RapidOCR extracts text from screenshots and SymPy verifies symbolic 1D function curves ($y = f(x)$), the system does not yet verify synthetic photographs, spatial Euclidean geometry diagrams, audio/video streams, or complex multi-header spreadsheets.
+    \item \textbf{Sample Size and Statistical Power:} With $N = 230$ primary claims (only $14$ out-of-rule and $6$ syndicated items) and $N = 52$ frozen blind claims, the intervals in Tables~\ref{tab:confidence_intervals} and~\ref{tab:blind_validation} remain moderately wide (e.g., $[76.56, 95.65]\%$ on \texttt{blind\_v1}). The results establish clear gains over compact NLI baselines on tested regimes but do not guarantee universal generalization across arbitrary domains.
+    \item \textbf{External Search Latency, Pooled Conformal Exchangeability, and Benchmark Scale:} Uncached live web queries introduce unmeasured search latency and depend on timely Tier-1 ministerial digitization. The calibration sweep uses a curated set of topic groups. Its measured coverage applies to that split. New topics and different news trust profiles need separate evaluation.
+\end{itemize}
+
+The opening demonstration shows when a profile can change a verdict. The larger evaluation shows how strongly the result depends on access to evidence. Chapter~\ref{chap:conclusion} discusses the limits of these findings and the next tests they require.

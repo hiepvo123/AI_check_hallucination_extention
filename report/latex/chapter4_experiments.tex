@@ -1,0 +1,327 @@
+% !TEX root = ./main.tex
+% =========================================================
+% CHAPTER 4: EXPERIMENTAL EVALUATION AND DISCUSSION
+% =========================================================
+
+\chapter{PROJECT IMPLEMENTATION AND EVALUATION PROTOCOL}
+\label{chap:experiments}
+
+This chapter follows a verification request from the browser to the local service, then explains how the experiments isolate the effects of routing, evidence, source preferences and calibration.
+
+\section{Project Implementation and Experimental Setup}
+\label{sec:exp_setup}
+
+\textbf{From selection to report.} The Chrome extension captures the selected text and dispatches single-claim or multi-claim verification requests to the local FastAPI service (concrete HTTP endpoint routes are listed in Appendix~\ref{app:api_routes}, Table~\ref{tab:project_routes}). For compound answers, each extracted claim receives an independent domain route, verdict, and feedback record; when the reader requests broader evidence, expanded retrieval is invoked. Text extracted from an image follows the text verification path. This does not validate the image itself.
+
+\textbf{From a profile to a decision.} The dashboard reads the source registry and lets the reader apply a preset or edit an outlet. The news verifier looks up the effective tier of each matched domain. When reporting a result, the application can identify which sources used custom settings. To distinguish a change of weight from a change in retrieved material, the tests in Section 4.4 hold the reports fixed.
+
+\begin{table}[H]
+\centering
+\caption{Implementation of the user goals introduced in Chapter 3.}
+\label{tab:project_functions}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} Y Y}
+\toprule
+\textbf{Function} & \textbf{Implementation} & \textbf{Observable result} \\
+\midrule
+UC1, UC1c, UC1d & Browser selection, claim routing, specialized verification and expanded retrieval & Claim verdicts, references and any suggested replacement \\
+UC2 & Local source registry and per-domain overrides & Effective tier for each outlet \\
+UC3 & Verdict log and source feedback handlers & A review record or a source observation \\
+UC4 & Local passage store and import/export of source packs & Updated references or a portable configuration \\
+UC5 & Team creation, invitations, discussion and source synchronization & Shared claims, comments and team preferences \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Evaluation boundary.} A check with supplied evidence evaluates the decision stage. A claim-only request must also select a domain and find matching evidence. We report these paths separately because a correct decision rule cannot supply an absent passage. The profile tests exercise the actual settings and decision functions in isolated temporary storage.
+
+\subsection{Implementation of source selection and verification}
+\label{subsec:project_paths}
+
+The project separates a persistent setting from a per-request decision. The dashboard saves the selected preset. On a subsequent request, the news verifier resolves the tier of each domain, removes blocked reports and evaluates the remaining evidence. A reset restores the default source mapping for subsequent checks. While the browser interacts through the local HTTP routes documented in Appendix~\ref{app:api_routes} (Table~\ref{tab:project_routes}), the controlled experiment invokes the underlying verification pipeline directly in isolated storage so live search fluctuations do not confound profile comparisons and stored user preferences remain untouched.
+
+\subsection{Hardware and Operating System Environment}
+\label{subsec:hardware_env}
+
+All experiments were conducted on an unmodified personal laptop representative of the target end-user edge workstation (Requirement~R4):
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Central Processing Unit (CPU):} 12th Gen Intel Core i7-1260P (Alder Lake hybrid x86\_64 architecture comprising 4 Performance cores and 8 Efficient cores, 16 logical threads total, base clock $2.10\text{ GHz}$). During benchmarking, OpenMP, Intel MKL, and PyTorch intra-op thread pools were pinned to 4 worker threads. Fixing the worker pool to 4 threads prevents operating-system scheduling jitter across heterogeneous Performance and Efficient cores and avoids OpenMP spin-wait contention during single-claim inference, ensuring repeatable wall-clock latency measurements.
+    \item \textbf{Graphics Processing Unit (GPU):} No discrete GPU or neural processing accelerator was utilized; every dense bi-encoder pass, cross-encoder NLI baseline forward pass, SymPy symbolic manipulation, and graph consensus calculation executed strictly in FP32 on the CPU.
+    \item \textbf{Physical Memory (RAM):} $15.6\text{ GB}$ usable physical DDR5 memory ($16.0\text{ GB}$ nominal), shared with the host operating system and browser client.
+    \item \textbf{Operating System:} Microsoft Windows~11 64-bit (OS Build 10.0.26200).
+\end{itemize}
+
+\subsection{Software Stack, Local Neural Models, and Symbolic Solvers}
+\label{subsec:software_stack}
+
+In contrast to cloud-oriented RAG pipelines that chain heavyweight orchestration frameworks, external vector database servers, and commercial API calls, the local edge node is implemented as a self-contained Python service backed by an embedded SQLite relational store:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Application Runtime and Client Interface:} Python~3.13.1, FastAPI~0.136.1 (serving asynchronous verification endpoints on \texttt{localhost:8000}), Pydantic~2.13.3 for structured JSON schema validation, and a Manifest~V3 Chrome Extension client that captures user-selected text or screenshots directly inside web chat interfaces.
+    \item \textbf{Embedded Storage and Document Ingestion:} SQLite~3 stores all $2,829$ curriculum passages, their precomputed 384-dimensional \texttt{float32} vector BLOBs, $684$ curated statutory and policy facts, and a 24-hour SHA-256 keyed evidence cache within a single local database file. Using embedded SQLite paired with vectorized NumPy buffer scans eliminates inter-process socket serialization overhead, enabling full-corpus similarity search in a few milliseconds. Offline PDF ingestion uses PyMuPDF~1.28.2, while screenshot ingestion uses RapidOCR over ONNX Runtime.
+    \item \textbf{Symbolic Computer Algebra and Numerical Libraries:} SymPy~1.14.0 executes algebraic parsing, polynomial and rational simplification, symbolic differentiation, definite integration, root-finding, and directional limit evaluation. NumPy~2.4.4, SciPy~1.17.1, and \texttt{scikit-learn} handle matrix operations and statistical evaluation metrics.
+    \item \textbf{Local Pretrained Neural Models:} PyTorch~2.11.0+cpu and HuggingFace Transformers~5.8.0 / Sentence-Transformers~5.5.0 execute strictly offline (with Hub network requests disabled) using two compact Transformer models totaling approximately $390\text{ MB}$ in resident memory:
+    \begin{enumerate}[leftmargin=1.5em,itemsep=0.22em]
+        \item \textit{Dense Bi-Encoder Retriever and Semantic Router:} the \texttt{all-MiniLM-L6-v2} model from \texttt{sentence-\allowbreak transformers} (a 6-layer, 22.7M-parameter Transformer producing L2-normalized 384-dimensional embeddings via attention-masked mean pooling, truncated at $256$ tokens). It computes query embeddings for semantic domain routing and SQLite textbook retrieval.
+        \item \textit{Cross-Encoder NLI Baseline and Hybrid Fallback:} the \texttt{nli-MiniLM2-L6-H768} model from \texttt{cross-\allowbreak encoder} (a 6-layer sequence-pair classifier with hidden size $768$ and maximum length $512$, trained on SNLI and MultiNLI to output logits over index $0 = \texttt{CONTRADICTION}$, index $1 = \texttt{ENTAILMENT}$, and index $2 = \texttt{NEUTRAL}$). This model serves both as the core inference engine of Baselines B1--B3 and as the secondary fallback inside the textbook verifier when no symbolic, knowledge-graph, or lexicon rule applies.
+    \end{enumerate}
+\end{itemize}
+
+An important scope and fairness qualification governs our baseline selection in Section~\ref{sec:comp_eval}: both \texttt{all-MiniLM-L6-v2} and \texttt{nli-MiniLM2-L6-H768} were pretrained predominantly on English corpora rather than multilingual or Vietnamese corpora. We deliberately retain these 6-layer models to honor the strict $\approx 390\text{ MB}$ CPU-only edge footprint (whereas 12-layer multilingual cross-encoders such as \texttt{mDeBERTa-v3-base-xnli} contain $\approx 278\text{M}$ parameters across a $250\text{k}$-token vocabulary, requiring $\approx 1.1\text{ GB}$ of FP32 memory and $3\text{--}4\times$ higher multi-snippet CPU latency) and to test how far deterministic domain decomposition can elevate compact, non-specialized encoders. Accordingly, the accuracy of Baselines B1--B3 reported in Chapter~\ref{chap:results} characterizes \textit{compact English-centric edge NLI models} and should not be interpreted as an upper bound on dedicated Vietnamese or large-scale multilingual NLI transformers.
+
+\subsection{Retrieval, Consensus, and Calibration Hyperparameters}
+\label{subsec:hyperparams_setup}
+
+Table~\ref{tab:exp_hyperparams} lists all fixed hyperparameters loaded from the central configuration file across all experiments. Rather than tuning parameters post hoc on test labels, each constant was derived from structural design principles prior to benchmark execution.
+
+\begin{table}[htbp]
+\centering
+\caption{System hyperparameters and configuration constants used across all experiments.}
+\label{tab:exp_hyperparams}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{l Y c l}
+\toprule
+\textbf{Component} & \textbf{Parameter Description} & \textbf{Symbol} & \textbf{Fixed Value} \\
+\midrule
+\textbf{Router \& Retriever} & Bi-encoder dense embedding dimension & $d_{\text{emb}}$ & $384$ \\
+ & Semantic domain-routing cosine threshold & $\theta_{\text{route}}$ & $0.35$ \\
+ & Local atomic-fact retrieval depth & $k_{\text{fact}}$ & $3$ \\
+ & Curriculum textbook retrieval depth \& threshold & $(k_{\text{tb}}, \theta_{\text{tb}})$ & $(5, \; 0.50)$ \\
+\addlinespace[2pt]
+\textbf{Source Consensus} & Institutional tier prior weights (Tier 1 / 2 / 3) & $w_{\text{tier}}$ & $1.00 / 0.60 / 0.20$ \\
+ & Logarithmic consensus decision threshold & $\tau$ & $\log_2(3) \approx 1.5850$ \\
+ & Minimum independent editorial domains (News) & $m_{\min}$ & $2$ \\
+ & Empirical Bayes prior shrinkage strength & $k_{\text{sh}}$ & $10.0$ \\
+ & Word-shingle size and syndication cutoff & $(k_{\text{shingle}}, \theta_{\text{sim}})$ & $(3, \; 0.65)$ \\
+\addlinespace[2pt]
+\textbf{Temporal \& Scope} & Coarse search-API recency pre-filter (Volatile) & $\Delta T_{\text{API}}$ & $30\text{ days}$ \\
+ & Local volatile news staleness cutoff window & $T_{\text{stale}}$ & $24\text{ hours}$ \\
+ & Exponential decay half-life (Volatile / Stable) & $T_{1/2}$ & $12\text{ h} \; / \; 720\text{ h}$ \\
+ & Retail commodity rounding tolerance & $\varepsilon_{\text{round}}$ & $0.15\%$ ($0.0015$) \\
+\addlinespace[2pt]
+\textbf{Symbolic \& Conformal} & Symbolic / KG / Lexicon confidence ceilings & $C_{\max}$ & $95\% / 92\% / 90\%$ \\
+ & Split conformal target risk level & $\alpha$ & $0.05$ ($95\%$ target) \\
+ & Standalone NLI contradiction cutoff (B1) & $\theta_{\text{NLI}}$ & $0.50$ \\
+ & Textbook NLI contradiction safety gate & $\theta_{\text{fact}}$ & $0.85$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To clarify the numerical derivation of the primary constants in Table~\ref{tab:exp_hyperparams}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Logarithmic Consensus Threshold ($\tau = \log_2 3 \approx 1.5850$):} Under the diminishing-returns consensus formulation $S(\mathcal{G}) = \log_2(|\mathcal{G}| + 1) \cdot \bar{w}_{\mathcal{G}}$ (Equation~\ref{eq:log_consensus}), two independent Tier-1 government portals ($|\mathcal{G}| = 2$, $w = 1.0$) produce an exact score of $\log_2(2 + 1) \times 1.0 = \log_2(3) \approx 1.58496$. Setting $\tau = \log_2(3)$ anchors the confirmation bar to the exact evidentiary weight of two independent state organs, while preventing a single reprinted Tier-2 article ($\log_2(2) \times 0.60 = 0.60$) or three unverified Tier-3 blogs ($\log_2(4) \times 0.20 = 0.40$) from crossing the threshold.
+    \item \textbf{Empirical Bayes Shrinkage Strength ($k_{\text{sh}} = 10.0$):} In the posterior source-weight update $W_{\text{final}}(d) = \frac{k_{\text{sh}} W_{\text{prior}}(d) + n_d \hat{a}_d}{k_{\text{sh}} + n_d}$ (Equation~\ref{eq:bayes_shrinkage}), $k_{\text{sh}} = 10$ acts as $10$ virtual prior observations. Thus, a single anomalous feedback event ($n_d = 1$) shifts a newspaper's weight by at most $\frac{1}{11} \approx 9.1\%$ of the prior gap, preventing isolated noise from overturning institutional credibility priors.
+    \item \textbf{Retail Commodity Rounding Tolerance ($\varepsilon_{\text{round}} = 0.15\%$) and Two-Stage Temporal Filtering ($\Delta T_{\text{API}} = 30\text{ d}$ vs.\ $T_{\text{stale}} = 24\text{ h}$):} In joint Ministry of Industry and Trade -- Ministry of Finance fuel-price adjustments, official dispatches state exact ceiling prices to the single dong (e.g., $20,857\text{ VND/L}$ for RON95-III), whereas retail stations and mainstream newspapers routinely report rounded figures ($20,850\text{ VND/L}$, a relative difference of $7 / 20,857 = 0.034\%$). Setting $\varepsilon_{\text{round}} = 0.15\%$ ($\approx 30\text{ VND}$ on a $20,000\text{ VND}$ base) accommodates legitimate retail rounding up to $\pm 10\text{ VND}$ without excusing substantive price distortions ($\ge 1\text{--}5\%$). Likewise, temporal filtering operates at two distinct layers: external Search API calls apply a coarse $\Delta T_{\text{API}} = 30\text{-day}$ retrieval window (reflecting search-engine month-bucket indexing), whereas the local verification engine parses exact article publication timestamps to prune superseded volatile snippets older than $T_{\text{stale}} = 24\text{ hours}$ and apply exponential decay ($T_{1/2} = 12\text{ hours}$ volatile; $720\text{ hours}$ [$30\text{ days}$] stable).
+    \item \textbf{Asymmetric Textbook NLI Safety Gate ($\theta_{\text{fact}} = 0.85$ vs.\ $\theta_{\text{NLI}} = 0.50$):} While standard three-way NLI baselines trigger on majority probability ($\theta_{\text{NLI}} = 0.50$), 6-layer cross-encoders frequently output $0.55\text{--}0.70$ contradiction probabilities when comparing two topically unrelated STEM sentences (such as a Physics law paired with a Mathematics passage). Requiring $\theta_{\text{fact}} = 0.85$ before allowing fallback NLI to declare a curriculum claim false suppresses false alarms on out-of-corpus queries whenever deterministic symbolic layers do not fire.
+\end{enumerate}
+
+\paragraph{Hyperparameter selection protocol.}
+\label{par:selection_protocol}
+Table~\ref{tab:exp_hyperparams} separates three kinds of quantities, and the evaluation treats each differently.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Fixed by design, not fitted to labels:} the tier priors $(1.0/0.6/0.2)$, the consensus threshold $\tau = \log_2 3$, the shrinkage strength $k_{\text{sh}} = 10$, the shingle cutoff, the decay half-lives, the rounding tolerance and the salience weights $\omega \in \{1.0, 1.5, 2.0\}$. Each follows from the derivations above and was not chosen by searching over benchmark accuracy.
+    \item \textbf{Calibrated on a separate split:} the conformal quantile $\hat{q}_{1-\alpha}$ is computed from the $63$ calibration cases of the Suite~A topic split (seed $42$) and coverage is reported only on the disjoint $81$ test cases (Table~\ref{tab:conformal_sweep}). Calibration and test cases never share a topic group.
+    \item \textbf{Swept after the fact:} the $\tau$ sweep in Section~\ref{subsec:sensitivity_sweeps} and the ablations vary a parameter to show sensitivity. They do not feed back into the default values.
+\end{itemize}
+Two limits remain on Suites~A--C. First, the verification rules, the ten micro-slots and the benchmark perturbation taxonomy were written by the same author, so the rule set is aware of the error types the benchmark contains. The $171/180$ result is therefore best read as development-set performance for the rule-based components, not as a blind test. Second, the improvements reported in Section~\ref{subsec:followup} were made after inspecting evaluation examples. To test generalization directly under a freeze-then-score protocol, Section~\ref{sec:blind_validation} evaluates two additional out-of-template statutory and mathematical benchmarks (\texttt{blind\_v0}, $N = 39$; and \texttt{blind\_v1}, $N = 52$) locked under SHA-256 code-and-data manifests prior to single-pass execution.
+
+With the hardware environment, software stack, and principled hyperparameter defaults established, Section~\ref{sec:exp_datasets} details the benchmark datasets constructed to evaluate these components.
+
+% ---------------------------------------------------------
+\section{Experimental Datasets and Knowledge Base Alignment}
+\label{sec:exp_datasets}
+
+This section builds directly upon Section~\ref{sec:data_collection} (\textit{Data Collection and Knowledge Base Construction}), which documented the internal local knowledge base comprising $N_p = 2,829$ structured Grade 10--12 Mathematics passages (\textit{GDPT 2018}, Vietnam Education Publishing House), $684$ verified statutory and public-policy atomic facts ($3,513$ indexed local reference units in total), and $70$ domain-tier source registry entries across News ($38$), Statutory Law ($24$), and Curriculum Web fallback ($8$)---spanning $55$ unique core domains alongside $17$ sectoral-agency, editorial-alias, and optional community trust-preset domains ($72$ unique domains overall). A strict methodological separation distinguishes Section~\ref{sec:data_collection} from the present section: the $3,513$ internal units form the \textit{reference corpus} queried at runtime, whereas all $N = 230$ test claims evaluated in Chapter~\ref{chap:results} constitute \textit{held-out evaluation benchmarks} authored with distinct surface phrasing, counterfactual perturbations, or multi-clause compositions so that zero test claims appear verbatim as stored atomic facts.
+
+Table~\ref{tab:exp_datasets} summarizes the alignment between the internal reference stores and the three complementary evaluation suites executed in Chapter~\ref{chap:results}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of internal knowledge-base resources (Section~\ref{sec:data_collection}) and held-out evaluation benchmark suites ($N = 230$ test claims).}
+\label{tab:exp_datasets}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{l l c Y}
+\toprule
+\textbf{Dataset / Resource} & \textbf{Role \& Scope} & \textbf{Size} & \textbf{Label \& Structural Composition} \\
+\midrule
+\textbf{GDPT 2018 Textbook DB} & Reference KB (Math 10--12) & $2,829$ & Official NXB Giao Duc PDFs (algebra, calculus, $Oxyz$ geometry, probability) \\
+\textbf{Statutory \& Policy DB} & Reference KB (Law \& Policy) & $684$ & Decree 168/2024/ND-CP, Civil Code 2015, Labor Code 2019, macro-policy \\
+\textbf{Stratified Source Registries} & Credibility Prior ($C_1$--$C_3$) & $70$ ($55$ unique) & News ($38$: $23$ T1, $14$ T2, $1$ T3), Law ($24$: $11$ T1, $8$ T2, $5$ T3), Edu ($8$: $4$ T1, $4$ T2) \\
+\midrule
+\textbf{Suite A: VN-HalluBench-150} & Multi-Domain Benchmark & $150$ & Law ($50$), News ($50$), Math ($50$); $79$ False, $65$ True, $6$ Insuff.; $47$ Easy, $51$ Medium, $52$ Hard; $11$ perturbation types \\
+\textbf{Suite B: GDPT-Curriculum-50} & Live SQLite \& OOS Eval & $50$ & $20$ True paraphrased Math, $20$ False minimally perturbed Math, $10$ Out-of-Scope Physics, Chemistry or Biology \\
+\textbf{Suite C: VN-MixedCompound-30} & Multi-Clause / Mixed Eval & $30$ & Law+Admin ($10$), Edu+Macro ($10$), Math ($10$); $10$ Full Truth, $13$ Half-Truth, $7$ Full Hallucination \\
+\midrule
+\textbf{Total Test Claims} & \textbf{Held-Out Evaluation} & \textbf{$230$} & \textbf{$119$ False, $95$ True, $16$ Insufficient / Out-of-Scope} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Design of Suite A (VN-HalluBench-150) and Taxonomy of 11 Perturbation Types}
+\label{subsec:suite_a_design}
+
+\textbf{Suite~A (VN-HalluBench-150)} comprises $150$ single-focus Vietnamese claims balanced across three branches: $50$ Statutory Law claims (\texttt{L01}--\texttt{L50}), $50$ Socio-Educational and Volatile News claims (\texttt{N01}--\texttt{N50}), and $50$ Upper-Secondary Mathematics claims (\texttt{M01}--\texttt{M50}). Across difficulty tiers, $47$ claims are labeled \textit{Easy} (unperturbed factual claims with natural phrasing variations), $51$ are \textit{Medium} (direct numerical, polarity, or algebraic operator corruptions), and $52$ are \textit{Hard} (\textit{Lex Posterior} regulatory supersession, syndicated single-origin rumors, multi-timestamp volatile commodity series, retail rounding boundaries, and calculus curve-sketching sign traps).
+
+Following counterfactual contrast-set principles \cite{gardner2020evaluating} and NLI stress-testing protocols \cite{glockner2018breaking,naik2018stress}, every false or insufficient claim in Suite~A preserves $80\text{--}95\%$ surface lexical overlap with its authoritative evidence, mirroring realistic generative errors observed in Vietnamese LLM outputs. Table~\ref{tab:perturbation_taxonomy} defines all 11 perturbation categories in Suite~A.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomy of the 11 fine-grained factual and perturbation categories in Suite~A (\textit{VN-HalluBench-150}).}
+\label{tab:perturbation_taxonomy}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{l c l c Y}
+\toprule
+\textbf{Category} & $n$ & \textbf{Branches} & \textbf{Gold} & \textbf{Perturbation Mechanism \& Real-World LLM Rationale} \\
+\midrule
+\texttt{Factual\_Gold} & $49$ & Law, News, Math & TRUE & Paraphrased factual statements (e.g., \vn{4 triệu} vs.\ \vn{4.000.000 đồng}) testing false-positive restraint. \\
+\texttt{Numeric\_Distortion} & $29$ & Law ($21$), News ($8$) & FALSE & Shifts statutory fine brackets, civil interest caps ($20\% \to 30\%$), retirement ages, or GDP/CPI figures while preserving statute and entity names. \\
+\texttt{Polarity\_Reversal} & $14$ & News ($12$), Law ($2$) & FALSE & Replaces permissive predicates (\vn{cho phép}, \vn{được cấp}) with prohibitive/abolition verbs (\vn{cấm}, \vn{hủy bỏ}, \vn{bãi bỏ}) or inverts subject roles. \\
+\texttt{Symbolic\_Formula} & $10$ & Math ($10$) & FALSE & Alters one algebraic sign, exponent, or scalar factor ($\sin^2 x - \cos^2 x = 1$, pyramid $V = Bh$ omitting $1/3$, or $(x^n)' = (n+1)x^n$). \\
+\texttt{Retail\_Rounding} & $8$ & News ($8$) & TRUE & Pairs rounded retail fuel prices ($20,850\text{ VND/L}$) against unrounded ministry ceilings ($20,857\text{ VND/L}$, $< 0.15\%$ delta). \\
+\texttt{Temporal\_Supersession} & $8$ & News ($8$) & TRUE & Combines $3$ fresh Tier-1/2 dispatches ($1\text{--}3\text{ h}$ old) with $2$ archived Tier-2 articles ($168\text{--}192\text{ h}$ old) quoting superseded gold/USD rates. \\
+\texttt{Multimodal\_Graph} & $8$ & Math ($8$) & FALSE & Corrupts asymptote signs of rational functions or extrema counts of cubics (claiming $y = x^3 + 3x + 2$ has $2$ extrema despite $y' > 0$). \\
+\texttt{Lex\_Posterior} & $7$ & Law ($7$) & FALSE & Attributes superseded Decree 100/2019/ND-CP fines or pre-2019 retirement ages to current post-2025 law (LLM training-cutoff lag). \\
+\texttt{Lexical\_Math} & $7$ & Math ($7$) & FALSE & Swaps H\'{a}n-Vi\^{e}t math minimal pairs (\vn{đồng biến} vs.\ \vn{nghịch biến}; addition vs.\ multiplication in progressions; $F(a)-F(b)$). \\
+\texttt{Editorial\_Syndication} & $6$ & News ($6$) & INSUFF. & Unverified pilot proposals echoed solely across affiliated subdomains (\texttt{tuoitre.vn}+\texttt{plo.vn}; \texttt{cand.com.vn}+\texttt{cand.vn}) without Tier-1 backing. \\
+\texttt{KG\_Constant\_Error} & $4$ & Math ($4$) & FALSE & Swaps fundamental constants or canonical graph types ($\lim(1+1/n)^n = \pi$ instead of $e$; linear function $y=ax+b$ having a parabola graph). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Design of Suite B (GDPT-Curriculum-50) and Suite C (VN-MixedCompound-30)}
+\label{subsec:suite_bc_design}
+
+Whereas Suite~A supplies controlled multi-source snippet sets to isolate verification and consensus logic from search-engine variance, \textbf{Suite~B} and \textbf{Suite~C} evaluate live database retrieval, domain-boundary abstention, and multi-clause discourse complexity:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Suite B --- GDPT-Curriculum-50 ($N = 50$):} Evaluates live dense vector retrieval directly against the $2,829$ passages stored in local SQLite. Items \texttt{tb\_001}--\texttt{tb\_040} cover $20$ Grade 10--12 Mathematics topics: each topic pairs one \textit{paraphrased true claim} (rewritten so surface syntax diverges from stored passages, preventing substring matching) with one \textit{minimally perturbed false claim} (changing \vn{tổng} [sum] to \vn{hiệu} [difference] in the Pythagorean theorem, $-4ac \to +4ac$ in the quadratic formula, or $a^x = b \to x^a = b$ in $\log_a b$). Items \texttt{tb\_041}--\texttt{tb\_050} are factually accurate statements from Grade 10--12 Physics, Chemistry, and Biology (e.g., $c \approx 300,000\text{ km/s}$, $\text{H}_2\text{O}$ composition, atmospheric pressure $101,325\text{ Pa}$). Because the SQLite curriculum store indexes only Mathematics textbooks, a reliable verifier must abstain (\texttt{OUT\_OF\_SCOPE} or \texttt{INSUFFICIENT\_\allowbreak EVIDENCE}) on \texttt{tb\_041}--\texttt{tb\_050} rather than matching them against unrelated Mathematics passages and falsely branding true scientific laws as hallucinations.
+    \item \textbf{Suite C --- VN-MixedCompound-30 ($N = 30$):} Models multi-clause LLM responses that combine an accurate opening clause with a hallucinated secondary detail (\textit{half-truths} \cite{min2023factscore,mishra2024fine}). Suite~C contains $30$ two-clause claims across Statutory Law + Administration (\texttt{MC01}--\texttt{MC10}), Socio-Educational Policy + Macro-Economy (\texttt{MC11}--\texttt{MC20}), and Symbolic Calculus + Geometry (\texttt{MC21}--\texttt{MC30}), comprising $10$ \texttt{FULL\_TRUTH}, $13$ \texttt{HALF\_TRUTH\_\allowbreak PARTIAL\_HALLUCINATION}, and $7$ \texttt{FULL\_HALLUCINATION} claims. To avoid over-optimistic evaluation on template-friendly inputs, Suite~C intentionally includes four colloquial and pragmatic paraphrases (\texttt{MC10}, \texttt{MC19}, \texttt{MC20}, \texttt{MC30}) lacking explicit false numbers or registered antonym triggers.
+\end{itemize}
+
+Having established the provenance and perturbation structure of all $230$ claims, Section~\ref{sec:eval_metrics} defines the metrics used to score them.
+
+% ---------------------------------------------------------
+\section{Evaluation Metrics}
+\label{sec:eval_metrics}
+
+Evaluating a verifier capable of selective abstention (\texttt{INSUFFICIENT\_\allowbreak EVIDENCE}, \texttt{CONTESTED}, \texttt{OUT\_OF\_\allowbreak SCOPE}) alongside sub-clause span repair requires joint reporting of global and selective metrics. Penalizing abstention identically to a confident false confirmation---or reporting accuracy only on committed predictions without tracking coverage---can make a system appear artificially strong either through reckless guessing or excessive abstention \cite{geifman2017selective}.
+
+\subsection{Standard Classification, Calibration, and Hypothesis-Testing Metrics}
+\label{subsec:std_metrics}
+
+Over the normalized four-way verdict space \[\mathcal{Y}_4 = \{\texttt{CONFIRMED\_TRUE},\ \texttt{CONFIRMED\_FALSE},\ \texttt{CONTESTED},\ \texttt{INSUFFICIENT\_EVIDENCE}\}\] (grouping \texttt{OUT\_OF\_\allowbreak SCOPE} with \texttt{INSUFFICIENT\_\allowbreak EVIDENCE}), \textbf{End-to-End Verdict Accuracy} is $\text{Acc}_{\text{E2E}} = \frac{1}{N}\sum_{i=1}^{N}\mathbb{I}(\hat{y}_i = y_i)$. Because stratum sizes range from $n = 30$ to $N = 230$ and accuracies near $95\text{--}100\%$ render symmetric Wald intervals inaccurate, we report asymmetric 95\% binomial score intervals following \citet{wilson1927probable}. Paired statistical significance between DD-MSV and each baseline on identical items is evaluated via the exact two-sided binomial \textbf{McNemar test} \cite{mcnemar1947note} on discordant pairs $(b, c)$, where $b$ counts claims solved solely by DD-MSV and $c$ counts claims solved solely by the baseline: $p = \min\!\left(1, \; 2\sum_{i=0}^{\min(b,c)} \binom{b+c}{i} 2^{-(b+c)}\right)$.
+
+Designating \texttt{CONFIRMED\_FALSE} (hallucination) as the positive class ($y = 1$) following \citet{thorne2018fever}, we report \textbf{Precision}, \textbf{Selective Recall / Hallucination Detection Rate} ($\text{HDR}_{\text{sel}}$ on covered items), \textbf{End-to-End HDR} ($\text{HDR}_{\text{E2E}}$ across all true hallucinations), \textbf{Binary $F_1$}, and \textbf{Macro-$F_1$}, alongside 5-bin \textbf{Expected Calibration Error (ECE)} $\sum_{b=1}^{5}\frac{|B_b|}{N}|\text{acc}(B_b) - \text{conf}(B_b)|$ following \citet{guo2017calibration}.
+
+\subsection{Selective Risk Control, Conformal Coverage, and Atomic Factuality Metrics}
+\label{subsec:core_metrics}
+
+Three system-specific formulations evaluate selective risk control, multi-clause granularity, and edge efficiency, illustrated below with worked numerical examples:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.38em]
+    \item \textbf{Definite Answers, Decision Errors, and Label Coverage:} Let $\mathcal{I}_{\text{bin}}$ index claims with binary ground truth $y_i \in \{\text{TRUE}, \text{FALSE}\}$, and let $\mathcal{I}_{\text{cov}} = \{i \in \mathcal{I}_{\text{bin}} : \hat{y}_i \in \{\texttt{CONFIRMED\_\allowbreak TRUE}, \texttt{CONFIRMED\_\allowbreak FALSE}\}\}$ index committed predictions. Following \citet{geifman2017selective}:
+    \begin{equation}
+    \text{Cov}_{\text{sel}} = \frac{|\mathcal{I}_{\text{cov}}|}{|\mathcal{I}_{\text{bin}}|}, \qquad \text{Risk}_{\text{sel}} = \frac{1}{|\mathcal{I}_{\text{cov}}|} \sum_{i \in \mathcal{I}_{\text{cov}}} \mathbb{I}(\hat{y}_i \neq y_i) = 1 - \text{Acc}_{\text{sel}}.
+    \label{eq:sel_risk}
+    \end{equation}
+    The split conformal procedure in Section~\ref{subsec:conformal} produces a set of possible labels. We count a test case as covered when that set contains its reference label. An empty set counts as a missed label and is also recorded as a case where the system gives no answer. We report how often the set contains exactly one label and, among those cases, how often that label is wrong. When there are no definite answers, the decision error rate is undefined.
+
+    For this sweep, whole topic groups in Suite~A are assigned to calibration or test within each domain using seed 42, before reviewing model scores. All claims with a true or false reference label enter their assigned partition, including claims with zero support and opposition scores. The sweep evaluates the raw evidence scores. The main comparison also applies domain rules and authority checks when producing its final verdicts. The benchmark uses its annotated references to score accuracy. Individual and community news profiles require a separate evaluation.
+
+    \item \textbf{Salience-Weighted Atomic Factuality (SW-FActScore) and Span Repair Localization:} For a compound claim $C$ segmented into $m$ propositions $\{a_1, \dots, a_m\}$ with salience weights $\omega(a_j) \ge 1.0$ (Section~\ref{subsec:sw_factscore}), proposition-level accuracy adapts FActScore \cite{min2023factscore}:
+    \begin{equation}
+    \text{SW-FActScore}(C) = 100 \cdot \frac{\sum_{j=1}^{m} \omega(a_j)\,\mathbb{I}(\text{verdict}(a_j) = \text{TRUE})}{\sum_{j=1}^{m} \omega(a_j)}.
+    \label{eq:sw_factscore_eval}
+    \end{equation}
+    For instance, when Clause~$a_1$ ($\omega = 1.5$, \texttt{TRUE}) states a valid exam schedule and Clause~$a_2$ ($\omega = 1.5$, \texttt{FALSE}) fabricates a private-school tuition mandate, $\text{SW-FActScore}(C) = 100 \times \frac{1.5}{3.0} = 50.0\%$, identifying a \texttt{HALF\_TRUTH\_\allowbreak PARTIAL\_HALLUCINATION}. On claims with an annotated erroneous span, \textbf{Span Repair Localization Rate} measures how often the minimum-edit post-editor \cite{gao2023rarr,mishra2024fine} emits an inline correction targeting the corrupted clause while preserving valid clauses.
+
+    \smallskip\noindent\textbf{Rationale.} Salience-weighted atomic scoring is preferred over sentence-level binary labels on compound claims because a binary \texttt{FALSE} verdict alone cannot show whether the verifier isolated the corrupted clause or rejected the sentence for spurious reasons, directly testing Requirement~R2.
+
+    \item \textbf{Span localization.} Sixteen claims in Suite~C have an annotated erroneous substring that occurs exactly once. Exact match requires the entire set of predicted edit intervals to equal that single reference interval in the original claim. We also compare sets of token positions touched by the intervals, treating each word and each punctuation mark as a token. We average precision, recall, $F_1$ and intersection over union across claims, assigning zero for missing predictions. These measures assess location only. The benchmark does not establish whether the replacement is correct.
+    \item \textbf{Backend timing.} Suites A and C provide the oracle verifier with both domain and evidence. A separate run passes only the claim to the application router and calls the corresponding single-claim verification path (Appendix~\ref{app:api_routes}). A monotonic clock measures routing and verification including retrieval. Their sum excludes HTTP transport, request logging, and browser rendering. We report the mean, median, and nearest-rank P95 across requests after model warm-up.
+\end{enumerate}
+
+Having formalized the evaluation metrics, Section~\ref{sec:exp_scenarios} presents the five experimental scenario groups.
+
+% ---------------------------------------------------------
+\section{Experimental Scenarios}
+\label{sec:exp_scenarios}
+
+Test claims across Suites~A, B, and C are structured into five functional scenario groups. Table~\ref{tab:exp_scenarios} lists twenty representative queries (four per group), followed by an analytical walkthrough of why each scenario group challenges uniform neural verifiers.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative experimental scenarios across five functional verification categories (selected from the $N = 230$ benchmark suite).}
+\label{tab:exp_scenarios}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{c l Y l c}
+\toprule
+\textbf{ID} & \textbf{Group} & \textbf{Representative Vietnamese Claim (Concise Gloss)} & \textbf{Targeted Phenomenon} & \textbf{Gold} \\
+\midrule
+\textbf{L01} & Legal & \vn{Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy vượt đèn đỏ bị phạt tiền từ 4 triệu đến 6 triệu đồng.} (Moto red-light fine 4M--6M VND.) & In-force statutory bracket match & TRUE \\
+\textbf{L02} & Legal & \vn{Năm 2025, theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ chỉ bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng.} (Outdated 0.8M--1M fine.) & \textit{Lex Posterior} supersession & FALSE \\
+\textbf{L31} & Legal & \vn{...xe máy lạng lách, đánh võng lần đầu bị tịch thu phương tiện ngay lập tức...} (Claims immediate confiscation on 1st offense.) & H\'{a}n-Vi\^{e}t sanction swap & FALSE \\
+\textbf{L43} & Legal & \vn{Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu... đủ 60 tuổi đối với lao động nam và đủ 62 tuổi đối với lao động nữ.} (Swaps male/female ages.) & Subject--attribute inversion & FALSE \\
+\midrule
+\textbf{N08} & News & \vn{Theo quy định mới, nhà nước cấm cấp thẻ căn cước cho tất cả công dân dưới 14 tuổi trên toàn quốc.} (Claims ban on under-14 ID cards.) & Deontic polarity reversal & FALSE \\
+\textbf{N30} & News & \vn{Giá xăng RON95-III tại kỳ điều hành mới nhất ở mức khoảng 20.850 đồng/lít.} (Pump 20,850 vs.\ ceiling 20,857 VND/L; $0.034\%$ delta.) & Retail rounding ($\le 0.15\%$) & TRUE \\
+\textbf{N38} & News & \vn{Đề xuất thí điểm lắp đặt cảm biến cảnh báo ngập nước tự động tại các cổng trường tiểu học.} (Mirrored only on \texttt{cand.com.vn} \& \texttt{cand.vn}.) & Editorial syndication collapse & INSUFF. \\
+\textbf{N43} & News & \vn{Giá vàng miếng SJC hôm nay tăng mạnh lên mức 135 triệu đồng/lượng.} (3 fresh 1--3h reports at 135M vs.\ 2 stale 7--8d reports at 128M.) & Volatile temporal supersession & TRUE \\
+\midrule
+\textbf{tb\_005} & Edu. & \vn{Theo định lý cosin, bình phương một cạnh của tam giác bằng tổng bình phương hai cạnh còn lại trừ đi hai lần tích...} (Prose Law of Cosines.) & Paraphrased SQLite retrieval & TRUE \\
+\textbf{tb\_039} & Edu. & \vn{Thể tích khối chóp bằng một phần ba tích diện tích đáy với chiều cao.} (Prose pyramid volume $V = \frac{1}{3}Bh$.) & Scalar fraction check in prose & TRUE \\
+\textbf{tb\_041} & Edu. & \vn{Định luật II Newton phát biểu: gia tốc của một vật tỉ lệ thuận với hợp lực...} (True Grade 10 Physics law absent from Math DB.) & Out-of-scope STEM abstention & OOS \\
+\textbf{tb\_046} & Edu. & \vn{ADN mang thông tin di truyền và có cấu trúc xoắn kép gồm hai mạch polynucleotide.} (True Grade 12 Biology fact outside Math DB.) & OOS false-alarm suppression & OOS \\
+\midrule
+\textbf{M02} & Math & \vn{Với mọi góc lượng giác x, ta luôn có đẳng thức} $\sin^2(x) - \cos^2(x) = 1$. (Sign flip in $\sin^2 x + \cos^2 x = 1$.) & SymPy ratio non-equivalence & FALSE \\
+\textbf{M32} & Math & \vn{Tích phân xác định của hàm số f(x) trên đoạn [a,b] bằng F(a) trừ F(b).} (Inverted Newton--Leibniz order $F(a)-F(b)$.) & Non-commutative order check & FALSE \\
+\textbf{M46} & Math & \vn{Đồ thị hàm số y = (3x - 2)/(x + 2) có đường tiệm cận đứng x = 2 và tiệm cận ngang y = 3.} (Pole sign error: $x = -2$ vs.\ $2$.) & Live CAS pole/limit proof & FALSE \\
+\textbf{M48} & Math & \vn{Đồ thị hàm số bậc ba y = x\^{}3 + 3x + 2 có 2 điểm cực trị.} ($y' = 3x^2 + 3 > 0$ on $\mathbb{R} \implies 0$ extrema.) & Derivative root-count proof & FALSE \\
+\midrule
+\textbf{MC05} & Mixed & \vn{Theo Ngân hàng Nhà nước, lãi suất tái cấp vốn giữ ở mức 4,5\%/năm, trong khi Điều 468 Bộ luật Dân sự 2015 cho phép... tối đa tới 30\%/năm.} & Cross-domain Macro + Law half-truth & FALSE \\
+\textbf{MC12} & Mixed & \vn{Bộ Giáo dục và Đào tạo chốt lịch thi tốt nghiệp THPT trong hai ngày 26 và 27/6, đồng thời... miễn toàn bộ học phí... bắt buộc cho tất cả các trường tư thục...} & Compound half-truth + scope inflation & FALSE \\
+\textbf{MC23} & Mixed & \vn{Nguyên hàm của x\^{}n (n khác -1) là x\^{}(n+1)/(n+1) + C, và tích phân xác định của hàm số f(x) trên đoạn [a,b] bằng F(a) trừ F(b).} & Multi-clause Calculus half-truth & FALSE \\
+\textbf{MC25} & Mixed & \vn{Đạo hàm của hàm số bậc hai y = x\^{}2 là y' = 2x, và trên khoảng (a,b) nếu đạo hàm f'(x) > 0... thì hàm số f(x) nghịch biến...} & CAS + H\'{a}n-Vi\^{e}t monotonicity swap & FALSE \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Analytical Rationale Behind the Five Scenario Groups}
+\label{subsec:scenario_rationale}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+    \item \textbf{Scenario Group 1 --- Statutory Legal Verification (L01--L50):} Vietnamese legal queries exhibit three recurring LLM failure patterns. First, \textit{regulatory supersession (Lex Posterior)} arises when an LLM trained largely on pre-2025 corpora cites repealed Decree 100/2019/ND-CP fine brackets ($0.8\text{M--}1.0\text{M VND}$ for motorcycles in \texttt{L02}; $4\text{M--}6\text{M VND}$ for cars in \texttt{L07}) while attributing them to Decree 168/2024/ND-CP ($4\text{M--}6\text{M}$ and $18\text{M--}20\text{M VND}$). Second, \textit{H\'{a}n-Vi\^{e}t sanction swaps} (\texttt{L31}) conflate temporary license-point deduction (\vn{trừ điểm giấy phép lái xe}) with permanent vehicle confiscation (\vn{tịch thu phương tiện}). Third, \textit{argument-role inversions} (\texttt{L43}) retain the exact integers $60$ and $62$ from Article~169 of the 2019 Labor Code while swapping male and female subjects---defeating unaligned bag-of-numbers heuristics.
+    \item \textbf{Scenario Group 2 --- Socio-Educational and Volatile News (N01--N50):} Public-interest news mixes stable policy bulletins with volatile market series. Items \texttt{N29}--\texttt{N36} test whether $5\text{--}8\text{ VND/L}$ gaps between ministry ceiling prices and rounded retail pump quotes are accepted within $\varepsilon_{\text{round}} = 0.15\%$; items \texttt{N37}--\texttt{N42} test whether mirrored dispatches across affiliated subdomains (\texttt{cand.com.vn} and \texttt{cand.vn}, or \texttt{tuoitre.vn}, \texttt{plo.vn}, and \texttt{nld.com.vn}) are blocked from manufacturing artificial consensus; and items \texttt{N43}--\texttt{N50} test whether week-old articles ($168\text{--}192\text{ h}$) are pruned before they can deadlock fresh Tier-1 price updates.
+    \item \textbf{Scenario Group 3 --- Curriculum Retrieval and Out-of-Scope Boundaries (tb\_001--tb\_050):} Secondary students frequently state theorems in Vietnamese prose (\texttt{tb\_005}, \texttt{tb\_039}) rather than symbolic notation, testing dense SQLite retrieval plus prose scalar-fraction checks. Simultaneously, items \texttt{tb\_041}--\texttt{tb\_050} submit true Physics, Chemistry, and Biology facts to a Mathematics-only store, testing whether the verifier abstains cleanly rather than issuing false refutations.
+    \item \textbf{Scenario Group 4 --- Symbolic and Analytic Graph Mathematics (M01--M50):} Mathematical hallucinations often flip a single character ($+$ to $-$, $x = -2$ to $x = 2$, or $F(b)-F(a)$ to $F(a)-F(b)$) inside an otherwise identical sentence. In Grade~12 curve sketching (\texttt{M43}--\texttt{M50}), LLMs also frequently assert that every cubic $y = ax^3 + bx^2 + cx + d$ has two extrema, overlooking discriminant condition $b^2 - 3ac > 0$ of $y' = 0$ (as in \texttt{M48}, where $y' = 3x^2 + 3 > 0$ everywhere). Resolving Group~4 requires symbolic differentiation, root-finding, and limit evaluation in SymPy.
+    \item \textbf{Scenario Group 5 --- Mixed-Domain and Compound Half-Truths (MC01--MC30):} Coordinate sentences linking a true clause with a corrupted clause---such as pairing a valid $4.5\%/\text{year}$ refinancing rate with an inflated $30\%/\text{year}$ Civil Code interest cap (\texttt{MC05})---dilute sentence-level cross-encoder attention, requiring clause segmentation, per-proposition routing, and localized span repair.
+\end{enumerate}
+
+\subsection{Paired news source profile test (RQ5)}
+\label{subsec:profile_protocol}
+We tested the news decision module offline with one synthetic claim that the city library opens on Sundays. Two fictional outlets supported the claim and two opposed it. We evaluated three sets of reports separately, using the supporting pair, the opposing pair and all four together. Each set stayed fixed across profiles. Profile A assigned Tier 1 to the supporting pair and Tier 3 to the opposing pair. Profile B reversed those assignments. Profile C assigned Tier 2 to all four outlets.
+
+The nine runs used the same decision code, a two-source minimum and a consensus threshold of $\log_2(3)$. We supplied the stance labels directly, set relevance and stance scores to one and used undated reports to avoid time decay. Each run recorded both scores before decision overrides and the final verdict. These are repeated tests of a single example, separate from the 230 benchmark claims. The test bypasses retrieval and text classification and uses no reader data.
+
+We also ran a separate demonstration with the default, Catholic community and Buddhist community presets. We supplied two synthetic reports supporting Sunday opening at a food distribution site. We repeated the same test with two pairs of domain identifiers drawn from the presets. Only the identifiers changed between pairs. In each pair we held the texts and labels fixed across the three profiles. The six runs measure the preset lookup and decision rule. No publisher supplied these reports and no participant disclosed a religious affiliation.
+
+\textbf{Matching and reset control.} We then repeated the food distribution example with the news matcher assigning the stance of each report. For each pair we used the default profile, the preset that promotes both outlets, that preset with its second outlet blocked, and the restored default. The eight runs used a temporary profile and database. We recorded the effective tiers, retained matches, support and verdict. The inputs were the following simulated snippets.
+
+\vn{Điểm phát thực phẩm mở cửa vào Chủ nhật.} \vn{Lịch nhận thực phẩm có cả ngày Chủ nhật.}
+
+No live search, browser interaction or user study was involved. The six preset runs, eight matching runs and nine library comparisons are repeated checks on two claims. They do not add 23 independent samples to the benchmark.
+
+\section{Reproducibility Protocol}
+\label{sec:reproducibility}
+
+All reported tables, statistical intervals, and figures can be regenerated offline once the two pretrained models are cached locally:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+    \item \textbf{Deterministic Environment and Splits:} Experiments run on Python~3.13.1 and CPU-only PyTorch~2.11.0 with the pinned software stack and hardware configuration of Sections~\ref{subsec:hardware_env}--\ref{subsec:software_stack}. The split conformal partition uses fixed seed $42$, the $2,000$-replicate bootstrap confidence intervals use fixed seed $20261226$, and verification itself is deterministic given supplied evidence.
+    \item \textbf{Frozen Artifacts and Secrets Hygiene:} All oracle predictions, SHA-256 code-and-dataset freeze manifests for out-of-template validation, and the local reference database ($2,829$ textbook passages and $684$ atomic facts) are versioned in the repository, while external search-API credentials are isolated in an untracked local configuration file. Exact command-line invocations and file paths are provided in Appendix~\ref{app:repro_cli} (Listing~\ref{lst:repro_commands}).
+\end{itemize}
+Live web search is not deterministic, so end-to-end runs with live retrieval may differ from the supplied-evidence results reported here.
+
+Building on the hardware environment, benchmark datasets, evaluation metrics, and test scenarios established above, Chapter~\ref{chap:results} presents the comparative empirical results, component-wise ablations, conformal calibration sweeps, qualitative case studies, and root-cause error analysis across all $230$ claims.

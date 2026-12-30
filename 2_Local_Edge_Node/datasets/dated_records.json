@@ -1,0 +1,187 @@
+{
+  "cv": {
+    "pattern": "điều 468|bộ luật dân sự|tranh chấp.*lãi suất",
+    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf#page=24",
+    "text": "Điều 468 BLDS 2015. Giới hạn chung của lãi vay thỏa thuận là 20%/năm, trừ luật chuyên ngành. Nếu đã thỏa thuận trả lãi nhưng lãi suất không rõ và có tranh chấp, áp dụng nửa mức giới hạn tại thời điểm trả nợ.",
+    "facts": {
+      "ceiling": 20,
+      "dispute_fraction": 0.5
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "ld": {
+    "pattern": "nghỉ hưu",
+    "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/8/46084/58727-1-20251309-1310125-vbhn-vpqh.pdf#page=71",
+    "text": "Điều 169 Bộ luật Lao động 2019. Lộ trình trong điều kiện bình thường kết thúc ở 62 tuổi với nam (2028), 60 tuổi với nữ (2035).",
+    "facts": {
+      "nam": [
+        62,
+        2028
+      ],
+      "nữ": [
+        60,
+        2035
+      ]
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "cc2": {
+    "pattern": "căn cước.*dưới (?:14|0?6) tuổi",
+    "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm",
+    "text": "Điều 19 Luật Căn cước cho phép cấp thẻ theo nhu cầu cho công dân Việt Nam chưa đủ 14 tuổi.",
+    "facts": {
+      "optional_until": 14
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "cc": {
+    "pattern": "giấy tờ.*sáp nhập|sáp nhập.*giấy tờ",
+    "url": "https://xaydungchinhsach.chinhphu.vn/sap-xep-sap-nhap-don-vi-hanh-chinh-nguoi-dan-co-phai-doi-lai-giay-to-so-do-119250316171510396.htm",
+    "text": "Sắp xếp đơn vị hành chính không tự động làm mất hiệu lực giấy tờ còn thời hạn.",
+    "facts": {
+      "auto_expiry": false
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "thi": {
+    "pattern": "thi tốt nghiệp thpt|đáp án.*tốt nghiệp",
+    "url": "https://xaydungchinhsach.chinhphu.vn/lich-thi-tot-nghiep-thpt-nam-2026-119260319121525172.htm",
+    "text": "Kỳ thi THPT năm 2026 diễn ra 11–12/6. Bộ GDĐT công bố đáp án ngày 19/6/2026.",
+    "facts": {
+      "year": 2026,
+      "exam": [
+        11,
+        12,
+        6
+      ],
+      "answers": [
+        19,
+        6
+      ],
+      "held": true
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "them": {
+    "pattern": "ôn thi.*(trường|cuối cấp)|dạy thêm",
+    "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/4/cong-bao-so-41-639135100277539406-ngay-12-05-47081_1777888352_signed.pdf#page=2",
+    "text": "Văn bản hợp nhất 04/VBHN-BGDĐT năm 2026 cho phép ôn thi tốt nghiệp trong trường không thu phí cho học sinh cuối cấp tự nguyện đăng ký theo kế hoạch trường.",
+    "facts": {
+      "voluntary": true,
+      "fee": 0
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "edu": {
+    "pattern": "sư phạm",
+    "url": "https://xaydungchinhsach.chinhphu.vn/diem-san-xet-tuyen-truong-dai-hoc-su-pham-tphcm-2026-119260711152322625.htm",
+    "text": "Thông báo ngưỡng xét tuyển năm 2026 của ĐH Sư phạm TP.HCM có phạm vi một trường, không xác nhận điểm trúng tuyển của mọi trường.",
+    "reviewed_on": "2026-12-12"
+  },
+  "vacc": {
+    "pattern": "tiêm chủng mở rộng",
+    "url": "https://cms.baochinhphu.vn/tien-do-dua-them-4-loai-vaccine-vao-chuong-trinh-tiem-chung-mo-rong-quoc-gia-102260930145117853.htm",
+    "text": "Bản tin tháng 9/2026 về tiến độ bổ sung vaccine vào chương trình tiêm chủng mở rộng quốc gia.",
+    "facts": {
+      "active_at": "2026-09-30"
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "vac": {
+    "pattern": "vắc.xin.*sởi|tiêm.*sởi",
+    "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/6/10-byt.pdf#page=3",
+    "text": "Thông tư 10/2024/TT-BYT, lịch tiêm chủng cho trẻ có vaccine phòng sởi.",
+    "reviewed_on": "2026-12-12"
+  },
+  "vne": {
+    "pattern": "vneid.*giấy phép lái xe|giấy phép lái xe.*vneid",
+    "url": "https://xaydungchinhsach.chinhphu.vn/co-phai-xuat-trinh-giay-phep-lai-xe-khi-da-tich-hop-vao-tai-khoan-vneid-119240412183631978.htm",
+    "text": "Hướng dẫn của Bộ Công an về giấy phép lái xe đã tích hợp trên VNeID.",
+    "reviewed_on": "2026-12-12"
+  },
+  "gdp": {
+    "pattern": "gdp|thất nghiệp|suy thoái|chỉ số giá tiêu dùng|\\bcpi\\b|kinh tế.*tăng trưởng",
+    "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+    "text": "Cục Thống kê, quý III/2026, GDP tăng 9,95% so với cùng kỳ, thất nghiệp trong độ tuổi lao động 2,22%. Chín tháng 2026, GDP tăng 9,01%, CPI bình quân tăng 4,52%.",
+    "facts": {
+      "year": 2026,
+      "growth_9m": 9.01,
+      "growth_q3": 9.95,
+      "unemployment_q3": 2.22,
+      "cpi_9m": 4.52
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "ls": {
+    "pattern": "lương cơ sở",
+    "url": "https://xaydungchinhsach.chinhphu.vn/tu-01-7-chinh-phu-tang-luong-co-so-119260517100243881.htm",
+    "text": "Mức lương cơ sở áp dụng từ 1/7/2026 là 2.530.000 đồng/tháng.",
+    "facts": {
+      "amount": 2530000,
+      "start": "2026-07-01",
+      "reviewed_through": "2026-12-12"
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "bank2": {
+    "pattern": "tái cấp vốn",
+    "url": "https://xaydungchinhsach.chinhphu.vn/nhnn-tiep-tuc-dieu-chinh-lai-suat-dieu-hanh-119230616150218505.htm",
+    "text": "Quyết định tháng 6/2023 điều chỉnh lãi suất tái cấp vốn từ 5% xuống 4,5%/năm. Cần kiểm tra các lần điều chỉnh sau đó.",
+    "facts": {
+      "rate": 4.5,
+      "as_of": "2023-06-19"
+    },
+    "reviewed_on": "2026-12-12"
+  },
+  "fuel": {
+    "pattern": "giá (xăng|dầu)",
+    "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+    "text": "Kỳ 10/12/2026. Giá trần E5RON92 là 17.928 đồng/lít. E10RON95-III khác RON95-III. Giá trần không xác nhận giá bán tại một cửa hàng.",
+    "reviewed_on": "2026-12-12"
+  },
+  "f4": {
+    "pattern": "giá (xăng|dầu)",
+    "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-9-4-2026.html",
+    "text": "Kỳ 9/4/2026. Giá trần E5RON92 là 22.344 đồng/lít, RON95-III là 23.543 đồng/lít. Cần xác định kỳ điều hành và vùng bán.",
+    "reviewed_on": "2026-12-12"
+  },
+  "gold2": {
+    "pattern": "giá vàng",
+    "url": "https://tragiavang.com/gia-vang/sjc",
+    "text": "Dữ liệu SJC ngày 12/12/2026 phân biệt sản phẩm, giá mua và giá bán. Cần xác định chiều giao dịch và thời điểm.",
+    "reviewed_on": "2026-12-12"
+  },
+  "usd": {
+    "pattern": "tỷ giá trung tâm",
+    "url": "https://www.vietinbank.vn/ca-nhan/ty-gia-khcn?t=rate",
+    "text": "VietinBank công bố tỷ giá tham chiếu ngày 11/12/2026. Trang động, cần xác nhận phiên áp dụng.",
+    "reviewed_on": "2026-12-12"
+  },
+  "rice": {
+    "pattern": "giá gạo",
+    "url": "https://thannong.net/kho-tien-ich/tra-cuu-gia-nong-san.html",
+    "text": "Bảng tham khảo ngày 12/12/2026 dùng đồng/kg. Chưa xác nhận giá xuất khẩu USD/tấn.",
+    "reviewed_on": "2026-12-12"
+  },
+  "sav": {
+    "pattern": "lãi suất tiết kiệm",
+    "url": "https://aristock.vn/vi-mo/vn-dep12-big4",
+    "text": "Bảng bình quân huy động Big4 kỳ hạn 12 tháng cập nhật ngày 11/12/2026, cần xác nhận thời điểm áp dụng.",
+    "reviewed_on": "2026-12-12"
+  },
+  "admit": {
+    "pattern": "thí sinh tự do.*tốt nghiệp",
+    "url": "https://chinhsachonline.chinhphu.vn/thi-sinh-tu-do-co-phai-thi-du-4-mon-tot-nghiep-thpt-87808.htm",
+    "text": "Tuyển sinh 2026. Thí sinh đã tốt nghiệp có thể đăng ký các môn trong tổ hợp xét tuyển phù hợp. Điều kiện xét tuyển vẫn áp dụng.",
+    "reviewed_on": "2026-12-12"
+  },
+  "metro": {
+    "pattern": "metro số 1.*bến thành.*suối tiên",
+    "url": "https://tphcm.chinhphu.vn/chinh-thuc-van-hanh-metro-so-1-101241222121342133.htm",
+    "text": "TP.HCM công bố vận hành tuyến metro Bến Thành – Suối Tiên ngày 22/12/2024.",
+    "facts": {
+      "opened": "2024-12-22"
+    },
+    "reviewed_on": "2026-12-12"
+  }
+}

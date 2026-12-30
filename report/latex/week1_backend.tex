@@ -1,0 +1,18 @@
+The offline backend used the embedding router and a temporary snapshot of the local database. Web search was disabled. On the same 180 claims as the oracle run, the router selected the annotated domain for 148/180 claims. The backend matched 41/180 reference verdicts (22.78\%). It reported zero sources on 132/180 requests. The oracle experiment and application use different decision paths, so the difference cannot be attributed to routing alone.
+
+\begin{table}[htbp]
+\centering
+\caption{Offline backend time per claim in milliseconds. Two warm-up requests and explicit model loading were excluded.}
+\label{tab:latency_profile}
+\begin{tabular}{lrrr}
+\toprule
+Stage & Mean & P50 & P95 \\
+\midrule
+Routing & 60.97 & 50.97 & 131.88 \\
+Verification including retrieval & 2039.55 & 17.55 & 1173.11 \\
+Total & 2100.52 & 78.81 & 1210.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The slowest request, \texttt{MC21}, took 137.58 seconds and remains in the mean. The run used four PyTorch CPU threads. Requests with no matching evidence may return quickly. These measurements characterize this offline configuration only. They exclude web search latency and cannot support a speedup claim against separately timed baselines.

@@ -1,0 +1,345 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================================================
+% 1. ENCODING, FONTS & VIETNAMESE SUPPORT (OVERLEAF READY)
+% Keeps English as main language ("Chapter", "Table", "Appendix")
+% while rendering Vietnamese terms & names cleanly via T5 encoding
+% =========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T5,T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{} % Times New Roman metric-compatible font with T1 & T5 support
+\usepackage[vietnamese,english]{babel}
+
+% Helper macros for Vietnamese examples and proper names
+\newcommand{\vn}[1]{\textit{\foreignlanguage{vietnamese}{#1}}}
+\newcommand{\vnname}[1]{{\fontencoding{T5}\selectfont #1}}
+
+% =========================================================
+% 2. PAGE GEOMETRY, GRAPHICS & TYPOGRAPHY
+% =========================================================
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[verbose=silent]{microtype}
+\usepackage{titlesec}
+\emergencystretch=1.5em
+
+% Official HCM-IU Navy Blue for cover frame
+\definecolor{IUBlue}{RGB}{24,64,142}
+
+% =========================================================
+% 3. MATHEMATICS, TABLES, LISTINGS & CITATIONS
+% =========================================================
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist[itemize]{label=--}
+\usepackage{listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=IUBlue,citecolor=IUBlue,urlcolor=IUBlue]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+%% IEEE-STYLE RULED ALGORITHM FLOAT ENVIRONMENT
+\floatstyle{ruled}
+\newfloat{algorithm}{htbp}{loa}[chapter]
+\floatname{algorithm}{Algorithm}
+
+%% CUSTOMIZE LISTINGS (HCM-IU CSE Template)
+\lstdefinestyle{mystyle}{
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    frame=single,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{black},
+    showstringspaces=false,
+}
+\lstset{style=mystyle}
+
+%% CUSTOMIZE CHAPTER & SECTION TITLES (HCM-IU CSE Template)
+\titleformat{\chapter}[display]
+  {\Huge\bfseries\centering}{\chaptername~\thechapter}
+  {0pt}
+  {\Huge}
+\titlespacing*{\chapter}
+  {0pt}
+  {*0}
+  {1em}
+\titleformat{\section}
+  {\Large\bfseries\raggedright}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\large\bfseries\raggedright}{\thesubsection}{1em}{}
+
+%% FIX APPENDIX LABELING (HCM-IU CSE Template)
+\makeatletter
+\newcommand\AppendixName{Appendix}
+\let\oldappendix\appendix
+\renewcommand{\appendix}{%
+  \oldappendix
+  \renewcommand{\chaptername}{\AppendixName}
+  \renewcommand{\thechapter}{\@Alph\c@chapter}
+}
+\makeatother
+
+% =========================================================
+% DOCUMENT BODY
+% =========================================================
+\begin{document}
+
+% Disable hyperref page anchors on unnumbered Cover & Signature pages
+% to prevent duplicate 'page.1' PDF destination warnings
+\hypersetup{pageanchor=false}
+
+% ---------------------------------------------------------
+% COVER PAGE (HCM-IU School of Computer Science & Engineering)
+% ---------------------------------------------------------
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[color=IUBlue, line width=2.2pt]
+            ([xshift=1.6cm, yshift=-1.6cm]current page.north west)
+            rectangle
+            ([xshift=-1.6cm, yshift=1.6cm]current page.south east);
+        \draw[color=IUBlue, line width=0.8pt]
+            ([xshift=1.82cm, yshift=-1.82cm]current page.north west)
+            rectangle
+            ([xshift=-1.82cm, yshift=1.82cm]current page.south east);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.6cm}
+
+    {\fontsize{13}{18}\selectfont\bfseries
+        VIETNAM NATIONAL UNIVERSITY OF HO CHI MINH CITY\\[0.25cm]
+        THE INTERNATIONAL UNIVERSITY\\[0.25cm]
+        SCHOOL OF COMPUTER SCIENCE AND ENGINEERING\par
+    }
+
+    \vspace{1.8cm}
+
+    % University Logo (loads IU.png automatically when present)
+    \IfFileExists{IU.png}{%
+        \includegraphics[width=3.6cm]{IU.png}\par
+    }{%
+        \vspace{3.6cm}
+    }
+
+    \vspace{2.0cm}
+
+    {\fontsize{15.5}{22}\selectfont\bfseries
+        DOMAIN-DECOMPOSED MULTI-SOURCE VERIFICATION\\[0.2cm]
+        FOR LLM HALLUCINATION DETECTION\par
+    }
+
+    \vspace{1.8cm}
+
+    {\normalsize By\par}
+    \vspace{0.35cm}
+
+    {\fontsize{12}{17}\selectfont\bfseries
+        Student: Vo Hoang Hiep - ITCSIU22261\\[0.15cm]
+        Thesis Advisor: Dr. Tran Thanh Tung\par
+    }
+
+    \vfill
+
+    {\normalsize\itshape
+        A thesis submitted to the School of Computer Science and Engineering\\
+        in partial fulfillment of the requirements for the degree of\\
+        Bachelor of Engineering in Computer Science\par
+    }
+
+    \vspace*{0.5cm}
+\end{titlepage}
+
+% ---------------------------------------------------------
+% SIGNATURE PAGE (HCM-IU Thesis Committee Approval Page)
+% Scoped inside \begingroup...\endgroup so \centering and
+% \singlespacing do not affect subsequent chapters
+% ---------------------------------------------------------
+\clearpage
+\begingroup
+    \singlespacing
+    \thispagestyle{empty}
+    \centering
+    \textbf{\large DOMAIN-DECOMPOSED MULTI-SOURCE VERIFICATION\\FOR LLM HALLUCINATION DETECTION}\par
+    \vspace{2.8cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][l]{\text{APPROVED BY:}}\par
+    \vspace{1.65cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][l]{\underline{\hspace{7cm}}}\par
+    \hspace{7cm}%
+    \makebox[7cm][l]{\textit{Dr. Tran Thanh Tung, Advisor}}\par
+    \vspace{1.65cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][l]{\underline{\hspace{7cm}}}\par
+    \hspace{7cm}%
+    \makebox[7cm][l]{\textit{Committee Member Name Here}}\par
+    \vspace{1.65cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][l]{\underline{\hspace{7cm}}}\par
+    \hspace{7cm}%
+    \makebox[7cm][l]{\textit{Committee Member Name Here}}\par
+    \vspace{1.65cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][l]{\underline{\hspace{7cm}}}\par
+    \hspace{7cm}%
+    \makebox[7cm][l]{\textit{Committee Member Name Here}}\par
+    \vspace{1.65cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][l]{\underline{\hspace{7cm}}}\par
+    \hspace{7cm}%
+    \makebox[7cm][l]{\textit{Committee Member Name Here}}\par
+    \vspace{0.75cm}
+
+    \hspace{7cm}%
+    \makebox[7cm][r]{\text{THESIS COMMITTEE}}\par
+\endgroup
+
+% ---------------------------------------------------------
+% FRONT MATTER (Roman Page Numbering: i, ii, iii...)
+% ---------------------------------------------------------
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+
+First and foremost, I would like to express my sincere gratitude to my thesis advisor, \textbf{Dr.~Tran Thanh Tung}, for his dedicated guidance, constructive critiques, and continuous encouragement throughout the formulation and execution of this research. His insights into system design, empirical evaluation, and scholarly writing greatly shaped the direction of this thesis.
+
+I am also grateful to the faculty members and staff of the School of Computer Science and Engineering, International University --- Vietnam National University of Ho Chi Minh City, for providing a strong academic foundation during my undergraduate studies. Finally, I thank my family and peers for their support throughout this journey.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Large language models (LLMs) can give convincing answers that contain incorrect figures, omit important conditions, or cite information that is out of date. This thesis presents Domain-Decomposed Multi-Source Verification (DD-MSV), a system that checks Vietnamese claims on a local computer. It splits a long answer into smaller claims and checks each claim using rules suited to its topic.
+
+For mathematics, the system checks formulas against textbooks and symbolic calculations. For statutory claims, it checks the official text that applies to the case and date. For social news, the system weighs current reports from independent sources. People and communities may trust different sources, so DD-MSV lets users adjust a source trust profile and shows the evidence behind its assessment. When the evidence is weak or conflicting, the system can leave the claim unresolved.
+
+The evaluation compares DD-MSV with neural text-matching baselines on three Vietnamese claim sets. It examines accuracy, when the verifier chooses to give a definite answer, and the time it takes to run on a consumer CPU.
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{\listfigurename}
+
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{\listtablename}
+
+\clearpage
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{} >{\bfseries}p{3.2cm} p{11.8cm} @{}}
+\toprule
+\textbf{Abbreviation} & \textbf{Full Form / Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Abbreviation} & \textbf{Full Form / Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+API & Application Programming Interface \\
+AST & Abstract Syntax Tree \\
+CAS & Computer Algebra System \\
+CDSI & Contextual Distortion Severity Index \\
+CGV & Curriculum-Grounded Verifier \\
+CI & Confidence Interval \\
+CoVe & Chain-of-Verification \\
+CPU & Central Processing Unit \\
+CSP & Content-Security-Policy \\
+DD-MSV & Domain-Decomposed Multi-Source Verification \\
+DOM & Document Object Model \\
+E2E & End-to-End \\
+ECE & Expected Calibration Error \\
+FDR & False Discovery Rate \\
+FEVER & Fact Extraction and VERification \\
+FL & Federated Learning \\
+GDPT 2018 & 2018 General Education Curriculum (\vn{Chương trình Giáo dục Phổ thông 2018}) \\
+GPU & Graphics Processing Unit \\
+HDR & Hallucination Detection Rate \\
+HITL & Human-in-the-Loop \\
+JSON & JavaScript Object Notation \\
+JTI & Journalism Trust Initiative \\
+KB & Knowledge Base \\
+KG & Knowledge Graph \\
+KGAT & Kernel Graph Attention Network \\
+LLM & Large Language Model \\
+MOET & Ministry of Education and Training (Vietnam) \\
+NLI & Natural Language Inference \\
+OCR & Optical Character Recognition \\
+ONNX & Open Neural Network Exchange \\
+OOS & Out-of-Scope \\
+RAG & Retrieval-Augmented Generation \\
+RAM & Random Access Memory \\
+RARR & Retrofit Attribution using Research and Revision \\
+RBAC & Role-Based Access Control \\
+RQ & Research Question \\
+SAFE & Search-Augmented Factuality Evaluation \\
+SHA-256 & Secure Hash Algorithm 256-bit \\
+STEM & Science, Technology, Engineering, and Mathematics \\
+SW-FActScore & Salience-Weighted Atomic Factuality Score \\
+TSCV & Tiered Source Consensus Verifier \\
+TTXVN & Vietnam News Agency (\vn{Thông tấn xã Việt Nam}) \\
+UC & Use Case \\
+UML & Unified Modeling Language \\
+URL & Uniform Resource Locator \\
+VND & Vietnamese Dong \\
+\end{longtable}
+
+% ---------------------------------------------------------
+% MAIN MATTER (Arabic Page Numbering: starts directly at Page 1)
+% Reads directly from separate chapter .tex files
+% ---------------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapter1_introduction}
+\input{chapter2_motivation}
+\input{chapter3_methodology}
+\input{chapter4_experiments}
+\input{chapter5_results_discussion}
+\input{chapter6_conclusion}
+
+% ---------------------------------------------------------
+% REFERENCES
+% ---------------------------------------------------------
+\clearpage
+\bibliographystyle{IEEEtranN}
+\bibliography{references}
+
+% ---------------------------------------------------------
+% APPENDIX
+% ---------------------------------------------------------
+\appendix
+\input{appendix}
+
+\end{document}

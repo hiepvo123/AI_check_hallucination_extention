@@ -24,36 +24,93 @@
 #cfedrag-btn:active { transform: translateY(0); }
 #cfedrag-btn:disabled { opacity: .65; cursor: not-allowed; }
 
-/* --- Result Panel --- */
+#cfedrag-btn-trust-settings:hover {
+    background: #fab387 !important;
+    color: #11111b !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(250, 179, 135, 0.4) !important;
+}
+#cfedrag-btn-trust-settings:active {
+    transform: translateY(0);
+}
+
+/* --- Result Panel (Cỡ lớn, to rõ, dễ nhìn) --- */
 #cfedrag-panel {
     position: fixed;
-    bottom: 80px;
+    bottom: 24px;
     right: 24px;
-    z-index: 999998;
-    width: 340px;
-    max-height: 75vh;
+    z-index: 1000005;
+    width: 650px;
+    max-width: 95vw;
+    max-height: 86vh;
     overflow-y: auto;
-    background: #1e1e2e;
+    background: #181825;
     color: #cdd6f4;
     border: 1px solid #45475a;
-    border-radius: 14px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+    border-radius: 16px;
+    box-shadow: 0 16px 56px rgba(0,0,0,0.75);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13px;
+    font-size: 15px;
+    transition: width 0.25s ease, max-height 0.25s ease, font-size 0.2s ease;
+}
+
+#cfedrag-panel.cfedrag-wide {
+    width: 980px !important;
+    max-width: 96vw !important;
+    max-height: 90vh !important;
+    font-size: 16.5px !important;
+}
+
+#cfedrag-panel.cfedrag-huge {
+    width: 1220px !important;
+    max-width: 98vw !important;
+    max-height: 92vh !important;
+    font-size: 18px !important;
+}
+
+#cfedrag-panel.cfedrag-wide .panel-title {
+    font-size: 17.5px !important;
+}
+
+#cfedrag-panel.cfedrag-wide .source-item {
+    font-size: 15.5px !important;
+    padding: 12px 14px !important;
+}
+
+#cfedrag-panel.cfedrag-wide .source-snippet {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+}
+
+#cfedrag-panel.cfedrag-wide #panel-msg {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+#cfedrag-panel.cfedrag-huge .panel-title {
+    font-size: 19px !important;
+}
+
+#cfedrag-panel.cfedrag-huge .source-item {
+    font-size: 16.5px !important;
+}
+
+#cfedrag-panel.cfedrag-huge .source-snippet {
+    font-size: 15.5px !important;
 }
 
 .panel-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 16px 10px;
+    padding: 14px 18px 12px;
     border-bottom: 1px solid #313244;
 }
 #panel-title {
     flex: 1;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 800;
-    letter-spacing: .05em;
+    letter-spacing: .04em;
 }
 #panel-icon { font-size: 16px; }
 #btn-close-panel {
@@ -255,64 +312,64 @@
 }
 .workflow-step {
     counter-increment: step;
-    font-size: 12px;
+    font-size: 14px;
     color: #cdd6f4;
-    padding: 4px 0 4px 20px;
+    padding: 6px 0 6px 24px;
     position: relative;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 .workflow-step::before {
     content: counter(step);
     position: absolute;
     left: 0;
-    top: 4px;
-    width: 15px;
-    height: 15px;
-    line-height: 15px;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
     text-align: center;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     background: #45475a;
     color: #cdd6f4;
     border-radius: 50%;
 }
 
-#sources-list {
+#sources-list, #candidates-list {
     list-style: none;
     padding: 8px 0 0;
     margin: 8px 0 0;
     border-top: 1px solid #313244;
 }
 .source-item {
-    font-size: 11px;
+    font-size: 14.5px;
     color: #bac2de;
-    padding: 6px 0;
+    padding: 10px 0;
     border-bottom: 1px solid #313244;
-    line-height: 1.45;
+    line-height: 1.55;
 }
 .source-item:last-child { border-bottom: none; }
-.source-item a { color: #89b4fa; text-decoration: none; }
+.source-item a { color: #89b4fa; text-decoration: none; font-weight: 600; }
 .source-item a:hover { text-decoration: underline; }
-.source-snippet { color: #a6adc8; font-size: 11px; }
+.source-snippet { color: #a6adc8; font-size: 13.5px; line-height: 1.5; display: block; margin-top: 4px; }
 
 .tier-badge {
     display: inline-block;
     background: #f9e2af;
     color: #1e1e2e;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 800;
     border-radius: 4px;
-    padding: 1px 5px;
+    padding: 2px 6px;
     margin-right: 4px;
 }
 .nli-badge {
     display: inline-block;
     background: #313244;
     color: #89dceb;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     border-radius: 4px;
-    padding: 1px 5px;
+    padding: 2px 6px;
     margin-right: 4px;
 }
 
@@ -360,6 +417,33 @@
     box-shadow: 0 8px 32px rgba(0,0,0,0.45);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 13px;
+    transition: width 0.25s ease, max-height 0.25s ease, font-size 0.2s ease;
+}
+
+#cfedrag-panel.cfedrag-wide {
+    width: 780px !important;
+    max-width: 92vw !important;
+    max-height: 85vh !important;
+    font-size: 15px !important;
+}
+
+#cfedrag-panel.cfedrag-wide .panel-title {
+    font-size: 15.5px !important;
+}
+
+#cfedrag-panel.cfedrag-wide .source-item {
+    font-size: 14.5px !important;
+    padding: 10px 12px !important;
+}
+
+#cfedrag-panel.cfedrag-wide .source-snippet {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+}
+
+#cfedrag-panel.cfedrag-wide #panel-msg {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
 }
 #panel-multi-title {
     flex: 1;

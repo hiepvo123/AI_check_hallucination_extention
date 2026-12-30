@@ -1,0 +1,22 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,goal/.style={ellipse,draw,minimum width=5.2cm,minimum height=1.37cm,align=center,inner sep=1pt}]
+\draw[thick] (2,0) rectangle (13.9,-10.6);
+\node[font=\sffamily\bfseries] at (7.95,-.45) {DD-MSV};
+\node at (5,-.98) {Verification and personal settings};
+\node at (10.9,-.98) {Knowledge and collaboration};
+\foreach \x/\who in {0.8/Reader,15.1/Team member}{
+\draw[thick] (\x,-5.1) circle (.22) (\x,-5.32)--(\x,-6.05) ++(-.4,-.55)--(\x,-6.05)--++(.4,-.55) (\x,-5.58) ++(-.48,0)--++(.96,0);
+\node[align=center,font=\sffamily\footnotesize\bfseries] at (\x,-7) {\who};}
+\foreach \i/\a/\b/\c/\d in {
+0/UC1 Check a claim/Split and assess text/UC4a Add a passage/Update local references,
+1/UC1c Review a repair/Inspect cited evidence/UC4b Exchange packs/Import or export sources,
+2/UC1d Find more evidence/Expand the search/UC5a Manage a team/Create or join a group,
+3/UC2 Set source trust/Select or edit a profile/UC5b Discuss a claim/Share and comment,
+4/UC3 Give feedback/Flag a verdict or source/UC5c Sync sources/Apply team preferences}{
+\node[goal] (l\i) at (5,{-2.12-1.9*\i}) {\textbf{\a}\\\b};
+\node[goal] (r\i) at (10.9,{-2.12-1.9*\i}) {\textbf{\c}\\\d};
+\draw (1.35,-5.58)--(l\i.west) (14.55,-5.58)--(r\i.east);}
+\end{tikzpicture}
+\end{document}

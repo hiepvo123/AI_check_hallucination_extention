@@ -43,10 +43,13 @@ def _load_model():
         from configs.config import NLI_MODEL_NAME
         print(f"[Detector] Loading NLI model: {NLI_MODEL_NAME} ...")
         # num_labels=3 → CONTRADICTION(0), ENTAILMENT(1), NEUTRAL(2)
-        _model = CrossEncoder(NLI_MODEL_NAME, num_labels=3)
+        try:
+            _model = CrossEncoder(NLI_MODEL_NAME, num_labels=3, local_files_only=True)
+        except Exception:
+            _model = CrossEncoder(NLI_MODEL_NAME, num_labels=3)
         print("[Detector] NLI model loaded successfully.")
-    except ImportError:
-        print("[Detector] WARNING: sentence-transformers not installed. Using fallback heuristic.")
+    except Exception:
+        print("[Detector] WARNING: NLI model unavailable or offline. Using fallback heuristic.")
         _model = "fallback"
 
 
@@ -107,7 +110,7 @@ class HallucinationDetector:
             if getattr(self, '_lora_loaded', False) is False:
                 self.reload_lora_weights()
 
-            if _lora_model is not None:
+            if getattr(self, '_lora_trained', False) and _lora_model is not None:
                 from nlp_engine.retriever import _get_embedding
                 import torch
                 emb = _get_embedding(response)
@@ -152,11 +155,37 @@ class HallucinationDetector:
                 weights = data.get("global_weights")
                 if weights and np.sum(np.abs(weights)) > 0:
                     _lora_model.set_lora_weights(np.array(weights))
+                    # Chỉ đánh dấu "đã train" khi server có weights thật (sau >=1 round
+                    # aggregation). Trước đó LoRA chỉ là phép chiếu ngẫu nhiên cố định
+                    # (pretrained_W seed 42) -> output KHÔNG mang thông tin gì.
+                    self._lora_trained = True
                     print("\n[Detector] LORA weights updated successfully from server.")
             self._lora_loaded = True
         except Exception as e:
-            print("[Detector] Lỗi khi load LORA:", e)
-            self._lora_loaded = False
+            # Quan trọng: Đặt _lora_loaded = True để không retry liên tục gây timeout 2s mỗi claim khi server 8001 chưa bật
+            self._lora_loaded = True
+            self._lora_trained = False
+
+    def lora_probability(self, text: str):
+        """P(hallucination) do LoRA (học từ feedback người dùng qua FL) dự đoán cho
+        `text`, trong [0, 1]. Trả None nếu LoRA CHƯA được train (server chưa có
+        weights thật) hoặc có lỗi — caller phải coi None là "không có ý kiến"
+        chứ không phải 0.5. Dùng bởi nlp_engine/fl_calibration.py."""
+        if _model == "fallback":
+            return None
+        if getattr(self, '_lora_loaded', False) is False:
+            self.reload_lora_weights()
+        if not getattr(self, '_lora_trained', False) or _lora_model is None:
+            return None
+        try:
+            from nlp_engine.retriever import _get_embedding
+            import torch
+            x = torch.tensor(_get_embedding(text), dtype=torch.float32)
+            with torch.no_grad():
+                return float(torch.sigmoid(_lora_model(x)[0]).item())
+        except Exception as e:
+            print("[Detector] Lỗi lora_probability:", e)
+            return None
 
     def detect_batch(self, pairs: list[Tuple[str, str]]) -> list[dict]:
         """Detect nhiều cặp prompt-response cùng lúc (batch inference)."""
@@ -178,7 +207,7 @@ class HallucinationDetector:
             contradiction_score = float(probs[0])
             
             # --- TÍCH HỢP LORA CHO BATCH ---
-            if _lora_model is not None:
+            if getattr(self, '_lora_trained', False) and _lora_model is not None:
                 try:
                     from nlp_engine.retriever import _get_embedding
                     import torch

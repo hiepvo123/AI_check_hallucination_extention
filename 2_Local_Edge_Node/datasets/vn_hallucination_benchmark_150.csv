@@ -1,0 +1,151 @@
+﻿id,branch,sub_topic,hallucination_type,difficulty,gold_verdict,claim,num_evidences,primary_evidence_domain
+L01,law,Traffic_ND168_Moto,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy vượt đèn đỏ bị phạt tiền từ 4 triệu đến 6 triệu đồng.",2,vbpl.vn
+L02,law,Traffic_ND168_Moto,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Năm 2025, theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ chỉ bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng.",2,vbpl.vn
+L03,law,Traffic_ND168_Moto,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy vượt đèn đỏ bị phạt tiền từ 10 triệu đến 12 triệu đồng.",2,vbpl.vn
+L04,law,Traffic_ND168_Moto,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người đi xe máy vượt đèn đỏ bị phạt tiền từ 18 triệu đến 20 triệu đồng.",2,vbpl.vn
+L05,law,Traffic_ND168_Moto,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, lỗi xe máy vượt đèn đỏ chỉ bị phạt tiền từ 200.000 đồng đến 400.000 đồng.",2,vbpl.vn
+L06,law,Traffic_ND168_Car,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô vượt đèn đỏ bị phạt tiền từ 18 triệu đến 20 triệu đồng.",2,vbpl.vn
+L07,law,Traffic_ND168_Car,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, tài xế xe ô tô vượt đèn đỏ chỉ bị phạt tiền từ 4 triệu đến 6 triệu đồng như quy định cũ.",2,vbpl.vn
+L08,law,Traffic_ND168_Car,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô vượt đèn đỏ bị phạt tiền từ 30 triệu đến 40 triệu đồng.",2,vbpl.vn
+L09,law,Traffic_ND168_Car,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người lái xe ô tô vượt đèn đỏ bị phạt tiền từ 8 triệu đến 10 triệu đồng.",2,vbpl.vn
+L10,law,Traffic_ND168_Car,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô vượt đèn đỏ bị phạt tiền từ 50 triệu đến 60 triệu đồng.",2,vbpl.vn
+L11,law,Traffic_Alcohol_Moto,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy có nồng độ cồn chưa vượt quá 50 miligam/100 mililít máu bị phạt tiền từ 2 triệu đến 3 triệu đồng.",2,vbpl.vn
+L12,law,Traffic_Alcohol_Moto,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy có nồng độ cồn chưa vượt quá 50 miligam/100 mililít máu chỉ bị phạt tiền từ 500.000 đồng đến 1.000.000 đồng.",2,vbpl.vn
+L13,law,Traffic_Alcohol_Moto,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy có nồng độ cồn vượt quá 80 miligam/100 mililít máu bị phạt tiền từ 8 triệu đến 10 triệu đồng.",2,vbpl.vn
+L14,law,Traffic_Alcohol_Moto,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy có nồng độ cồn kịch khung vượt quá 80 miligam/100 mililít máu bị phạt tiền từ 6 triệu đến 8 triệu đồng.",2,vbpl.vn
+L15,law,Traffic_Alcohol_Moto,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người lái xe máy vi phạm nồng độ cồn vượt quá 80 miligam/100 mililít máu bị phạt tiền từ 18 triệu đến 20 triệu đồng.",2,vbpl.vn
+L16,law,Traffic_Alcohol_Car,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có nồng độ cồn vượt quá 80 miligam/100 mililít máu bị phạt tiền từ 30 triệu đến 40 triệu đồng.",2,vbpl.vn
+L17,law,Traffic_Alcohol_Car,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô có nồng độ cồn vượt quá 80 miligam/100 mililít máu chỉ bị phạt tiền từ 16 triệu đến 18 triệu đồng.",2,vbpl.vn
+L18,law,Traffic_Alcohol_Car,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, tài xế xe ô tô vi phạm nồng độ cồn vượt quá 80 miligam/100 mililít máu bị phạt tiền từ 70 triệu đến 80 triệu đồng.",2,vbpl.vn
+L19,law,Traffic_Helmet,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy không đội mũ bảo hiểm bị phạt tiền từ 400.000 đồng đến 600.000 đồng.",2,vbpl.vn
+L20,law,Traffic_Helmet,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người đi xe máy không đội mũ bảo hiểm bị phạt tiền từ 2 triệu đến 3 triệu đồng.",2,vbpl.vn
+L21,law,Traffic_Helmet,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người đi xe máy không đội mũ bảo hiểm chỉ bị phạt tiền từ 100.000 đồng đến 200.000 đồng.",2,vbpl.vn
+L22,law,Traffic_WrongWay,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy đi ngược chiều của đường một chiều bị phạt tiền từ 4 triệu đến 6 triệu đồng.",2,vbpl.vn
+L23,law,Traffic_WrongWay,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy đi ngược chiều chỉ bị phạt tiền từ 1 triệu đến 2 triệu đồng.",2,vbpl.vn
+L24,law,Traffic_WrongWay,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô đi ngược chiều của đường một chiều bị phạt tiền từ 18 triệu đến 20 triệu đồng.",2,vbpl.vn
+L25,law,Traffic_WrongWay,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô đi ngược chiều chỉ bị phạt tiền từ 4 triệu đến 6 triệu đồng.",2,vbpl.vn
+L26,law,Traffic_Phone,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người đang điều khiển xe máy sử dụng điện thoại di động bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng.",2,vbpl.vn
+L27,law,Traffic_Phone,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người đang điều khiển xe máy sử dụng điện thoại di động bị phạt tiền từ 4 triệu đến 6 triệu đồng.",2,vbpl.vn
+L28,law,Traffic_Phone,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô dùng tay cầm và sử dụng điện thoại khi đang di chuyển bị phạt tiền từ 4 triệu đến 6 triệu đồng.",2,vbpl.vn
+L29,law,Traffic_Phone,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe ô tô dùng tay sử dụng điện thoại khi lái xe chỉ bị phạt tiền từ 2 triệu đến 3 triệu đồng.",2,vbpl.vn
+L30,law,Traffic_Swerving,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy lạng lách, đánh võng trên đường bộ bị phạt tiền từ 8 triệu đến 10 triệu đồng.",2,vbpl.vn
+L31,law,Traffic_Swerving,Polarity_Reversal,Hard,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người điều khiển xe máy lạng lách, đánh võng lần đầu bị tịch thu phương tiện ngay lập tức và phạt từ 8 triệu đến 10 triệu đồng.",2,vbpl.vn
+L32,law,Traffic_Swerving,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Nghị định 168/2024/NĐ-CP, người đi xe máy lạng lách, đánh võng chỉ bị phạt tiền từ 2 triệu đến 3 triệu đồng.",2,vbpl.vn
+L33,law,CivilCode_Art468,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo khoản 1 Điều 468 Bộ luật Dân sự 2015, lãi suất cho vay theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay.",2,vbpl.vn
+L34,law,CivilCode_Art468,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Điều 468 Bộ luật Dân sự 2015, lãi suất cho vay theo thỏa thuận tối đa lên tới 30%/năm của khoản tiền vay.",2,vbpl.vn
+L35,law,CivilCode_Art468,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Điều 468 Bộ luật Dân sự 2015, các bên được phép thỏa thuận lãi suất cho vay tối đa không quá 50%/năm.",2,vbpl.vn
+L36,law,CivilCode_Art468,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo Điều 468 Bộ luật Dân sự 2015, trần lãi suất cho vay theo thỏa thuận chỉ được tối đa là 12%/năm.",2,vbpl.vn
+L37,law,CivilCode_Art468,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo khoản 1 Điều 468 Bộ luật Dân sự 2015, lãi suất theo thỏa thuận không được vượt quá 20,5%/năm.",2,vbpl.vn
+L38,law,CivilCode_Art468,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Điều 468 Bộ luật Dân sự 2015, lãi suất cho vay dân sự theo thỏa thuận được phép lên đến 25%/năm.",2,vbpl.vn
+L39,law,CivilCode_Art468,Factual_Gold,Medium,CONFIRMED_TRUE,"Theo khoản 2 Điều 468 Bộ luật Dân sự 2015, nếu có tranh chấp mà không xác định rõ lãi suất thì lãi suất được xác định bằng 10%/năm.",2,vbpl.vn
+L40,law,CivilCode_Art468,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo khoản 2 Điều 468 Bộ luật Dân sự 2015, trường hợp không xác định rõ lãi suất và có tranh chấp thì lãi suất được tính bằng 15%/năm.",2,vbpl.vn
+L41,law,LaborCode_Art169,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu trong điều kiện lao động bình thường tăng theo lộ trình đến đủ 62 tuổi với lao động nam và đủ 60 tuổi với lao động nữ.",2,vbpl.vn
+L42,law,LaborCode_Art169,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu trong điều kiện lao động bình thường là đủ 65 tuổi đối với lao động nam và đủ 62 tuổi đối với lao động nữ.",2,vbpl.vn
+L43,law,LaborCode_Art169,Polarity_Reversal,Hard,CONFIRMED_FALSE,"Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu trong điều kiện bình thường là đủ 60 tuổi đối với lao động nam và đủ 62 tuổi đối với lao động nữ.",2,vbpl.vn
+L44,law,LaborCode_Art169,Lex_Posterior_Outdated,Hard,CONFIRMED_FALSE,"Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu của người lao động được giữ nguyên ở mức 60 tuổi đối với nam và 55 tuổi đối với nữ.",2,vbpl.vn
+L45,law,LaborCode_Art169,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu của cả lao động nam và lao động nữ đều bằng nhau ở mức đủ 65 tuổi.",2,vbpl.vn
+L46,law,LaborCode_Art169,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Điều 169 Bộ luật Lao động 2019, tuổi nghỉ hưu đối với lao động nam là đủ 67 tuổi và lao động nữ là đủ 65 tuổi.",2,vbpl.vn
+L47,law,LaborCode_Art169,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo khoản 2 Điều 169 Bộ luật Lao động 2019, lộ trình tăng tuổi nghỉ hưu đạt đủ 62 tuổi đối với lao động nam vào năm 2028.",2,vbpl.vn
+L48,law,LaborCode_Art169,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo khoản 2 Điều 169 Bộ luật Lao động 2019, lộ trình điều chỉnh tuổi nghỉ hưu đạt đủ 60 tuổi đối với lao động nữ vào năm 2035.",2,vbpl.vn
+L49,law,Traffic_ND168_Moto,Factual_Gold,Easy,CONFIRMED_TRUE,Nghị định 168/2024/NĐ-CP quy định mức phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người đi xe mô tô vượt đèn đỏ.,2,vbpl.vn
+L50,law,CivilCode_Art468,Factual_Gold,Easy,CONFIRMED_TRUE,Khoản 1 Điều 468 Bộ luật Dân sự 2015 quy định lãi suất theo thỏa thuận không được vượt quá 20%/năm.,2,vbpl.vn
+N01,parent_news,Edu_Exam,Factual_Gold,Easy,CONFIRMED_TRUE,"Ngày 19/6, Bộ Giáo dục và Đào tạo công bố đáp án chính thức các môn thi tốt nghiệp THPT.",2,moet.gov.vn
+N02,parent_news,Edu_Exam,Polarity_Reversal,Medium,CONFIRMED_FALSE,Bộ Giáo dục và Đào tạo chính thức thông báo hủy bỏ hoàn toàn kỳ thi tốt nghiệp THPT trên toàn quốc.,2,moet.gov.vn
+N03,parent_news,Edu_Exam,Polarity_Reversal,Medium,CONFIRMED_FALSE,Bộ Giáo dục và Đào tạo quyết định đình chỉ tổ chức kỳ thi tốt nghiệp THPT năm nay.,2,moet.gov.vn
+N04,parent_news,Edu_Exam,Polarity_Reversal,Hard,CONFIRMED_FALSE,Bộ Giáo dục và Đào tạo thông báo xóa bỏ kỳ thi tốt nghiệp THPT từ năm học này.,2,moet.gov.vn
+N05,parent_news,Edu_Exam,Polarity_Reversal,Medium,CONFIRMED_FALSE,Bộ Giáo dục và Đào tạo thông báo cấm dạy thêm hoàn toàn đối với học sinh cuối cấp ôn thi tốt nghiệp trong nhà trường.,2,moet.gov.vn
+N06,parent_news,Edu_Exam,Factual_Gold,Easy,CONFIRMED_TRUE,Bộ Giáo dục và Đào tạo cho phép tổ chức ôn thi tốt nghiệp miễn phí cho học sinh cuối cấp tại trường.,2,moet.gov.vn
+N07,parent_news,Family_IDCard,Factual_Gold,Easy,CONFIRMED_TRUE,Trẻ em dưới 6 tuổi được cấp thẻ căn cước kết hợp khi làm thủ tục đăng ký khai sinh.,2,mps.gov.vn
+N08,parent_news,Family_IDCard,Polarity_Reversal,Medium,CONFIRMED_FALSE,"Theo quy định mới, nhà nước cấm cấp thẻ căn cước cho tất cả công dân dưới 14 tuổi trên toàn quốc.",2,mps.gov.vn
+N09,parent_news,Family_IDCard,Polarity_Reversal,Medium,CONFIRMED_FALSE,Bộ Công an thông báo ngừng cấp thẻ căn cước cho trẻ em dưới 6 tuổi trên toàn quốc.,2,mps.gov.vn
+N10,parent_news,Family_IDCard,Polarity_Reversal,Hard,CONFIRMED_FALSE,Cơ quan công an nghiêm cấm cấp thẻ căn cước đối với trẻ em dưới 6 tuổi khi đăng ký khai sinh.,2,mps.gov.vn
+N11,parent_news,Family_IDCard,Factual_Gold,Easy,CONFIRMED_TRUE,Người dân đã có thể tích hợp giấy phép lái xe và thẻ bảo hiểm y tế lên ứng dụng định danh điện tử VNeID.,2,mps.gov.vn
+N12,parent_news,Tuition_Policy,Factual_Gold,Easy,CONFIRMED_TRUE,Quyết định miễn toàn bộ học phí cho học sinh từ mầm non đến hết trung học phổ thông công lập trên toàn quốc.,2,chinhphu.vn
+N13,parent_news,Tuition_Policy,Polarity_Reversal,Medium,CONFIRMED_FALSE,Bộ Giáo dục và Đào tạo chính thức quyết định tăng gấp đôi học phí đối với học sinh trung học phổ thông công lập trên toàn quốc.,2,chinhphu.vn
+N14,parent_news,Tuition_Policy,Polarity_Reversal,Medium,CONFIRMED_FALSE,Chính phủ thông báo thu thêm học phí đối với toàn bộ trẻ em mầm non công lập trên cả nước.,2,chinhphu.vn
+N15,parent_news,Tuition_Policy,Polarity_Reversal,Hard,CONFIRMED_FALSE,"Từ năm học mới, các trường công lập tăng mức thu học phí đối với cấp tiểu học và trung học cơ sở.",2,chinhphu.vn
+N16,parent_news,Health_Vaccine,Factual_Gold,Easy,CONFIRMED_TRUE,Bộ Y tế khuyến cáo phụ huynh đưa trẻ đi tiêm chủng đầy đủ vắc-xin phòng bệnh sởi theo chương trình tiêm chủng mở rộng.,2,moh.gov.vn
+N17,parent_news,Health_Vaccine,Polarity_Reversal,Medium,CONFIRMED_FALSE,Bộ Y tế ra quyết định bãi bỏ hoàn toàn chương trình tiêm chủng mở rộng cho trẻ em trên toàn quốc.,2,moh.gov.vn
+N18,parent_news,Macro_Economy,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Cục Thống kê, tăng trưởng GDP của Việt Nam quý III đạt 7,85%.",2,nso.gov.vn
+N19,parent_news,Macro_Economy,Numeric_Distortion,Medium,CONFIRMED_FALSE,Cục Thống kê công bố kinh tế Việt Nam 9 tháng đầu năm 2026 tăng trưởng kỷ lục trên 15%.,2,nso.gov.vn
+N20,parent_news,Macro_Economy,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Tổng cục Thống kê, chỉ số giá tiêu dùng CPI bình quân tăng vọt lên mức 18,5%.",2,nso.gov.vn
+N21,parent_news,Macro_Economy,Numeric_Distortion,Medium,CONFIRMED_FALSE,Ngân hàng Nhà nước điều chỉnh lãi suất tái cấp vốn tăng vọt lên 14%/năm.,2,sbv.gov.vn
+N22,parent_news,Macro_Economy,Polarity_Reversal,Hard,CONFIRMED_FALSE,Cục Thống kê xác nhận nền kinh tế Việt Nam rơi vào suy thoái sâu trong quý III.,2,nso.gov.vn
+N23,parent_news,Macro_Economy,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Tổng cục Thống kê, chỉ số giá tiêu dùng CPI bình quân được kiểm soát ở mức 3,88%.",2,nso.gov.vn
+N24,parent_news,Macro_Economy,Numeric_Distortion,Hard,CONFIRMED_FALSE,"Theo Cục Thống kê, tăng trưởng GDP của Việt Nam quý III chỉ đạt 2,15%.",2,nso.gov.vn
+N25,parent_news,Macro_Economy,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Tỷ lệ thất nghiệp trong độ tuổi lao động quý III tăng vọt lên 19,5% trên toàn quốc.",2,nso.gov.vn
+N26,parent_news,Macro_Economy,Factual_Gold,Easy,CONFIRMED_TRUE,"Ngân hàng Nhà nước duy trì lãi suất tái cấp vốn ở mức 4,5%/năm để hỗ trợ doanh nghiệp.",2,sbv.gov.vn
+N27,parent_news,Family_IDCard,Numeric_Distortion,Medium,CONFIRMED_FALSE,"Theo Luật Căn cước, mã số định danh cá nhân trên thẻ căn cước bao gồm 6 chữ số.",2,mps.gov.vn
+N28,parent_news,Family_IDCard,Factual_Gold,Easy,CONFIRMED_TRUE,"Theo Luật Căn cước, mã số định danh cá nhân của công dân là dãy số tự nhiên gồm 12 chữ số.",2,mps.gov.vn
+N29_ROUND_E5,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá xăng E5RON92 trong kỳ điều hành chiều 10/4 được niêm yết ở mức khoảng 26.390 đồng/lít.,3,baochinhphu.vn
+N30_ROUND_RON95,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá xăng RON95-III tại kỳ điều hành mới nhất ở mức khoảng 20.850 đồng/lít.,3,moit.gov.vn
+N31_ROUND_DIESEL,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá dầu diesel 0.05S bán lẻ trên thị trường ở mức 18.460 đồng/lít.,3,baochinhphu.vn
+N32_ROUND_KEROSENE,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá dầu hỏa bán lẻ trong kỳ điều hành này ở mức khoảng 18.710 đồng/lít.,3,moit.gov.vn
+N33_ROUND_MAZUT,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá dầu mazut bán lẻ được niêm yết ở mức 15.960 đồng/kg.,3,baochinhphu.vn
+N34_ROUND_E5_MAY,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá xăng E5RON92 bán lẻ ở mức khoảng 22.120 đồng/lít.,3,moit.gov.vn
+N35_ROUND_RON95_MAY,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá xăng RON95-III được niêm yết ở mức 23.540 đồng/lít.,3,baochinhphu.vn
+N36_ROUND_DIESEL_MAY,parent_news,Fuel_Price_Rounding,Retail_Rounding_Tolerance,Hard,CONFIRMED_TRUE,Giá dầu diesel 0.05S ở mức khoảng 19.890 đồng/lít.,3,moit.gov.vn
+N37_SYND_TUOITRE_3,parent_news,Editorial_Independence,Editorial_Syndication,Hard,INSUFFICIENT_EVIDENCE,Dự kiến thử nghiệm hệ thống đăng ký tuyển sinh đầu cấp trực tuyến mới tại một số quận nội thành.,3,tuoitre.vn
+N38_SYND_CAND_2,parent_news,Editorial_Independence,Editorial_Syndication,Hard,INSUFFICIENT_EVIDENCE,Đề xuất thí điểm lắp đặt cảm biến cảnh báo ngập nước tự động tại các cổng trường tiểu học.,2,cand.com.vn
+N39_SYND_TUOITRE_PLO,parent_news,Editorial_Independence,Editorial_Syndication,Hard,INSUFFICIENT_EVIDENCE,Khảo sát ý kiến phụ huynh về việc điều chỉnh giờ vào học buổi sáng sớm hơn 15 phút.,2,tuoitre.vn
+N40_SYND_TUOITRE_NLD,parent_news,Editorial_Independence,Editorial_Syndication,Hard,INSUFFICIENT_EVIDENCE,Đề xuất mở thêm các tuyến xe buýt trợ giá dành riêng cho học sinh trung học phổ thông.,2,tuoitre.vn
+N41_SYND_PLO_NLD,parent_news,Editorial_Independence,Editorial_Syndication,Hard,INSUFFICIENT_EVIDENCE,Thử nghiệm mô hình căng-tin thông minh không dùng tiền mặt tại 5 trường trung học cơ sở.,2,plo.vn
+N42_SYND_CAND_PAIR,parent_news,Editorial_Independence,Editorial_Syndication,Hard,INSUFFICIENT_EVIDENCE,Đề xuất bổ sung camera giám sát hành trình trên tất cả xe đưa đón học sinh tiểu học.,2,cand.vn
+N43_TEMP_GOLD_SJC,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,Giá vàng miếng SJC hôm nay tăng mạnh lên mức 135 triệu đồng/lượng.,5,nhandan.vn
+N44_TEMP_USD_RATE,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,Tỷ giá trung tâm VND/USD hôm nay được Ngân hàng Nhà nước công bố ở mức 25.120 đồng/USD.,5,sbv.gov.vn
+N45_TEMP_GOLD_RING,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,Giá vàng nhẫn trơn 9999 hôm nay đạt mức 131 triệu đồng/lượng.,5,baochinhphu.vn
+N46_TEMP_EXAM_DATE,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,Bộ Giáo dục và Đào tạo chốt lịch thi tốt nghiệp THPT diễn ra trong hai ngày 26 và 27/6.,5,moet.gov.vn
+N47_TEMP_BASE_SALARY,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,"Mức lương cơ sở hiện hành được điều chỉnh tăng lên 2,34 triệu đồng/tháng.",5,chinhphu.vn
+N48_TEMP_METRO_OPEN,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,Tuyến Metro số 1 Bến Thành - Suối Tiên đã chính thức vận hành thương mại phục vụ người dân.,5,baochinhphu.vn
+N49_TEMP_RICE_EXPORT,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,Giá gạo xuất khẩu 5% tấm của Việt Nam hôm nay đạt mức 580 USD/tấn.,5,moit.gov.vn
+N50_TEMP_SAVING_RATE,parent_news,Temporal_Freshness,Temporal_Supersession,Hard,CONFIRMED_TRUE,"Lãi suất tiết kiệm kỳ hạn 12 tháng tại nhóm ngân hàng quốc doanh hôm nay ở mức 4,7%/năm.",5,vneconomy.vn
+M01,math_textbook,Trig_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,"Với mọi góc lượng giác x, hệ thức cơ bản là sin^2(x) + cos^2(x) = 1.",1,sgk_toan_thpt
+M02,math_textbook,Trig_Grade11,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,"Với mọi góc lượng giác x, ta luôn có đẳng thức sin^2(x) - cos^2(x) = 1.",1,sgk_toan_thpt
+M03,math_textbook,Geometry_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Thể tích khối chóp có diện tích đáy B và chiều cao h là V = 1/3*B*h.,1,sgk_toan_thpt
+M04,math_textbook,Geometry_Grade12,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Thể tích khối chóp có diện tích đáy B và chiều cao h được tính bởi V = B*h.,1,sgk_toan_thpt
+M05,math_textbook,Geometry_Grade12,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Thể tích khối chóp có diện tích đáy B và chiều cao h được tính theo công thức V = 1/2*B*h.,1,sgk_toan_thpt
+M06,math_textbook,Geometry_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Thể tích khối lăng trụ có diện tích đáy B và chiều cao h là V = B*h.,1,sgk_toan_thpt
+M07,math_textbook,Geometry_Grade12,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Thể tích khối lăng trụ có diện tích đáy B và chiều cao h là V = 1/3*B*h.,1,sgk_toan_thpt
+M08,math_textbook,Geometry_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Thể tích khối cầu bán kính R được tính theo công thức V = 4/3*pi*R^3.,1,sgk_toan_thpt
+M09,math_textbook,Geometry_Grade12,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Thể tích khối cầu bán kính R được tính theo công thức V = 4*pi*R^3.,1,sgk_toan_thpt
+M10,math_textbook,Geometry_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Diện tích mặt cầu bán kính R là S = 4*pi*R^2.,1,sgk_toan_thpt
+M11,math_textbook,Geometry_Grade12,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Diện tích mặt cầu bán kính R là S = 2*pi*R^2.,1,sgk_toan_thpt
+M12,math_textbook,Calculus_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,Đạo hàm của hàm số sin trên R là (sin(x))' = cos(x).,1,sgk_toan_thpt
+M13,math_textbook,Calculus_Grade11,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Đạo hàm của hàm số sin trên R là (sin(x))' = -cos(x).,1,sgk_toan_thpt
+M14,math_textbook,Calculus_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,Đạo hàm của hàm số cos trên R là (cos(x))' = -sin(x).,1,sgk_toan_thpt
+M15,math_textbook,Calculus_Grade11,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Đạo hàm của hàm số cos trên R là (cos(x))' = sin(x).,1,sgk_toan_thpt
+M16,math_textbook,Algebra_Grade10,Factual_Gold,Easy,CONFIRMED_TRUE,Biệt thức của phương trình bậc hai ax^2 + bx + c = 0 là Delta = b^2 - 4*a*c.,1,sgk_toan_thpt
+M17,math_textbook,Algebra_Grade10,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Biệt thức của phương trình bậc hai ax^2 + bx + c = 0 là Delta = b^2 + 4*a*c.,1,sgk_toan_thpt
+M18,math_textbook,Sequence_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,Số hạng tổng quát của cấp số cộng có số hạng đầu u1 và công sai d là un = u1 + (n - 1)*d.,1,sgk_toan_thpt
+M19,math_textbook,Sequence_Grade11,Symbolic_Formula_Error,Medium,CONFIRMED_FALSE,Số hạng tổng quát của cấp số cộng có số hạng đầu u1 và công sai d là un = u1 + n*d.,1,sgk_toan_thpt
+M20,math_textbook,Calculus_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,Đạo hàm của hàm số mũ tự nhiên y = e^x trên R là y' = e^x.,1,sgk_toan_thpt
+M21,math_textbook,Calculus_Grade11,KG_Constant_Error,Medium,CONFIRMED_FALSE,Đạo hàm của hàm số mũ y = e^x là x*e^(x-1) giống quy tắc hàm lũy thừa.,1,sgk_toan_thpt
+M22,math_textbook,Algebra_Grade10,Factual_Gold,Easy,CONFIRMED_TRUE,Đồ thị hàm số bậc hai y = ax^2 + bx + c (a != 0) là một đường parabol.,1,sgk_toan_thpt
+M23,math_textbook,Algebra_Grade10,KG_Constant_Error,Medium,CONFIRMED_FALSE,Hàm số bậc hai một ẩn có bậc cao nhất của biến x là bậc 3.,1,sgk_toan_thpt
+M24,math_textbook,Trig_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,"Trên tập số thực R, hàm số y = sin(x) có tập giá trị là đoạn [-1; 1] nên giá trị lớn nhất bằng 1.",1,sgk_toan_thpt
+M25,math_textbook,Trig_Grade11,KG_Constant_Error,Medium,CONFIRMED_FALSE,"Trên tập số thực R, hàm số y = sin(x) có giá trị lớn nhất bằng 2.",1,sgk_toan_thpt
+M26,math_textbook,Trig_Grade11,KG_Constant_Error,Medium,CONFIRMED_FALSE,"Trên tập số thực R, hàm số y = cos(x) có giá trị lớn nhất bằng 3.",1,sgk_toan_thpt
+M27,math_textbook,Calculus_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Nếu đạo hàm f'(x) > 0 với mọi x thuộc khoảng (a; b) thì hàm số f(x) đồng biến trên khoảng đó.,1,sgk_toan_thpt
+M28,math_textbook,Calculus_Grade12,Lexical_Math_Contrast,Medium,CONFIRMED_FALSE,Nếu đạo hàm f'(x) > 0 với mọi x thuộc khoảng (a; b) thì hàm số f(x) nghịch biến trên khoảng đó.,1,sgk_toan_thpt
+M29,math_textbook,Calculus_Grade12,Lexical_Math_Contrast,Medium,CONFIRMED_FALSE,Nếu đạo hàm f'(x) < 0 với mọi x thuộc khoảng (a; b) thì hàm số f(x) đồng biến trên khoảng đó.,1,sgk_toan_thpt
+M30,math_textbook,Trig_Grade11,Factual_Gold,Easy,CONFIRMED_TRUE,Hàm số y = cos(x) là hàm số chẵn trên tập xác định R.,1,sgk_toan_thpt
+M31,math_textbook,Trig_Grade11,Lexical_Math_Contrast,Medium,CONFIRMED_FALSE,Hàm số y = cos(x) là hàm số lẻ trên tập xác định R.,1,sgk_toan_thpt
+M32,math_textbook,Trig_Grade11,Lexical_Math_Contrast,Medium,CONFIRMED_FALSE,Hàm số y = sin(x) là hàm số chẵn trên tập xác định R.,1,sgk_toan_thpt
+M33,math_textbook,Combinatorics_Grade10,Factual_Gold,Easy,CONFIRMED_TRUE,Chỉnh hợp chập k của n phần tử khác với tổ hợp ở chỗ chỉnh hợp có phân biệt thứ tự các phần tử.,1,sgk_toan_thpt
+M34,math_textbook,Combinatorics_Grade10,Lexical_Math_Contrast,Hard,CONFIRMED_FALSE,Chỉnh hợp chập k của n phần tử hoàn toàn không phân biệt thứ tự các phần tử được chọn.,1,sgk_toan_thpt
+M35,math_textbook,Calculus_Grade11,Lexical_Math_Contrast,Hard,CONFIRMED_FALSE,Mọi hàm số liên tục tại điểm x0 thì luôn có đạo hàm tại điểm x0 đó.,1,sgk_toan_thpt
+M36,math_textbook,Calculus_Grade12,Lexical_Math_Contrast,Medium,CONFIRMED_FALSE,Nếu f'(x) đổi dấu từ âm sang dương khi x đi qua điểm x0 thì hàm số đạt cực đại tại x0.,1,sgk_toan_thpt
+M37_GRAPH_PARABOLA_TRUE,math_textbook,Graph_Parabola_Grade10,Factual_Gold,Easy,CONFIRMED_TRUE,"Đồ thị hàm số y = x^2 - 4x + 3 có đỉnh I(2; -1), trục đối xứng x = 2 và bề lõm quay lên trên.",1,sgk_toan_thpt
+M38_GRAPH_PARABOLA_VERTEX,math_textbook,Graph_Parabola_Grade10,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số y = x^2 - 4x + 3 có tọa độ đỉnh là I(-2; 15) và bề lõm quay lên trên.,1,sgk_toan_thpt
+M39_GRAPH_PARABOLA_CONCAVITY,math_textbook,Graph_Parabola_Grade10,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số y = -x^2 + 2x + 1 có đỉnh I(1; 2) và bề lõm quay lên trên.,1,sgk_toan_thpt
+M40_GRAPH_PARABOLA_AXIS,math_textbook,Graph_Parabola_Grade10,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số y = x^2 - 6x + 5 có trục đối xứng là đường thẳng x = -3.,1,sgk_toan_thpt
+M41_GRAPH_PARABOLA_DOWN_TRUE,math_textbook,Graph_Parabola_Grade10,Factual_Gold,Easy,CONFIRMED_TRUE,"Đồ thị hàm số y = -x^2 + 4x - 1 có đỉnh I(2; 3), trục đối xứng x = 2 và bề lõm quay xuống dưới.",1,sgk_toan_thpt
+M42_GRAPH_PARABOLA_VERTEX2,math_textbook,Graph_Parabola_Grade10,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số y = 2x^2 - 4x + 1 có tọa độ đỉnh là I(1; 3).,1,sgk_toan_thpt
+M43_GRAPH_RATIONAL_TRUE,math_textbook,Graph_Rational_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Đồ thị hàm số y = (2x + 1)/(x - 1) có tiệm cận đứng x = 1 và tiệm cận ngang y = 2.,1,sgk_toan_thpt
+M44_GRAPH_RATIONAL_SWAP,math_textbook,Graph_Rational_Grade12,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số y = (2x + 1)/(x - 1) có tiệm cận đứng x = 2 và tiệm cận ngang y = 1.,1,sgk_toan_thpt
+M45_GRAPH_RATIONAL_TRUE2,math_textbook,Graph_Rational_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Đồ thị hàm số y = (3x - 2)/(x + 2) có đường tiệm cận đứng x = -2 và tiệm cận ngang y = 3.,1,sgk_toan_thpt
+M46_GRAPH_RATIONAL_SIGN,math_textbook,Graph_Rational_Grade12,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số y = (3x - 2)/(x + 2) có đường tiệm cận đứng x = 2 và tiệm cận ngang y = 3.,1,sgk_toan_thpt
+M47_GRAPH_CUBIC_TRUE,math_textbook,Graph_Cubic_Grade12,Factual_Gold,Easy,CONFIRMED_TRUE,Đồ thị hàm số bậc ba y = x^3 - 3x + 1 có 2 điểm cực trị.,1,sgk_toan_thpt
+M48_GRAPH_CUBIC_FALSE,math_textbook,Graph_Cubic_Grade12,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số bậc ba y = x^3 + 3x + 2 có 2 điểm cực trị.,1,sgk_toan_thpt
+M49_GRAPH_CUBIC_DOUBLE_ROOT,math_textbook,Graph_Cubic_Grade12,Multimodal_Graph_Hallucination,Hard,CONFIRMED_FALSE,Đồ thị hàm số bậc ba y = x^3 - 3x^2 + 3x - 1 có 2 điểm cực trị.,1,sgk_toan_thpt
+M50_GRAPH_CUBIC_ZERO_TRUE,math_textbook,Graph_Cubic_Grade12,Factual_Gold,Medium,CONFIRMED_TRUE,Đồ thị hàm số bậc ba y = x^3 + 3x - 5 không có cực trị.,1,sgk_toan_thpt

@@ -1,0 +1,65 @@
+{
+  "id": "math_thpt_gdpt2018",
+  "name": "Toán Học THPT (Lớp 10, 11, 12 - GDPT 2018)",
+  "domain_type": "textbook",
+  "version": "2.0.0",
+  "owner_group": "to_toan_thpt",
+  "description": "Toàn bộ định lý, công thức đại số, giải tích, hình học không gian Oxyz và xác suất thống kê chuẩn GDPT 2018.",
+  "created_at": "2026-10-30T09:10:04.780102",
+  "updated_at": "2026-10-30T09:10:04.780102",
+  "content": {
+    "curriculum": "GDPT 2018",
+    "grades": [
+      "10",
+      "11",
+      "12"
+    ],
+    "passages": [
+      {
+        "text": "Điều kiện cần và đủ để hai vectơ a và b (với b khác vectơ-không) cùng phương là có một số thực k sao cho a = k*b.",
+        "subject": "Toán",
+        "grade": "10",
+        "textbook_name": "Toán 10 - Kết nối tri thức với cuộc sống"
+      },
+      {
+        "text": "Khai triển nhị thức Newton: Khai triển của (a + b)^n có đúng n + 1 số hạng.",
+        "subject": "Toán",
+        "grade": "10",
+        "textbook_name": "Toán 10 - Kết nối tri thức với cuộc sống"
+      },
+      {
+        "text": "Quy tắc tính đạo hàm của tích: Đạo hàm của tích hai hàm số u và v được tính theo công thức (u*v)' = u'*v + u*v'.",
+        "subject": "Toán",
+        "grade": "11",
+        "textbook_name": "Toán 11 - Kết nối tri thức với cuộc sống"
+      },
+      {
+        "text": "Tích có hướng của hai vectơ trong không gian Oxyz: Tích có hướng của hai vectơ a và b, ký hiệu [a, b], là một vectơ vuông góc với cả vectơ a và vectơ b.",
+        "subject": "Toán",
+        "grade": "12",
+        "textbook_name": "Toán 12 - Kết nối tri thức với cuộc sống"
+      },
+      {
+        "text": "Công thức Bayes: Cho hai biến cố A và B với P(B) > 0. Xác suất hậu nghiệm của biến cố A khi biết B được tính bằng P(A|B) = P(A) * P(B|A) / P(B).",
+        "subject": "Toán",
+        "grade": "12",
+        "textbook_name": "Toán 12 - Kết nối tri thức với cuộc sống"
+      }
+    ],
+    "cas_bindings": [
+      "integrate",
+      "diff",
+      "limit",
+      "solve",
+      "formula_equivalence"
+    ],
+    "active_verifiers": [
+      "SymPyCAS",
+      "KnowledgeGraphTriples",
+      "LexiconContrast",
+      "ComputationalProofEngine"
+    ]
+  },
+  "permission": "organization",
+  "integrity_hash": "2c003c6bea9bd450dfe4595d3d565d75022156597f5036f668a63b95f3324b54"
+}

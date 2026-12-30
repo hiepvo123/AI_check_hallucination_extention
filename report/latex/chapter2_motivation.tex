@@ -1,0 +1,254 @@
+% !TEX root = ./main.tex
+\chapter{RELATED WORK}
+\label{chap:motivation}
+
+What evidence would justify accepting a claim in a Vietnamese news report, a legal provision, or a mathematics textbook? Section~\ref{sec:hallucination_taxonomy} introduces four ways an LLM can distort a claim. Section~\ref{sec:paradigm_critique} reviews four approaches to factual verification. Section~\ref{sec:domain_methods} compares the checks each domain requires and examines how Vietnamese wording affects those checks. Section~\ref{sec:research_gaps} identifies gaps in applying the reviewed methods to this setting. Section~\ref{sec:design_motivation} translates these gaps into design requirements for DD-MSV. Section~\ref{sec:comparative_summary} compares those requirements with the capabilities of the reviewed approaches.
+
+\section{Background on LLM Hallucinations}
+\label{sec:hallucination_taxonomy}
+
+In natural language generation, hallucinations are commonly categorized into \textit{intrinsic} errors, which contradict user-supplied input, and \textit{extrinsic} errors, which conflict with verifiable world knowledge \cite{ji2023survey,min2023factscore}. Early fact-verification benchmarks such as FEVER \cite{thorne2018fever} primarily constructed extrinsic errors via localized entity or predicate substitutions. In real-world Vietnamese inquiries across law, public policy, and secondary education, however, inaccurate LLM outputs and online misinformation rarely take the form of random fabrications. Instead, qualitative inspection of practical queries highlights four recurring distortion patterns that retain substantial surface vocabulary overlap with authoritative documents:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.45em]
+    \item \textbf{Contextual Truncation and Scope Omission:} Many statutory and administrative provisions express conditional rules in which a consequence holds only for a restricted subset of subjects or circumstances. Summarization and question-answering models frequently drop these restrictive eligibility or exception clauses, generalizing a conditionally scoped rule---such as scholarship obligations under Decree 179 or region-specific tuition exemptions under Decree 81/2021/ND-CP---into an unconditional assertion \cite{shuster2021contrastive,mishra2024fine}.
+
+    \item \textbf{Clause Splicing and Entity--Attribute Misalignment:} When a reference passage enumerates multiple entities or quantitative tiers within the same paragraph---such as concurrent price adjustments for E5 RON 92 and RON 95-III gasoline, or graduated speeding and blood-alcohol brackets under Decree 168/2024/ND-CP---generative models often transpose numerical values across adjacent entities or attach an unsupported penalty to an otherwise accurate statement \cite{fabbri2022qafacteval,chen2023propsegment}. In multi-clause responses, this results in \textit{partial hallucinations} (half-truths) where accurate premises coexist with unsupported claims.
+
+    \item \textbf{Circumstantial and Temporal Context Shifts:} Statements that hold under a specific regulatory period or exceptional condition become inaccurate when presented as current general rules. Typical examples include citing superseded commodity pricing cycles, presenting preliminary ministry drafts (\vn{dự thảo}) or individual legislative proposals as enacted law, and applying aggravated penalty tiers (such as infractions causing traffic accidents) to ordinary violations \cite{kasai2023realtime,allein2023implicit}.
+
+    \item \textbf{Non-Commutative and Symbolic Perturbations:} In upper-secondary mathematics (\textit{GDPT 2018}), generated explanations often preserve textbook phrasing while inverting non-commutative operations---such as reversing definite integration bounds---omitting scalar coefficients, or dropping radical operators in coordinate distance formulas.
+\end{enumerate}
+
+Because all four distortion patterns preserve most content words from the underlying source material, verification pipelines that rely primarily on surface semantic similarity encounter systematic failure modes.
+
+\section{International Approaches to Claim Verification}
+\label{sec:paradigm_critique}
+
+Automated fact verification has progressed along four principal research directions. Below, we review representative studies within each paradigm and analyze their limitations with respect to the distortion patterns described in Section~\ref{sec:hallucination_taxonomy}.
+
+\subsection{Neural Natural Language Inference (NLI) Cross-Encoders}
+\label{subsec:nli_critique}
+
+A foundational line of work frames claim verification as Natural Language Inference, training transformer cross-encoders on claim--evidence corpora to predict \textit{Entailment}, \textit{Contradiction}, or \textit{Neutral} probabilities \cite{thorne2018fever,yin2019benchmarking}. Although compact encoders such as MiniLM or DeBERTa can run locally on consumer CPUs, empirical stress tests have documented persistent decision shortcuts in NLI models trained on standard crowdsourced datasets. Glockner et al.~\cite{glockner2018breaking} and Naik et al.~\cite{naik2018stress} showed that NLI systems degrade substantially on single-word antonym substitutions and basic numerical comparisons. Similarly, McCoy et al.~\cite{mccoy2019right} demonstrated via the HANS benchmark that standard NLI architectures rely on lexical-overlap and subsequence heuristics---frequently predicting \textit{Entailment} whenever hypothesis words appear in the premise, even if syntactic roles or logical conditions are reversed. Richardson et al.~\cite{richardson2020probing} further documented inconsistent transformer behavior on Boolean conjunctions, conditionals, and negation scope.
+
+These documented properties limit the reliability of standalone NLI verifiers on context-truncated or numerically perturbed claims. When a claim omits an exception clause or swaps two numbers present in a multi-entity paragraph, token overlap between the premise and hypothesis remains high, biasing cross-encoders toward false \textit{Entailment} predictions. Moreover, ensembling multiple NLI encoders may only partially mitigate this limitation: as noted by McCoy et al.~\cite{mccoy2019right}, lexical-overlap heuristics stem from shared artifacts in standard NLI training distributions rather than independent model variance, meaning different encoder architectures can exhibit correlated errors on high-overlap perturbations. Finally, neural cross-encoders output uncalibrated scalar probabilities without explicit clause-level provenance, making it difficult for end users to inspect which specific condition or quantity triggered a verdict.
+
+\subsection{Standard Retrieval-Augmented Verification and Web Grounding}
+\label{subsec:rag_critique}
+
+Retrieval-Augmented Generation (RAG) and web-grounded verification systems retrieve top-$k$ passages via dense embeddings or search engines to supply external evidence \cite{lewis2020retrieval}. While open-web retrieval addresses static knowledge cutoffs, standard similarity-based retrieval pipelines generally rank passages by semantic relevance without explicitly modeling temporal supersession or institutional source independence, giving rise to two vulnerabilities:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.4em]
+    \item \textbf{Temporal Obsolescence and Timestamp Ambiguity:} As demonstrated by Kasai et al.~\cite{kasai2023realtime} in \textit{RealTime QA} and Dhingra et al.~\cite{dhingra2022time}, verifying time-sensitive facts requires distinguishing current states from superseded records. On volatile queries such as retail fuel prices or amended administrative fines, archived articles from prior periods share identical domain terminology with current queries and frequently rank among top semantic matches. In practical web scraping, temporal disambiguation is further complicated by page-level metadata noise---such as live navigation-bar clocks, undated topic-tag pages, and relative temporal expressions (\vn{hôm nay} [today], \vn{chiều nay} [this afternoon]) embedded inside older news texts \cite{allein2023implicit}.
+    \item \textbf{Editorial Syndication and Source-Counting Bias:} Multi-document fact-checkers often estimate claim support by aggregating agreement across retrieved pages. However, classical truth-discovery research has shown that web information providers are rarely independent due to widespread content copying \cite{yin2008truth}. In Vietnam's digital press ecosystem, a single dispatch from the Vietnam News Agency (\textit{TTXVN}) or the Government Portal is routinely republished verbatim across numerous provincial outlets and commercial aggregators. Without near-duplicate containment detection \cite{broder1997resemblance} and explicit source-credibility differentiation aligned with standards such as the Journalism Trust Initiative \cite{jti2019cwa,iso24392}, unweighted voting schemes can mistake syndicated reprints for independent corroboration.
+\end{itemize}
+
+\subsection{LLM-as-a-Judge and Atomic Self-Revision Pipelines}
+\label{subsec:llm_judge_critique}
+
+More recently, large generative models have been prompted to decompose long-form outputs into atomic claims, retrieve web evidence, and revise unsupported text---represented by FActScore \cite{min2023factscore}, RARR \cite{gao2023rarr}, Chain-of-Verification (CoVe) \cite{dhuliawala2023chain}, Verify-and-Edit \cite{zhao2023verify}, FAVA \cite{mishra2024fine}, and SAFE \cite{wei2024long}. Atomic claim decomposition offers a principled way to evaluate compound responses containing mixed true and false clauses. Nonetheless, relying on an LLM as the core verification judge presents three practical constraints for interactive local deployment:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.35em]
+    \item \textbf{Stochastic Non-Determinism:} Prompted LLM judges remain probabilistic generators; when checking fine-grained statutory thresholds or multi-step symbolic derivations, the judge model itself may overlook subtle boundary conditions or produce inconsistent verdicts across paraphrased prompts.
+    \item \textbf{Inference Latency and Token Cost:} Iterative decomposition, search querying, and self-revision typically invoke multiple sequential LLM calls per response, incurring multi-second latencies and recurring API costs that are difficult to sustain in real-time browser extensions.
+    \item \textbf{Privacy and Data Governance:} Transmitting user-selected text or internal institutional drafts to external commercial LLM APIs may conflict with confidentiality requirements in legal, financial, and educational workflows.
+\end{enumerate}
+
+\subsection{Graph-Based and Neuro-Symbolic Reasoning Frameworks}
+\label{subsec:symbolic_critique}
+
+To capture relationships across multiple evidence pieces, graph-based models such as GEAR \cite{zhou2019gear} and Kernel Graph Attention Networks (KGAT) \cite{liu2020fine} propagate representations over pairwise evidence graphs. Concurrently, neuro-symbolic and program-guided approaches---such as ProgramFC \cite{pan2023fact}, Logic-LM \cite{pan2023logic}, and mathematical autoformalization via symbolic equivalence \cite{li2024autoformalize}---translate claims into executable programs or formal expressions evaluated by deterministic solvers.
+
+These studies indicate that structured relational reasoning and symbolic execution handle numerical and algebraic constraints more reliably than flat text embeddings. At the same time, two gaps remain when adapting them to multi-domain Vietnamese verification. First, neural graph verifiers typically weight evidence nodes through learned text embeddings without explicitly incorporating statutory or journalistic source hierarchies, which may leave them vulnerable to credibility distortion caused by redundant or low-authority web reprints. Second, symbolic and program-guided verifiers perform well on structured or formalizable statements, though extending them directly to noisy journalistic or statutory prose remains non-trivial without domain-specific linguistic preprocessing.
+
+\subsection{Which methods does DD-MSV reuse?}
+\label{subsec:method_reuse}
+
+Three questions guide the comparison. What does each method take as evidence? How does it combine that evidence? What would happen if a reader changed the source profile while the reports stayed fixed?
+
+In the Sunday opening example, an entailment model can judge whether each report supports the claim. Both reports can receive the same stance under every profile. A second decision is still needed about how much independent support is sufficient. This is where the project introduces source tiers and a quorum. The paired experiment in Chapter 5 varies the tiers while keeping the statements fixed.
+
+The comparison below distinguishes a method used for evaluation from an idea adapted in the verifier. The last column identifies a decision required in this project. It does not claim that every implementation in a research area lacks that capability.
+
+\begin{table}[H]
+\centering
+\caption{How earlier work informs DD-MSV. The named systems provide comparisons and design ideas.}
+\label{tab:method_origins}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.25cm} Y Y}
+\toprule
+\textbf{Prior work} & \textbf{Use in DD-MSV} & \textbf{Remaining design decision} \\
+\midrule
+FEVER and NLI \cite{thorne2018fever} & NLI supplies the comparison models. FEVER motivates the claim and evidence format. & Check dates, quantities and obligations even when words overlap. \\
+RAG and RARR \cite{lewis2020retrieval,gao2023rarr} & Retrieve passages and retain the evidence behind a proposed correction. & Restrict edits to the disputed span and retain its source. \\
+FActScore and SAFE \cite{min2023factscore,wei2024long} & Split an answer into claims and aggregate the supported claims. & Weight the importance of a wrong number or condition in the answer. \\
+GEAR and KGAT \cite{zhou2019gear,liu2020fine} & Compare reports in pairs. DD-MSV bounds weight changes without training a graph network. & Reduce duplicate support without counting a reprint as a new witness. \\
+ProgramFC and Logic-LM \cite{pan2023fact,pan2023logic} & Use executable checks for selected mathematical expressions through SymPy. & Preserve domain restrictions and handle unsupported expressions. \\
+Subjective Logic and source credibility studies \cite{josang2016subjective,liu2025credibility} & Users assign tiers. The verifier uses a weighted quorum rather than a full opinion calculus. & Separate a change in evidence weight from a change in verdict. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Domain-Specific Verification Methods}
+\label{sec:domain_methods}
+
+\subsection{News Reports and Independent Corroboration}
+
+Time-sensitive verification~\cite{kasai2023realtime,allein2023implicit} requires matching a report to the time specified in the claim. For example, a preliminary count and a revised count can both be accurate at different times. A verifier should also group reports that reproduce the same dispatch before counting independent sources of support~\cite{broder1997resemblance,yin2008truth}.
+
+\subsection{Statutory Scope and Modality}
+
+A verifier must identify the applicable provision and preserve the relationship between the actor, the action, and any conditions~\cite{chalkidis2022lexglue}. Deontic logic distinguishes permission from obligation~\cite{vonwright1951deontic}. For example, replacing \emph{may apply} with \emph{must apply} changes the legal meaning even when the actor and deadline remain identical. The comparison must therefore retain the modal expression alongside the retrieved passage.
+
+\subsection{Mathematical Equivalence and Preconditions}
+
+Program-guided verification~\cite{pan2023fact} suggests a way to separate a mathematical assertion from the conditions under which it holds. For example, dividing both sides of $xy=x$ by $x$ gives $y=1$ only when $x \ne 0$. A textbook verifier should check whether the exercise supplies that condition before accepting the simplification.
+
+\subsection{Vietnamese Linguistic Context}
+\label{sec:vn_specificities}
+
+Across these domains, the verifier must preserve the Vietnamese expressions that determine how a claim should be interpreted.
+
+\subsubsection{Isolating Linguistic Typology}
+\label{subsec:vn_linguistics}
+
+Vietnamese is an analytic, isolating language in which grammatical roles, temporal aspect, and modality are marked through word order and standalone particles rather than morphological inflection \cite{nguyentaican1975,caoxuanhao1991}. Consequently, factual polarity often hinges on short functional elements that receive limited emphasis in standard dense embeddings:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.4em]
+    \item \textbf{Aspectual Markers and Modal Negation Scope:} Pre-verbal particles distinguish preliminary or pilot policies (\vn{mới chỉ}, \vn{dự kiến}, \vn{đang lấy ý kiến}) from enacted mandates (\vn{đã chính thức}, \vn{đồng loạt}). Likewise, modal negation exhibits scope asymmetry \cite{vonwright1951deontic,horn1989natural}: \vn{không bắt buộc} (not mandatory / optional) differs in normative force from \vn{bắt buộc không được} (prohibited), whereas double-negation litotes (\vn{không nằm ngoài diện được miễn}) affirms inclusion despite containing two negative markers.
+
+    \item \textbf{Pragmatic Passive Markers and Sino-Vietnamese Minimal Pairs:} Unlike the neutral English passive, Vietnamese contrasts benefactive passives marked by \vn{được} (e.g., \vn{được miễn}, receiving an exemption) with adversative passives marked by \vn{bị} or \vn{phải} (e.g., \vn{bị tước}, incurring a sanction) \cite{simpson2008vietnamese}. Similarly, substituting a single morpheme in Sino-Vietnamese compounds alters legal or mathematical meaning---such as \vn{tước quyền sử dụng} (temporary license suspension) versus \vn{tịch thu} (permanent confiscation), \vn{điểm sàn} (application floor) versus \vn{điểm chuẩn} (admission cutoff), or \vn{đồng biến} (increasing) versus \vn{nghịch biến} (decreasing).
+
+    \item \textbf{Subject Ellipsis, Anaphora, and Colloquial Bounds:} Multi-clause Vietnamese sentences frequently omit repeated subjects or use demonstrative noun phrases (\vn{cơ quan này}, \vn{mặt hàng này}) \cite{grosz1995centering}, meaning naive sentence splitting can detach a clause from its governing subject. Vietnamese legal reporting also expresses numerical endpoints via colloquial terms such as \vn{kịch khung} (maximum bracket bound) alongside mixed currency units ($0.8\text{ million VND} \equiv 800{,}000\text{ VND}$), motivating canonical unit normalization prior to numerical comparison \cite{vlachos2015identification}.
+\end{itemize}
+
+\subsection{Institutional Media Stratification and Knowledge-Sharing Trade-Offs}
+\label{subsec:institutional_hierarchy}
+
+Vietnam's regulatory framework establishes clear distinctions among online information providers. Under the Law on Promulgation of Normative Legal Documents and Decrees 42/2022/ND-CP and 87/2022/ND-CP, official gazettes, ministry portals (\textit{.gov.vn}), and the national wire agency (\textit{TTXVN}) act as primary originating authorities. Licensed newsrooms under the 2016 Press Law conduct independent editorial reporting, whereas general electronic portals (\vn{trang thông tin điện tử tổng hợp}) under Decree 72/2013/ND-CP are legally restricted to aggregating cited content. Modeling these institutional tiers explicitly helps prevent republished aggregator articles from outweighing primary sources, while still allowing users to configure subjective trust preferences for specialized domains \cite{josang2016subjective}.
+
+\textbf{Personalized source trust.} Liu et al.~\cite{liu2025credibility} examined how the perceived credibility of a fact-checker affects readers’ responses to corrections. Here the question concerns the verifier itself. If two readers assign different tiers to the same outlets, how does the weighting rule change the assessment?
+
+A trust profile records how much weight a reader gives each news source. For example, when checking a school closure, one reader may prioritize the school district's bulletin and another may favor a local newsroom. The profile changes the weight of the evidence. Whether the school actually closed remains a separate factual question. If both accounts repeat the same announcement, they still provide only one independent account.
+
+A related systems question concerns how domain knowledge should be maintained across distributed local clients. In the initial exploratory stage of this research, Federated Learning \cite{mcmahan2017communication} was examined as a privacy-preserving framework for collaboratively updating local NLI classifiers. Upon closer analysis, however, parameter-level aggregation is less suited to discrete factual and statutory updates: averaging neural gradients does not guarantee immediate, exact enforcement of newly enacted fine brackets (such as Decree 168/2024/ND-CP), may introduce parameter interference with previously learned patterns, and requires local training compute. Because statutory intervals, textbook definitions, and source-credibility registries can be expressed declaratively, distributing cryptographically signed knowledge archives offers a simpler, training-free alternative for keeping local edge verifiers synchronized.
+
+\section{Research Gaps and Limitations}
+\label{sec:research_gaps}
+
+The review identifies five gaps in applying these methods to the Vietnamese browser setting. Each gap corresponds to a design requirement in Section~\ref{sec:design_motivation}.
+
+\textbf{Choosing the verification criterion.} A high entailment score alone cannot establish whether two reports are independent, a provision applies to a particular actor, or an algebraic step is valid. The system needs a way to select the relevant test for each claim.
+
+\textbf{Preserving decisive qualifiers.} Decomposition can detach a date, exception, or modal expression from the proposition it governs. Even a relevant passage can then support a weaker claim than the one the user asked about.
+
+\textbf{Deciding when to abstain.} Several copies of one report can produce apparent consensus. After accounting for shared sources, the verifier still needs a decision rule for cases where the remaining evidence is sparse or conflicting.
+
+\textbf{Maintaining a local verifier.} A pipeline that queries a remote model for each subclaim introduces network delays and sends claim text off the device. The browser setting calls for local checks and a way to update domain rules independently of model training.
+
+\textbf{Separating source preference from evidence quality.} A single aggregate accuracy score cannot reveal how much a decision depends on the selected profile. A paired comparison must keep the claim, reports and their interpretation fixed while varying only source tiers.
+
+\section{Design Requirements Derived from Research Gaps}
+\label{sec:design_motivation}
+
+The five gaps identified in Section~\ref{sec:research_gaps} motivate the following requirements for the framework developed in Chapter 3.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.4em]
+    \item \textbf{Requirement R1 --- Domain-Sensitive Verification Criteria:} Because news reporting, statutory law, and upper-secondary mathematics rely on distinct standards of truth, claims should be decomposed and routed to domain-appropriate verification modules rather than scored by a single uniform classifier.
+    \item \textbf{Requirement R2 --- Explicit Sensitivity to Scope, Temporal Validity, and Linguistic Modifiers:} Verification pipelines should explicitly check conditional scope retention, temporal recency, and isolating Vietnamese functional markers (such as modal particles, passive polarity, and Sino-Vietnamese minimal pairs) rather than relying solely on overall lexical overlap.
+    \item \textbf{Requirement R3 --- Source-Credibility Awareness and Calibrated Abstention:} Multi-source aggregation should account for reprint redundancy and institutional source hierarchy \cite{yin2008truth,iso24392}, while pairing consensus scores with distribution-free risk calibration \cite{quach2024conformal,mohri2024language} and selective abstention \cite{geifman2017selective} when evidence is insufficient or contested.
+    \item \textbf{Requirement R4 --- Low-Latency Edge Execution and Training-Free Maintainability:} To preserve user privacy and support interactive browser use on standard hardware, verification and localized span attribution should operate locally without mandatory cloud LLM calls, and support declarative domain updates without model retraining.
+    \item \textbf{Requirement R5 --- Personalized Source Trust.} Readers should be able to assign trust tiers to news outlets and trace how these assignments affect supporting and opposing evidence. The system should identify the sources involved and make changes in verdict distinguishable from changes in score alone.
+\end{enumerate}
+
+\section{Comparative Summary}
+\label{sec:comparative_summary}
+
+Table~\ref{tab:paradigm_comparison} summarizes the characteristics and trade-offs of established verification paradigms alongside the target design goals motivating our proposed framework.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary comparison of established verification paradigms and the target design goals addressed in Chapter~3.}
+\label{tab:paradigm_comparison}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.5cm} Y Y Y Y Y}
+\toprule
+Verification Aspect & Neural NLI Cross-Encoder & Standard Web RAG & Cloud LLM-as-a-Judge & Symbolic / Program-Guided & Target Design Goals (Chapter~3) \\
+\midrule
+Primary Mechanism & Pairwise neural entailment scoring & Dense/search retrieval + similarity or NLI & Prompted atomic decomposition \& revision & Formal logic or program execution & Domain-routed structural, consensus \& symbolic checks \\
+\addlinespace[3pt]
+Scope \& Cherry-Picking & Vulnerable to lexical-overlap heuristics & Limited without constraint parsing & Moderate to High (prompt-dependent) & Limited on unstructured prose & Explicit scope-condition \& modifier verification \\
+\addlinespace[3pt]
+Syndication \& Source Authority & Unmodeled (pairwise input) & Typically unweighted across reprints & Heuristic or prompt-dependent & Unmodeled & User-adjustable tiers and duplicate filtering \\
+\addlinespace[3pt]
+Temporal Recency & Static / temporally agnostic & Susceptible to high-similarity stale pages & Relies on search snippet metadata & Static formal knowledge & Query volatility detection \& publication-date filtering \\
+\addlinespace[3pt]
+Symbolic \& Non-Comm.\ Math & Insensitive to bound/sign inversions & Surface text matching only & Moderate (possible arithmetic slips) & High on formalizable expressions & Curriculum grounding + symbolic algebra solver \\
+\addlinespace[3pt]
+Uncertainty \& Abstention & Uncalibrated softmax cutoff & Ad-hoc similarity threshold & Verbalized or logprob confidence & Binary execution outcome & Conformal risk calibration \& selective abstention \\
+\addlinespace[3pt]
+Deployment \& Privacy & Local CPU/GPU; low cost & Search API dependent & Multi-second; external data transfer & Local execution; narrow domain scope & Low-latency local edge node; privacy-preserving \\
+\addlinespace[3pt]
+Knowledge Maintenance & Dataset curation \& fine-tuning & Index refresh (no rule check) & Context-window injection (token cost) & Manual rule authoring & Declarative, training-free domain packages \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{Research Gap Mapping}
+
+Each row links a research gap to a design requirement and the test needed to assess the proposed solution. These tests specify what evidence would support each design choice. They do not imply that every comparison has been completed.
+
+\begin{table}[H]
+\centering
+\caption{Research gaps, design requirements and validation criteria.}
+\label{tab:gap_mapping}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} Y Y}
+\toprule
+Research gap & Proposed solution & Validation needed \\
+\midrule
+Uniform verification (R1) & Route claims to news, law or mathematics checks. & Compare routed checks with uniform NLI by domain on identical evidence. \\
+Vietnamese contextual errors (R2) & Use a ten-slot contrastive matrix to preserve subjects and conditions. & Score subject and condition preservation against annotated decompositions. \\
+Duplicate reports (R3) & Combine source tiers with deduplication. & Add syndicated copies of one report and compare verdicts with and without deduplication. \\
+Outdated evidence (R2) & Filter reports by publication date and claim time frame. & Compare accuracy on time-sensitive claims with and without filtering. \\
+Mathematical errors (R1) & Combine curriculum retrieval with SymPy. & Disable symbolic checks while keeping textbook passages fixed. \\
+Uncertain evidence (R3) & Calibrate prediction sets with split conformal prediction. & Measure label coverage and error among definite verdicts across risk levels. \\
+Local resource limits (R4) & Run verification locally and load domain knowledge separately. & Measure CPU latency and test knowledge updates without retraining. \\
+Subjective source trust (R5) & Allow readers to configure news source profiles. & Vary profiles on fixed reports and record score and verdict changes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{Scope of the Thesis Contributions}
+
+The central contribution is the design of DD-MSV for Vietnamese hallucination detection. Its value depends on whether domain-specific checks improve detection under equivalent evidence conditions. Profile sensitivity addresses a separate question about how reader preferences affect news verdicts.
+
+\begin{table}[H]
+\centering
+\caption{Established methods and tools, proposed adaptations and thesis contributions.}
+\label{tab:contribution_scope}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.7cm} Y}
+\toprule
+Component & Nature of contribution \\
+\midrule
+Natural language inference (NLI) & Existing method for scoring claim and evidence pairs. \\
+SymPy & Existing tool for symbolic computation. \\
+Split conformal prediction & Existing method for calibrating prediction sets. \\
+Empirical Bayes & Existing statistical method for shrinking source estimates towards a prior. \\
+Vietnamese ten-slot matrix & Proposed adaptation for comparing Vietnamese claims with evidence slot by slot. \\
+Domain-decomposed architecture (DD-MSV) & Proposed framework that routes atomic claims to domain checks and combines their verdicts. \\
+SW-FActScore & Proposed adaptation of FActScore that weights atomic claims by salience. \\
+Vietnamese benchmark suites & Dataset contribution covering Vietnamese news, law and mathematics. \\
+Local verification platform & Engineering contribution integrating a browser interface with a local verification service. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Building on these design requirements, Chapter~3 formalizes the architecture, linguistic decomposition rules, domain-specific verification engines, conformal calibration procedure, and knowledge-packaging mechanism of DD-MSV.

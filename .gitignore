@@ -1,0 +1,34 @@
+# Secrets & Local Overrides (NEVER COMMIT)
+client_config.local.txt
+.env
+*.env
+
+# Local-Only Archives, Copyrighted Textbook PDFs & Staging Bundle
+_local_archive/
+github_release/
+seed_data/pdf_books/
+report/_archive_drafts/
+report/_archive_logs/
+*.log
+*.tmp
+
+# Python & Pytest Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+quickstart-pytorch/
+
+# LaTeX Build Intermediates
+report/latex/*.aux
+report/latex/*.bbl
+report/latex/*.blg
+report/latex/*.fdb_latexmk
+report/latex/*.fls
+report/latex/*.loa
+report/latex/*.lof
+report/latex/*.log
+report/latex/*.lot
+report/latex/*.out
+report/latex/*.synctex.gz
+report/latex/*.toc
+report/latex/build.out

@@ -1,12 +1,26 @@
 {
   "manifest_version": 3,
-  "name": "C-FedRAG Hallucination Detector",
+  "name": "Domain-Decomposed Multi-Source Verifier",
   "version": "2.0",
-  "description": "Phát hiện AI Hallucination bằng NLI + RAG | Federated Learning on Edge",
+  "description": "Kiểm chứng Đa nguồn Phân rã theo Miền Tri thức nhằm Phát hiện Ảo giác LLM | Edge Node Architecture",
   "permissions": ["activeTab", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["*://chatgpt.com/*", "*://gemini.google.com/*", "*://claude.ai/*"],
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://chat.openai.com/*",
+        "*://gemini.google.com/*",
+        "*://claude.ai/*",
+        "*://copilot.microsoft.com/*",
+        "*://chat.deepseek.com/*",
+        "*://perplexity.ai/*",
+        "*://www.perplexity.ai/*",
+        "*://grok.com/*",
+        "*://poe.com/*"
+      ],
       "js": ["content.js"],
       "css": ["styles.css"],
       "run_at": "document_idle"
@@ -20,6 +34,7 @@
     }
   },
   "host_permissions": [
-    "http://localhost:8000/*"
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
   ]
 }
